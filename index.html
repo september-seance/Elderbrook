@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5ecd9">
-  <title>Briar &amp; Bell — A Little Adventurer's Year</title>
+  <title>Elderbrook — A Little Adventurer's Year</title>
   <style>
     :root {
       color-scheme: light;
@@ -479,6 +479,21 @@
     .roll-button { min-width: 177px; }
     .roll-button .dice-icon { font-size: 17px; line-height: 1; }
 
+    .shop-panel { padding: 20px 22px; background: #fffaf1; }
+    .shop-panel summary { cursor: pointer; color: #604751; font-family: Georgia, serif; font-size: 21px; font-weight: bold; }
+    .shop-intro, .shop-equipped { color: #80716c; font-size: 11px; line-height: 1.5; }
+    .shop-grid { display: grid; gap: 8px; }
+    .shop-section { margin: 17px 0 8px; color: #8b6c62; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .shop-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; border: 1px solid #eee0ca; border-radius: 12px; background: #fcf6e9; }
+    .shop-item strong, .shop-item small { display: block; }
+    .shop-item strong { color: #564342; font-size: 12px; }
+    .shop-item small { margin-top: 3px; color: #80716c; font-size: 10px; line-height: 1.4; }
+    .shop-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; flex-shrink: 0; }
+    .shop-button { padding: 7px 9px; border: 1px solid #d9c5b1; border-radius: 9px; background: #fffdf9; color: #684d56; font-size: 10px; font-weight: 800; cursor: pointer; }
+    .shop-button:disabled { opacity: .5; cursor: not-allowed; }
+    .overwork-warning { color: #a23f50; font-size: 11px; font-weight: 800; line-height: 1.4; }
+    @media (max-width: 480px) { .shop-item { align-items: flex-start; flex-direction: column; } .shop-buttons { justify-content: flex-start; } }
+
     .roll-panel { padding: 17px 20px 19px; overflow: hidden; background: #f1ebf2; border-color: #ded3e2; }
     .roll-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
     .roll-heading { margin: 0; color: #705f72; font-size: 9px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
@@ -674,10 +689,10 @@
 <body>
   <div class="page-shell">
     <header class="topbar">
-      <div class="brand-lockup" aria-label="Briar and Bell, a storybook raising RPG">
+      <div class="brand-lockup" aria-label="Elderbrook, a storybook raising RPG">
         <span class="brand-seal" aria-hidden="true">✿</span>
         <span>
-          <span class="brand-name">BRIAR &amp; BELL</span>
+          <span class="brand-name">ELDERBROOK</span>
           <span class="brand-caption">A little adventurer's year</span>
         </span>
       </div>
@@ -913,17 +928,27 @@
             <section class="panel action-panel" aria-labelledby="actionHeading">
               <p class="kicker">ONE DAY · ONE LITTLE CHOICE</p>
               <h2 id="actionHeading">How will <span id="characterActionName">your character</span> spend today?</h2>
-              <p class="action-intro">Pick an activity, then let two six-sided dice decide how it goes. Every action uses the same 2d6 story engine.</p>
+              <p class="action-intro">Work and training use 2d6; recovery is guaranteed. Each plan takes one day. Shop visits are free of time.</p>
               <label class="action-label" for="actionSelect">Today's plan</label>
               <select id="actionSelect" class="action-select" aria-describedby="actionDescription"></select>
               <p id="actionDescription" class="action-detail"></p>
+              <p id="overworkWarning" class="overwork-warning" role="status" hidden>Overworked: Stress of 80 or more applies −2 to every 2d6 roll. Consider a day of recovery.</p>
               <div class="action-footer">
                 <span id="actionCost" class="cost-note"><span class="cost-gem" aria-hidden="true">✧</span>No MP cost</span>
                 <button id="rollButton" class="primary-button roll-button" type="button">
-                  <span class="dice-icon" aria-hidden="true">⚄</span> Test 2d6 Action
+                  <span class="dice-icon" aria-hidden="true">⚄</span> Spend the day
                 </button>
               </div>
               <div id="endingBanner" class="ending-banner" hidden></div>
+            </section>
+
+            <section class="panel shop-panel" aria-label="Town shop and inventory">
+              <details id="shopDetails">
+                <summary>Visit Shop &amp; Inventory</summary>
+                <p class="shop-intro">Browse, buy, equip, and use items without spending a day. Equipment adds to the relevant stat for checks only; it does not change base growth.</p>
+                <p id="shopEquipped" class="shop-equipped"></p>
+                <div id="shopCatalog"></div>
+              </details>
             </section>
 
             <section id="rollPanel" class="panel roll-panel" aria-labelledby="rollHeading" aria-live="polite">
@@ -993,10 +1018,12 @@
       modifiers: { shopDiscount: 0, magicCostReduction: 0 },
       flags: { highSocietyUnlocked: false },
       daily: { locketShieldUsed: false },
+      inventory: {},
+      equipment: { weapon: null, armor: null, accessory: null },
       lastRoll: null,
       activityLog: [],
       audio: { muted: false },
-      ui: { selectedAction: "strength", rolling: false, toast: "" }
+      ui: { selectedAction: "blacksmith", rolling: false, toast: "" }
     };
 
     const SEASONS = [
@@ -1065,31 +1092,35 @@
       }
     };
 
+    // Work and lessons share the original four-tier resolver; recovery is deterministic.
     const ACTIONS = [
-      {
-        id: "strength", title: "Practice sword forms", stat: "strength", mpCost: 0,
-        description: "A brisk morning drill builds Strength. Success restores a little HP; failure can leave the character winded."
-      },
-      {
-        id: "study", title: "Study the star almanac", stat: "intelligence", mpCost: 0,
-        description: "A quiet hour of study sharpens Intelligence. Success replenishes MP for future magic."
-      },
-      {
-        id: "spell", title: "Weave a moonlit spell", stat: "magic", mpCost: 2,
-        description: "Spend MP on a careful spell to practice Magic. The Spellkeeper's Almanac reduces its cost."
-      },
-      {
-        id: "market", title: "Run a village errand", stat: "charm", mpCost: 0,
-        description: "A useful day's work tests Charm and earns Gold on success. The Merchant's Signet adds +5 Gold."
-      },
-      {
-        id: "rite", title: "Trace a forbidden sigil", stat: "magic", mpCost: 1,
-        description: "A risky rite tests Magic and raises Sin: more on a failure, less on a breakthrough."
-      },
-      {
-        id: "court", title: "Attend the Court Salon", stat: "charm", mpCost: 0, requiresNoble: true,
-        description: "A high-society invitation tests Charm. Success brings a generous purse and a little prestige."
-      }
+      { id: "blacksmith", title: "Blacksmith", category: "Work", stat: "strength", pay: 16, description: "Hammer iron at the forge. Strength check; base pay 16 G." },
+      { id: "tavern", title: "Tavern service", category: "Work", stat: "charm", pay: 14, description: "Serve hungry villagers. Charm check; base pay 14 G." },
+      { id: "alchemist", title: "Alchemist assistant", category: "Work", stat: "intelligence", pay: 16, description: "Sort curious ingredients. Intelligence check; base pay 16 G." },
+      { id: "gravekeeper", title: "Gravekeeper", category: "Work", stat: "magic", mpCost: 1, pay: 18, description: "Tend the old stones and their wards. Magic check; base pay 18 G and costs MP." },
+      { id: "market", title: "Village errands", category: "Work", stat: "charm", pay: 12, description: "Deliver parcels around town. Charm check; base pay 12 G. Merchant's Signet adds 5 G on success." },
+      { id: "swordplay", title: "Swordplay", category: "Training / School", stat: "strength", goldCost: 12, description: "Train with a patient swordmaster. Strength check; costs 12 G." },
+      { id: "arcane", title: "Arcane theory", category: "Training / School", stat: "magic", goldCost: 14, mpCost: 2, description: "Practice the principles of magic. Magic check; costs 14 G and MP." },
+      { id: "etiquette", title: "Royal etiquette", category: "Training / School", stat: "charm", goldCost: 12, description: "Learn a graceful bow and a sharper wit. Charm check; costs 12 G." },
+      { id: "theology", title: "Theology", category: "Training / School", stat: "intelligence", goldCost: 12, description: "Study sacred histories. Intelligence check; costs 12 G." },
+      { id: "rite", title: "Forbidden sigil", category: "Training / School", stat: "magic", goldCost: 10, mpCost: 1, description: "Study a dangerous sigil. Magic check; costs 10 G and MP, and raises Sin on every outcome." },
+      { id: "court", title: "Court Salon", category: "Training / School", stat: "charm", goldCost: 15, requiresNoble: true, description: "A Noble-Born invitation to practice Charm in high society. Costs 15 G." },
+      { id: "rest", title: "Free rest", category: "Rest & Recovery", description: "Rest at home: Stress −20, HP +10, MP +8. Free; no roll." },
+      { id: "vacation", title: "Lavish vacation", category: "Rest & Recovery", goldCost: 25, description: "A restorative day away: Stress −50, HP +15, MP +12. Costs 25 G; no roll." },
+      { id: "confession", title: "Church confession", category: "Rest & Recovery", description: "Find a little peace: Sin −15 and Stress −12. Free; no roll." }
+    ];
+
+    const SHOP_ITEMS = [
+      { id: "iron_sword", name: "Iron Sword", type: "weapon", price: 24, stat: "strength", bonus: 10, description: "+10 Strength for checks while equipped." },
+      { id: "apprentice_wand", name: "Apprentice Wand", type: "weapon", price: 24, stat: "magic", bonus: 10, description: "+10 Magic for checks while equipped." },
+      { id: "scholar_coat", name: "Scholar's Coat", type: "armor", price: 22, stat: "intelligence", bonus: 10, description: "+10 Intelligence for checks while equipped." },
+      { id: "courtly_cloak", name: "Courtly Cloak", type: "armor", price: 22, stat: "charm", bonus: 10, description: "+10 Charm for checks while equipped." },
+      { id: "brave_charm", name: "Charm of Courage", type: "accessory", price: 20, stat: "strength", bonus: 10, description: "+10 Strength for checks while equipped." },
+      { id: "moon_pendant", name: "Moon Pendant", type: "accessory", price: 20, stat: "magic", bonus: 10, description: "+10 Magic for checks while equipped." },
+      { id: "potion", name: "Healing Potion", type: "consumable", price: 8, description: "Restore 12 HP." },
+      { id: "mana_potion", name: "Mana Potion", type: "consumable", price: 8, description: "Restore 8 MP." },
+      { id: "tea", name: "Calming Tea", type: "consumable", price: 10, description: "Reduce Stress by 15." },
+      { id: "book", name: "Book of Insight", type: "consumable", price: 18, description: "Permanently raise Intelligence by 3." }
     ];
 
     const STAT_LABELS = {
@@ -1153,17 +1184,14 @@
     }
 
     function populateActionSelect() {
-      actionSelect.innerHTML = ACTIONS.map((action) => {
-        const locked = Boolean(action.requiresNoble && !gameState.flags.highSocietyUnlocked);
-        const label = locked ? `${action.title} — requires Noble-Born` : action.title;
-        return `<option value="${escapeHTML(action.id)}"${locked ? " disabled" : ""}>${escapeHTML(label)}</option>`;
-      }).join("");
-      if (ACTIONS.some((action) => action.id === gameState.ui.selectedAction && !(action.requiresNoble && !gameState.flags.highSocietyUnlocked))) {
-        actionSelect.value = gameState.ui.selectedAction;
-      } else {
-        gameState.ui.selectedAction = "strength";
-        actionSelect.value = "strength";
-      }
+      actionSelect.innerHTML = ["Work", "Training / School", "Rest & Recovery"].map((category) =>
+        `<optgroup label="${escapeHTML(category)}">${ACTIONS.filter((action) => action.category === category).map((action) => {
+          const locked = Boolean(action.requiresNoble && !gameState.flags.highSocietyUnlocked);
+          return `<option value="${escapeHTML(action.id)}"${locked ? " disabled" : ""}>${escapeHTML(action.title + (locked ? " — requires Noble-Born" : ""))}</option>`;
+        }).join("")}</optgroup>`
+      ).join("");
+      if (!ACTIONS.some((action) => action.id === gameState.ui.selectedAction && !(action.requiresNoble && !gameState.flags.highSocietyUnlocked))) gameState.ui.selectedAction = "blacksmith";
+      actionSelect.value = gameState.ui.selectedAction;
       updateActionDetails();
     }
 
@@ -1221,6 +1249,9 @@
         sin: 0, stress: 18, gold: 25
       };
       gameState.daily = { locketShieldUsed: false };
+      gameState.inventory = {};
+      gameState.equipment = { weapon: null, armor: null, accessory: null };
+      gameState.ui.selectedAction = "blacksmith";
       gameState.lastRoll = null;
       gameState.activityLog = [];
       gameState.ui.rolling = false;
@@ -1254,7 +1285,12 @@
       if (!action) throw new Error("Unknown action supplied to the 2d6 resolver.");
       const dieOne = fixedDice ? clamp(Math.floor(fixedDice[0]), 1, 6) : Math.floor(Math.random() * 6) + 1;
       const dieTwo = fixedDice ? clamp(Math.floor(fixedDice[1]), 1, 6) : Math.floor(Math.random() * 6) + 1;
-      const statValue = gameState.stats[action.stat];
+      if (!action.stat) throw new Error("Recovery actions do not require a 2d6 roll.");
+      const equipmentBonus = Object.values(gameState.equipment).reduce((sum, id) => {
+        const item = SHOP_ITEMS.find((entry) => entry.id === id);
+        return sum + (item && item.stat === action.stat ? item.bonus : 0);
+      }, 0);
+      const statValue = gameState.stats[action.stat] + equipmentBonus;
       const statModifier = Math.floor(statValue / 10);
       let perkModifier = 0;
       let perkLabel = "";
@@ -1262,10 +1298,11 @@
         perkModifier = 2;
         perkLabel = "Cursed Blood";
       }
-      const total = dieOne + dieTwo + statModifier + perkModifier;
+      const overworkModifier = gameState.stats.stress >= 80 ? -2 : 0;
+      const total = dieOne + dieTwo + statModifier + perkModifier + overworkModifier;
       const tier = tierForTotal(total);
       const bonusPart = perkModifier ? ` + ${perkModifier} ${perkLabel}` : "";
-      const breakdown = `${dieOne} + ${dieTwo} + ${statModifier} ${action.stat.toUpperCase()}${bonusPart} = ${total}`;
+      const breakdown = `${dieOne} + ${dieTwo} + ${statModifier} ${action.stat.toUpperCase()}${equipmentBonus ? ` (includes +${equipmentBonus} equipment stat)` : ""}${bonusPart}${overworkModifier ? " − 2 Overwork" : ""} = ${total}`;
       return {
         actionId: action.id,
         dice: [dieOne, dieTwo],
@@ -1274,6 +1311,8 @@
         statModifier,
         perkModifier,
         perkLabel,
+        equipmentBonus,
+        overworkModifier,
         total,
         tierId: tier.id,
         tierLabel: tier.label,
@@ -1313,58 +1352,41 @@
       if (actual !== 0) effects.push(`Stress ${actual > 0 ? "+" : ""}${actual}`);
       if (actual > 0 && perkIsActive("fae_touched")) {
         const restored = changeStat("mp", 1, null);
-        if (restored > 0) effects.push("Fae-Touched restored 1 MP");
+        effects.push(restored > 0 ? "Fae-Touched restored 1 MP" : "Fae-Touched stirred (MP already full)");
       }
       return actual;
     }
 
-    function applyActionReward(action, tierId, effects) {
-      const major = tierId === "majorSuccess";
-      if (action.id === "strength") {
-        changeStat("hp", major ? 4 : 2, effects);
-      } else if (action.id === "study") {
-        changeStat("mp", major ? 4 : 2, effects);
-      } else if (action.id === "spell") {
-        changeStat("mp", major ? 3 : 1, effects);
-      } else if (action.id === "market") {
-        const signetBonus = perkIsActive("merchant_signet") ? 5 : 0;
-        changeStat("gold", (major ? 14 : 8) + signetBonus, effects);
-        if (signetBonus) effects.push("Signet bonus included (+5 Gold)");
-      } else if (action.id === "rite") {
-        const sinGain = tierId === "majorFailure" ? 8 : tierId === "minorFailure" ? 6 : tierId === "minorSuccess" ? 4 : 2;
-        changeStat("sin", sinGain, effects);
-      } else if (action.id === "court") {
-        changeStat("gold", major ? 12 : 6, effects);
-        if (major) effects.push("A courtly introduction is remembered");
-      }
-    }
-
     function applyResolution(action, resolution, effects) {
-      switch (resolution.tierId) {
-        case "majorFailure":
-          changeStat(action.stat, -1, effects);
-          changeStat("hp", -2, effects);
-          changeStress(8, effects, true);
-          break;
-        case "minorFailure":
-          changeStress(4, effects, true);
-          break;
-        case "minorSuccess":
-          changeStat(action.stat, 1, effects);
-          applyActionReward(action, resolution.tierId, effects);
-          break;
-        case "majorSuccess":
-          changeStat(action.stat, 2, effects);
-          changeStress(-3, effects, false);
-          applyActionReward(action, resolution.tierId, effects);
-          break;
+      const tier = resolution.tierId;
+      const work = action.category === "Work";
+      const growth = work
+        ? { majorFailure: 0, minorFailure: 1, minorSuccess: 2, majorSuccess: 3 }
+        : { majorFailure: 0, minorFailure: 1, minorSuccess: 4, majorSuccess: 6 };
+      const stress = work
+        ? { majorFailure: 15, minorFailure: 8, minorSuccess: 6, majorSuccess: -5 }
+        : { majorFailure: 12, minorFailure: 6, minorSuccess: 3, majorSuccess: -5 };
+      if (growth[tier]) changeStat(action.stat, growth[tier], effects);
+      if (work) {
+        let pay = { majorFailure: 0, minorFailure: Math.floor(action.pay / 2), minorSuccess: action.pay, majorSuccess: action.pay * 2 }[tier];
+        if (action.id === "market" && perkIsActive("merchant_signet") && (tier === "minorSuccess" || tier === "majorSuccess")) {
+          pay += 5;
+          effects.push("Merchant's Signet: +5 Gold on successful errands");
+        }
+        if (pay) changeStat("gold", pay, effects);
+        else effects.push("No Gold earned");
       }
+      changeStress(stress[tier], effects, tier === "majorFailure" || tier === "minorFailure");
+      if (action.id === "rite") changeStat("sin", { majorFailure: 8, minorFailure: 6, minorSuccess: 4, majorSuccess: 2 }[tier], effects);
+      if (resolution.perkModifier) effects.push("Cursed Blood: +2 Magic check");
+      if (resolution.overworkModifier) effects.push("Overwork: −2 to roll");
     }
 
     function closeDay(effects, action) {
       if (action.stat !== "charm") {
         if (perkIsActive("noble_born")) {
           gameState.time.charmDecayRemainder += 0.5;
+          effects.push("Noble-Born: Charm decay at half rate");
           if (gameState.time.charmDecayRemainder >= 1) {
             gameState.time.charmDecayRemainder -= 1;
             changeStat("charm", -1, effects);
@@ -1389,7 +1411,7 @@
     }
 
     function actualActionCost(action) {
-      if (action.stat !== "magic") return 0;
+      if (!action.mpCost) return 0;
       return Math.max(0, action.mpCost - gameState.modifiers.magicCostReduction);
     }
 
@@ -1412,53 +1434,115 @@
         showToast("The Court Salon is reserved for a Noble-Born character.");
         return false;
       }
-
       const cost = actualActionCost(action);
-      if (gameState.stats.mp < cost) {
-        showToast(`${action.title} needs ${cost} MP. Study the almanac or choose another action.`);
-        return false;
-      }
+      const goldCost = action.goldCost || 0;
+      if (gameState.stats.gold < goldCost) { showToast(`${action.title} needs ${goldCost} Gold.`); return false; }
+      if (gameState.stats.mp < cost) { showToast(`${action.title} needs ${cost} MP. Rest or use a potion first.`); return false; }
 
-      gameState.ui.rolling = true;
       const actionDay = gameState.time.day;
       const season = getSeason(actionDay).name;
-      const resolution = roll2d6(action);
       const effects = [];
-      if (cost > 0) changeStat("mp", -cost, effects);
-      applyResolution(action, resolution, effects);
+      // Resolve before charging or changing any stat, so the check reflects the start of the day.
+      const resolution = action.stat ? roll2d6(action) : null;
+      if (goldCost) changeStat("gold", -goldCost, effects);
+      if (cost) changeStat("mp", -cost, effects);
+      if (action.mpCost && perkIsActive("spellkeepers_almanac")) effects.push("Spellkeeper's Almanac: saved 1 MP");
+      if (resolution) {
+        applyResolution(action, resolution, effects);
+      } else if (action.id === "rest") {
+        changeStress(-20, effects, false); changeStat("hp", 10, effects); changeStat("mp", 8, effects);
+      } else if (action.id === "vacation") {
+        changeStress(-50, effects, false); changeStat("hp", 15, effects); changeStat("mp", 12, effects);
+      } else if (action.id === "confession") {
+        changeStat("sin", -15, effects); changeStress(-12, effects, false);
+      }
       closeDay(effects, action);
-
+      if (!resolution) {
+        gameState.activityLog.unshift({ kind: "story", day: actionDay, season, title: action.title, label: "RECOVERY", message: "A quiet day makes space to heal.", effects });
+        AudioEngine.uiClick(); render(); return true;
+      }
       const tier = TIERS[resolution.tierId];
+      const flavor = resolution.tierId === "majorFailure" && action.category === "Work"
+        ? "The day's work ends in a spectacular muddle; even the broom seems disappointed."
+        : tier.flavor;
       const entry = {
-        kind: "roll",
-        day: actionDay,
-        season,
-        actionId: action.id,
-        actionTitle: action.title,
-        stat: action.stat,
-        dice: resolution.dice,
-        statValue: resolution.statValue,
-        statModifier: resolution.statModifier,
-        perkModifier: resolution.perkModifier,
-        perkLabel: resolution.perkLabel,
-        total: resolution.total,
-        breakdown: resolution.breakdown,
-        tierId: resolution.tierId,
-        tierLabel: tier.label,
-        tierFlavor: tier.flavor,
-        effects: effects.slice()
+        kind: "roll", day: actionDay, season, actionId: action.id, actionTitle: action.title,
+        stat: action.stat, dice: resolution.dice, statValue: resolution.statValue,
+        statModifier: resolution.statModifier, perkModifier: resolution.perkModifier, perkLabel: resolution.perkLabel,
+        equipmentBonus: resolution.equipmentBonus, overworkModifier: resolution.overworkModifier,
+        total: resolution.total, breakdown: resolution.breakdown, tierId: resolution.tierId,
+        tierLabel: tier.label, tierFlavor: flavor, effects: effects.slice()
       };
       gameState.lastRoll = entry;
       gameState.activityLog.unshift(entry);
-
-      AudioEngine.diceRoll();
-      render();
-      window.setTimeout(() => {
-        gameState.ui.rolling = false;
-        AudioEngine.playTier(entry.tierId);
-        render();
-      }, 590);
+      gameState.ui.rolling = true;
+      AudioEngine.diceRoll(); render();
+      window.setTimeout(() => { gameState.ui.rolling = false; AudioEngine.playTier(entry.tierId); render(); }, 590);
       return true;
+    }
+
+    function itemPrice(item) {
+      return Math.ceil(item.price * (1 - gameState.modifiers.shopDiscount));
+    }
+
+    function logShop(title, effects) {
+      gameState.activityLog.unshift({ kind: "story", day: gameState.time.day, season: getSeason(gameState.time.day).name,
+        title, label: "TOWN SHOP", message: "No time passes in town.", effects });
+    }
+
+    function buyItem(id) {
+      if (gameState.phase !== "playing" || gameState.ui.rolling) return false;
+      const item = SHOP_ITEMS.find((entry) => entry.id === id);
+      if (!item || (item.type !== "consumable" && gameState.inventory[id])) return false;
+      const price = itemPrice(item);
+      if (gameState.stats.gold < price) { showToast(`You need ${price} Gold for ${item.name}.`); return false; }
+      const effects = [];
+      changeStat("gold", -price, effects);
+      gameState.inventory[id] = (gameState.inventory[id] || 0) + 1;
+      effects.push(`${item.name} added to inventory`);
+      if (gameState.modifiers.shopDiscount) effects.push("Merchant's Signet: 25% shop discount (rounded up)");
+      logShop(`Bought ${item.name}`, effects); AudioEngine.uiClick(); render(); return true;
+    }
+
+    function equipItem(id) {
+      if (gameState.phase !== "playing" || gameState.ui.rolling) return false;
+      const item = SHOP_ITEMS.find((entry) => entry.id === id);
+      if (!item || item.type === "consumable" || !gameState.inventory[id]) return false;
+      const unequip = gameState.equipment[item.type] === id;
+      gameState.equipment[item.type] = unequip ? null : id;
+      logShop(`${unequip ? "Unequipped" : "Equipped"} ${item.name}`, [unequip ? "Slot is empty" : item.description]);
+      AudioEngine.uiClick(); render(); return true;
+    }
+
+    function useItem(id) {
+      if (gameState.phase !== "playing" || gameState.ui.rolling) return false;
+      const item = SHOP_ITEMS.find((entry) => entry.id === id);
+      if (!item || item.type !== "consumable" || !gameState.inventory[id]) return false;
+      const targets = { potion: ["hp", 12], mana_potion: ["mp", 8], tea: ["stress", -15], book: ["intelligence", 3] };
+      const [stat, amount] = targets[id];
+      if ((amount > 0 && gameState.stats[stat] >= maximumForStat(stat)) || (amount < 0 && gameState.stats[stat] <= 0)) {
+        showToast(`${item.name} would have no effect right now.`); return false;
+      }
+      gameState.inventory[id]--;
+      const effects = [];
+      if (stat === "stress") changeStress(amount, effects, false); else changeStat(stat, amount, effects);
+      logShop(`Used ${item.name}`, effects); AudioEngine.uiClick(); render(); return true;
+    }
+
+    function updateShop() {
+      const slots = ["weapon", "armor", "accessory"];
+      $("#shopEquipped").textContent = slots.map((slot) => {
+        const item = SHOP_ITEMS.find((entry) => entry.id === gameState.equipment[slot]);
+        return `${slot[0].toUpperCase() + slot.slice(1)}: ${item ? item.name : "none"}`;
+      }).join(" · ");
+      const names = { weapon: "Weapons", armor: "Armor", accessory: "Accessories", consumable: "Consumables" };
+      $("#shopCatalog").innerHTML = [...slots, "consumable"].map((type) => `<h3 class="shop-section">${names[type]}</h3><div class="shop-grid">${SHOP_ITEMS.filter((item) => item.type === type).map((item) => {
+        const count = gameState.inventory[item.id] || 0;
+        const equipped = gameState.equipment[type] === item.id;
+        const buyDisabled = gameState.ui.rolling || (type !== "consumable" && count > 0);
+        const actionDisabled = gameState.ui.rolling || !count;
+        return `<div class="shop-item"><div><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.description)} ${type === "consumable" ? `Owned: ${count}.` : count ? "Owned." : ""}</small></div><div class="shop-buttons"><button class="shop-button" type="button" data-shop="buy" data-id="${item.id}" ${buyDisabled ? "disabled" : ""}>Buy · ${itemPrice(item)} G</button><button class="shop-button" type="button" data-shop="${type === "consumable" ? "use" : "equip"}" data-id="${item.id}" ${actionDisabled ? "disabled" : ""}>${type === "consumable" ? "Use" : equipped ? "Unequip" : "Equip"}</button></div></div>`;
+      }).join("")}</div>`).join("");
     }
 
     function setBar(id, value, maximum) {
@@ -1474,15 +1558,17 @@
       const dayOfSeason = getSeasonDay(day);
       $("#seasonName").textContent = gameState.time.completed ? `${season.name} · Year's End` : season.name;
       $("#seasonSymbol").textContent = season.symbol;
-      $("#dayDisplay").innerHTML = `DAY ${String(day).padStart(2, "0")} <small>OF ${gameState.time.seasonLength}</small>`;
+      $("#dayDisplay").innerHTML = `DAY ${String(dayOfSeason).padStart(2, "0")} <small>OF ${gameState.time.seasonLength}</small>`;
       const progressElement = $("#yearProgress");
       const progressBar = progressElement.parentElement;
-      const completedDays = gameState.time.completed ? gameState.time.totalDays : day;
+      const completedDays = gameState.time.completed ? gameState.time.totalDays : day - 1;
       const percent = (completedDays / gameState.time.totalDays) * 100;
       progressElement.style.width = `${percent}%`;
       progressBar.setAttribute("aria-valuenow", String(completedDays));
       progressBar.setAttribute("aria-valuetext", `${completedDays} of ${gameState.time.totalDays} days`);
-      $("#rollHeading").textContent = `${season.name.toUpperCase()} · DAY ${String(dayOfSeason).padStart(2, "0")} · THE 2d6 RESOLUTION`;
+      $("#rollHeading").textContent = gameState.lastRoll
+        ? `${gameState.lastRoll.season.toUpperCase()} · DAY ${String(getSeasonDay(gameState.lastRoll.day)).padStart(2, "0")} · LAST 2d6 RESOLUTION`
+        : "THE 2d6 RESOLUTION";
     }
 
     function updateStatus() {
@@ -1511,7 +1597,8 @@
       });
 
       let note = "A calm heart makes room for wonder.";
-      if (stats.stress >= 75) note = `${pronouns.possessive[0].toUpperCase()}${pronouns.possessive.slice(1)} thoughts are crowded. A gentle day may help.`;
+      if (stats.stress >= 80) note = "Overworked! Stress 80 or higher gives −2 to all 2d6 rolls. Rest to recover.";
+      else if (stats.stress >= 75) note = `${pronouns.possessive[0].toUpperCase()}${pronouns.possessive.slice(1)} thoughts are crowded. A gentle day may help.`;
       else if (stats.sin >= 20 && perkIsActive("cursed_blood")) note = "Cursed Blood stirs: Magic checks gain +2 at this Sin.";
       else if (stats.sin >= 60) note = `The old sigils hum loudly beneath ${pronouns.possessive} skin.`;
       $("#soulNote").textContent = note;
@@ -1579,9 +1666,10 @@
         return `<li class="activity-entry">
           <span class="log-seal" aria-hidden="true">✿</span>
           <div>
-            <div class="log-meta"><span>${escapeHTML(entry.season)} · DAY ${String(entry.day).padStart(2, "0")}</span><span class="tier-text">PROLOGUE</span></div>
+            <div class="log-meta"><span>${escapeHTML(entry.season)} · DAY ${String(entry.day).padStart(2, "0")}</span><span class="tier-text">${escapeHTML(entry.label || "PROLOGUE")}</span></div>
             <h3 class="log-title">${escapeHTML(entry.title)}</h3>
             <p class="log-copy">${escapeHTML(entry.message)}</p>
+            ${entry.effects ? `<div class="log-effects">${entry.effects.map((effect) => `<span class="log-effect">${escapeHTML(effect)}</span>`).join("")}</div>` : ""}
           </div>
         </li>`;
       }
@@ -1611,11 +1699,17 @@
 
     function updateActionDetails() {
       const action = findAction(gameState.ui.selectedAction) || ACTIONS[0];
-      $("#actionDescription").textContent = action.description;
-      const cost = actualActionCost(action);
-      $("#actionCost").innerHTML = cost > 0
-        ? `<span class="cost-gem" aria-hidden="true">✧</span>Costs ${cost} MP`
-        : '<span class="cost-gem" aria-hidden="true">✧</span>No MP cost';
+      const tierGuide = action.category === "Work"
+        ? " Outcomes: major failure 0 G / +15 Stress / +0 stat; minor failure half pay / +8 / +1; minor success full pay / +6 / +2; major success double pay / −5 / +3."
+        : action.category === "Training / School"
+          ? " Outcomes: major failure +0 stat / +12 Stress; minor failure +1 / +6; minor success +4 / +3; major success +6 / −5. Fees are paid regardless of outcome."
+          : "";
+      $("#actionDescription").textContent = action.description + tierGuide;
+      const costs = [];
+      if (action.goldCost) costs.push(`${action.goldCost} G`);
+      if (actualActionCost(action)) costs.push(`${actualActionCost(action)} MP`);
+      $("#actionCost").textContent = `${costs.length ? `Costs ${costs.join(" + ")}` : "No upfront cost"} · 1 day`;
+      $("#overworkWarning").hidden = gameState.stats.stress < 80;
     }
 
     function updateGameControls() {
@@ -1629,7 +1723,7 @@
       } else if (gameState.ui.rolling) {
         rollButton.innerHTML = '<span class="dice-icon" aria-hidden="true">⚄</span> The dice are tumbling…';
       } else {
-        rollButton.innerHTML = '<span class="dice-icon" aria-hidden="true">⚄</span> Test 2d6 Action';
+        rollButton.innerHTML = findAction(gameState.ui.selectedAction)?.stat ? '<span class="dice-icon" aria-hidden="true">⚄</span> Roll &amp; spend day' : 'Spend the day';
       }
     }
 
@@ -1651,6 +1745,7 @@
       updateTime();
       updateStatus();
       updatePerks();
+      updateShop();
       updateLastRoll();
       updateActivityLog();
       updateGameControls();
@@ -1749,7 +1844,15 @@
     actionSelect.addEventListener("change", () => {
       gameState.ui.selectedAction = actionSelect.value;
       updateActionDetails();
+      updateGameControls();
       AudioEngine.uiClick();
+    });
+    $("#shopCatalog").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-shop]");
+      if (!button) return;
+      if (button.dataset.shop === "buy") buyItem(button.dataset.id);
+      else if (button.dataset.shop === "equip") equipItem(button.dataset.id);
+      else if (button.dataset.shop === "use") useItem(button.dataset.id);
     });
     rollButton.addEventListener("click", () => performAction(actionSelect.value));
     $("#soundToggle").addEventListener("click", () => {
@@ -1763,6 +1866,10 @@
     window.gameEngine = Object.freeze({
       roll2d6,
       performAction,
+      buyItem,
+      equipItem,
+      useItem,
+      shopItems: SHOP_ITEMS.map((item) => ({ ...item })),
       tierForTotal,
       render,
       getActionCost: (actionId) => {
