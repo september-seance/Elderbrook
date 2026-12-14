@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5ecd9">
+  <title>Briar &amp; Bell — A Little Adventurer's Year</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #453b3b;
+      --muted: #81716d;
+      --berry: #a94c60;
+      --berry-dark: #813749;
+      --coral: #dc806a;
+      --peach: #f5d0bb;
+      --butter: #f2d789;
+      --sage: #8fa17a;
+      --sage-light: #e8eddf;
+      --lavender: #d8cde2;
+      --paper: #fffaf1;
+      --cream: #f7efdf;
+      --line: #e9dcc8;
+      --shadow: 0 14px 38px rgba(91, 64, 52, .11);
+      --round: 24px;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 320px; scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background-color: #f4ecd9;
+      background-image:
+        radial-gradient(ellipse at 8% 9%, rgba(255, 255, 255, .7) 0 2px, transparent 3px),
+        radial-gradient(ellipse at 88% 28%, rgba(255, 255, 255, .45) 0 1.5px, transparent 2.5px),
+        radial-gradient(ellipse at 60% 86%, rgba(171, 125, 93, .08) 0 1px, transparent 2px),
+        linear-gradient(135deg, rgba(255, 255, 255, .2), transparent 45%, rgba(215, 183, 148, .12));
+      background-size: 38px 38px, 52px 52px, 27px 27px, 100% 100%;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(169, 76, 96, .42);
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+
+    .page-shell {
+      width: min(1240px, calc(100% - 42px));
+      margin: 0 auto;
+      padding: 19px 0 44px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 58px;
+      margin-bottom: 25px;
+    }
+
+    .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-seal {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      color: #fff9eb;
+      background: var(--berry);
+      border: 2px solid #874255;
+      border-radius: 16px 16px 16px 6px;
+      box-shadow: 0 4px 0 #d7b98e;
+      font-size: 24px;
+      line-height: 1;
+      transform: rotate(-4deg);
+    }
+    .brand-name {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: .075em;
+      line-height: 1.15;
+    }
+    .brand-caption {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 13px; }
+    .chapter-chip {
+      padding: 7px 12px;
+      color: #7c654e;
+      background: rgba(255, 250, 241, .7);
+      border: 1px solid #e4d4ba;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .sound-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 12px;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 3px 0 rgba(116, 79, 55, .08);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform .16s ease, background .16s ease;
+    }
+    .sound-button:hover { background: #fff; transform: translateY(-1px); }
+    .sound-icon { color: var(--berry); font-size: 15px; line-height: 1; }
+
+    .kicker {
+      margin: 0 0 9px;
+      color: var(--berry);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { color: var(--ink); }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+    .intro-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4vw, 50px);
+      font-weight: 700;
+      letter-spacing: -.045em;
+      line-height: 1.03;
+    }
+    .intro-title em, .game-title em { color: var(--berry); font-weight: 400; }
+    .intro-copy {
+      max-width: 490px;
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .creation-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, .88fr) minmax(525px, 1.12fr);
+      align-items: stretch;
+      gap: 21px;
+    }
+    .scene-card {
+      position: relative;
+      min-height: 690px;
+      overflow: hidden;
+      background: #b5c4b0;
+      border: 4px solid #fffaf1;
+      border-radius: 30px;
+      box-shadow: var(--shadow), 0 0 0 1px rgba(113, 80, 61, .09);
+      isolation: isolate;
+    }
+    .scene-card > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .storybook-art .figure-male { display: none; }
+    .storybook-art[data-gender="male"] .figure-female { display: none; }
+    .storybook-art[data-gender="male"] .figure-male { display: inline; }
+    .scene-ribbon {
+      position: absolute;
+      z-index: 1;
+      top: 20px;
+      left: 19px;
+      padding: 8px 12px;
+      color: #755c51;
+      background: rgba(255, 250, 241, .88);
+      border: 1px solid rgba(255, 255, 255, .86);
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      backdrop-filter: blur(5px);
+    }
+    .scene-caption {
+      position: absolute;
+      z-index: 1;
+      right: 18px;
+      bottom: 18px;
+      left: 18px;
+      padding: 18px 19px 16px;
+      color: #fffaf1;
+      background: linear-gradient(110deg, rgba(58, 58, 59, .83), rgba(58, 58, 59, .54));
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 17px;
+      backdrop-filter: blur(6px);
+    }
+    .scene-caption span { display: block; font-size: 9px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; opacity: .78; }
+    .scene-caption strong { display: block; margin-top: 3px; font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 500; }
+    .scene-caption p { margin: 5px 0 0; color: rgba(255, 250, 241, .84); font-size: 12px; }
+
+    .creation-card {
+      padding: clamp(24px, 3vw, 35px);
+      background: rgba(255, 250, 241, .94);
+      border: 1px solid rgba(176, 143, 110, .28);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+    .creation-card .intro-title { font-size: clamp(31px, 3.4vw, 43px); }
+    .creation-card .intro-copy { margin-top: 10px; font-size: 13px; }
+    .form-section { margin-top: 24px; }
+    .form-label, .choice-legend {
+      display: block;
+      margin: 0 0 8px;
+      color: #665650;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .name-input {
+      width: 100%;
+      min-height: 49px;
+      padding: 12px 15px;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 1px solid #e1d2bc;
+      border-radius: 13px;
+      box-shadow: inset 0 2px 4px rgba(111, 78, 58, .04);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+    }
+    .name-input::placeholder { color: #b8a79a; }
+    .choice-set { min-width: 0; margin: 22px 0 0; padding: 0; border: 0; }
+    .choice-legend { padding: 0; }
+    .choice-legend .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      margin-right: 6px;
+      color: var(--berry-dark);
+      background: #f6e1d8;
+      border-radius: 50%;
+      font-size: 10px;
+    }
+    .choice-list { display: grid; gap: 8px; }
+    .gender-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gender-list .choice-card { min-height: 57px; grid-template-columns: 34px minmax(0, 1fr) 18px; gap: 8px; padding: 8px 10px; }
+    .gender-list .choice-icon { width: 32px; height: 32px; font-size: 18px; }
+    .gender-list .choice-copy small { font-size: 9px; }
+    .choice-option { display: block; cursor: pointer; }
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+    .choice-card {
+      display: grid;
+      grid-template-columns: 37px minmax(0, 1fr) 20px;
+      align-items: center;
+      gap: 10px;
+      min-height: 61px;
+      padding: 9px 12px;
+      background: #fffdf9;
+      border: 1px solid #ebdfcf;
+      border-radius: 14px;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease, box-shadow .16s ease;
+    }
+    .choice-option:hover .choice-card { border-color: #d4a6a0; transform: translateY(-1px); }
+    .choice-option input:checked + .choice-card {
+      background: #fff3ef;
+      border-color: #c67c82;
+      box-shadow: 0 0 0 2px rgba(169, 76, 96, .11);
+    }
+    .choice-option input:focus-visible + .choice-card { outline: 3px solid rgba(169, 76, 96, .42); outline-offset: 2px; }
+    .choice-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      color: #8f5563;
+      background: #f3e2dc;
+      border-radius: 12px;
+      font-size: 19px;
+    }
+    .choice-option:nth-child(2) .choice-icon { color: #687b5d; background: #e7ecde; }
+    .choice-option:nth-child(3) .choice-icon { color: #857191; background: #ede6f1; }
+    .choice-copy strong { display: block; color: #51413f; font-family: Georgia, "Times New Roman", serif; font-size: 14px; line-height: 1.25; }
+    .choice-copy small { display: block; margin-top: 3px; color: #83736d; font-size: 10.5px; line-height: 1.4; }
+    .choice-check {
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      color: transparent;
+      background: #fffaf1;
+      border: 1px solid #ddcdbb;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .choice-option input:checked + .choice-card .choice-check { color: white; background: var(--berry); border-color: var(--berry); }
+    .choice-option input:checked + .choice-card .choice-check::before { content: "✓"; }
+    .creation-footer { display: flex; align-items: center; gap: 13px; margin-top: 23px; }
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 51px;
+      padding: 12px 19px;
+      color: #fffaf1;
+      background: var(--berry);
+      border: 1px solid #8e3f52;
+      border-radius: 15px;
+      box-shadow: 0 5px 0 #77394a, 0 9px 18px rgba(125, 51, 71, .16);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .01em;
+      transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+    }
+    .primary-button:hover:not(:disabled) { background: #b95368; transform: translateY(-2px); box-shadow: 0 7px 0 #77394a, 0 12px 20px rgba(125, 51, 71, .17); }
+    .primary-button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #77394a; }
+    .primary-button:disabled { cursor: not-allowed; opacity: .5; filter: saturate(.7); }
+    .button-arrow { font-size: 17px; line-height: 1; }
+    .form-hint { min-height: 30px; margin: 0; color: #8c7970; font-size: 10px; line-height: 1.45; }
+
+    .game-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 22px;
+      margin: 4px 0 21px;
+    }
+    .game-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(29px, 3.1vw, 40px);
+      letter-spacing: -.04em;
+      line-height: 1.08;
+    }
+    .game-lede { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .year-stamp {
+      flex: 0 0 220px;
+      padding: 12px 15px 13px;
+      background: #fff8e9;
+      border: 1px solid #e7d5b5;
+      border-radius: 17px;
+      box-shadow: 0 4px 0 rgba(133, 96, 60, .07);
+    }
+    .year-stamp-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #786048; font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .season-symbol { color: var(--berry); font-size: 16px; }
+    .year-day { display: flex; align-items: baseline; gap: 5px; margin-top: 2px; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 23px; font-weight: 700; }
+    .year-day small { color: #8d7866; font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+    .progress-track { height: 7px; margin-top: 8px; overflow: hidden; background: #eadfcd; border-radius: 999px; }
+    .progress-fill { width: 2.5%; height: 100%; background: linear-gradient(90deg, #92a27d, #c1b479); border-radius: inherit; transition: width .35s ease; }
+
+    .game-layout { display: grid; grid-template-columns: minmax(275px, 315px) minmax(0, 1fr); align-items: start; gap: 19px; }
+    .sidebar, .main-column { display: grid; gap: 17px; min-width: 0; }
+    .panel {
+      background: rgba(255, 250, 241, .96);
+      border: 1px solid rgba(176, 143, 110, .27);
+      border-radius: 22px;
+      box-shadow: 0 8px 23px rgba(91, 64, 52, .075);
+    }
+    .status-panel { padding: 18px; }
+    .panel-overline { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 13px; color: #8c7569; font-size: 9px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    .panel-overline .flower-dot { color: var(--coral); font-size: 14px; }
+    .heroine-row { display: flex; align-items: center; gap: 12px; padding-bottom: 15px; border-bottom: 1px dashed #e4d6c4; }
+    .heroine-portrait {
+      display: grid;
+      place-items: center;
+      width: 59px;
+      height: 59px;
+      flex: 0 0 auto;
+      overflow: hidden;
+      background: #e8dfb9;
+      border: 3px solid #fff;
+      border-radius: 21px 21px 21px 8px;
+      box-shadow: 0 2px 0 #d6bea0;
+    }
+    .heroine-portrait svg { width: 100%; height: 100%; }
+    .character-portrait .avatar-male { display: none; }
+    .character-portrait[data-gender="male"] .avatar-female { display: none; }
+    .character-portrait[data-gender="male"] .avatar-male { display: inline; }
+    .heroine-name { margin: 0; color: #493a3b; font-family: Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }
+    .heroine-tagline { margin: 4px 0 0; color: #8b7770; font-size: 10px; }
+    .gold-line { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 11px; padding: 8px 10px; color: #755d3f; background: #faf0d8; border: 1px solid #eee0bd; border-radius: 11px; font-size: 11px; font-weight: 800; }
+    .gold-line span:last-child { color: #8e6330; font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+    .meter-block { margin-top: 10px; }
+    .meter-heading { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px; color: #665751; font-size: 10px; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; }
+    .meter-heading strong { color: #594541; font-size: 10px; letter-spacing: 0; }
+    .meter-track { height: 9px; overflow: hidden; background: #eee4d6; border: 1px solid rgba(115, 83, 62, .08); border-radius: 999px; }
+    .meter-fill { width: 0; height: 100%; background: #d97d72; border-radius: inherit; transition: width .28s ease; }
+    .meter-fill.hp { background: linear-gradient(90deg, #d97872, #e69a81); }
+    .meter-fill.mp { background: linear-gradient(90deg, #8d85b0, #b1a3cb); }
+    .meter-fill.stress { background: linear-gradient(90deg, #a5b58d, #dfb65e); }
+    .meter-fill.sin { background: linear-gradient(90deg, #b1849a, #9c5270); }
+    .abilities { display: grid; gap: 8px; margin-top: 18px; padding-top: 15px; border-top: 1px dashed #e4d6c4; }
+    .ability-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 10px; }
+    .ability-name { color: #6e5d56; font-size: 10px; font-weight: 800; }
+    .ability-number { color: #4b3f40; font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-weight: 700; }
+    .ability-track { grid-column: 1 / -1; height: 4px; overflow: hidden; background: #f0e6d8; border-radius: 999px; }
+    .ability-fill { width: 12%; height: 100%; background: #97a47e; border-radius: inherit; transition: width .3s ease; }
+    .ability-row:nth-child(2) .ability-fill { background: #9c8bb2; }
+    .ability-row:nth-child(3) .ability-fill { background: #d58a76; }
+    .ability-row:nth-child(4) .ability-fill { background: #bb9e5e; }
+    .soul-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 16px; padding-top: 15px; border-top: 1px dashed #e4d6c4; }
+    .soul-meters .meter-heading { font-size: 9px; }
+    .soul-meters .meter-track { height: 6px; }
+    .soul-note { min-height: 28px; margin: 10px 0 0; color: #89776f; font-size: 9px; line-height: 1.45; }
+
+    .perks-panel { padding: 17px 18px 18px; }
+    .section-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .section-title-row h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 700; }
+    .tiny-label { color: #a18a78; font-size: 9px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .perk-list { display: grid; gap: 9px; margin-top: 13px; }
+    .perk-card { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 9px; padding: 10px; background: #fcf6e9; border: 1px solid #eee0ca; border-radius: 13px; }
+    .perk-icon { display: grid; place-items: center; width: 31px; height: 31px; color: #9c5262; background: #f2e1dc; border-radius: 10px; font-size: 16px; }
+    .perk-card:nth-child(2) .perk-icon { color: #788662; background: #e8eddf; }
+    .perk-card strong { display: block; color: #564342; font-family: Georgia, "Times New Roman", serif; font-size: 12px; line-height: 1.25; }
+    .perk-card small { display: block; margin-top: 4px; color: #85766d; font-size: 9px; line-height: 1.45; }
+
+    .action-panel { padding: 20px 22px 21px; background: #fffaf1; }
+    .action-panel h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 24px; letter-spacing: -.025em; line-height: 1.15; }
+    .action-panel h2 span { color: var(--berry); }
+    .action-intro { margin: 8px 0 15px; color: #80716c; font-size: 11px; line-height: 1.5; }
+    .action-label { display: block; margin-bottom: 6px; color: #665650; font-size: 9px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .action-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 40px 9px 12px;
+      color: #4f4240;
+      background: #fffdf9;
+      border: 1px solid #e2d2bd;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .action-detail {
+      min-height: 36px;
+      margin: 8px 0 13px;
+      padding: 8px 10px;
+      color: #806f67;
+      background: #f8f1e5;
+      border-left: 3px solid #b6a57d;
+      border-radius: 0 9px 9px 0;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+    .action-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .cost-note { display: flex; align-items: center; gap: 6px; color: #816e66; font-size: 10px; font-weight: 800; }
+    .cost-note .cost-gem { color: #9181b2; font-size: 14px; }
+    .roll-button { min-width: 177px; }
+    .roll-button .dice-icon { font-size: 17px; line-height: 1; }
+
+    .roll-panel { padding: 17px 20px 19px; overflow: hidden; background: #f1ebf2; border-color: #ded3e2; }
+    .roll-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+    .roll-heading { margin: 0; color: #705f72; font-size: 9px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    .tier-pill { display: inline-flex; align-items: center; min-height: 24px; padding: 4px 9px; color: #786b7c; background: #e4dce8; border-radius: 999px; font-size: 9px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+    .tier-pill.majorSuccess { color: #496244; background: #dce9d7; }
+    .tier-pill.minorSuccess { color: #6d7050; background: #ece8c8; }
+    .tier-pill.minorFailure { color: #8e6449; background: #f1ddc9; }
+    .tier-pill.majorFailure { color: #8c4150; background: #f3d5d7; }
+    .roll-content { display: grid; grid-template-columns: minmax(170px, .8fr) minmax(0, 1.2fr); align-items: center; gap: 20px; }
+    .dice-stage { display: flex; align-items: center; justify-content: center; gap: 11px; min-height: 88px; }
+    .die-face {
+      display: grid;
+      grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+      width: 58px;
+      height: 58px;
+      padding: 9px;
+      background: linear-gradient(150deg, #fffef9, #f4e9d5);
+      border: 2px solid #d6b993;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #c9ad8b, 0 8px 15px rgba(99, 74, 63, .1);
+      transform: rotate(-4deg);
+    }
+    .die-face:nth-child(3) { transform: rotate(5deg); }
+    .die-face .pip { width: 8px; height: 8px; align-self: center; justify-self: center; background: #6f5054; border-radius: 50%; box-shadow: inset 0 1px 1px rgba(255, 255, 255, .45); }
+    .die-placeholder { display: grid; place-items: center; color: #a796a9; font-family: Georgia, "Times New Roman", serif; font-size: 29px; font-weight: 700; }
+    .dice-plus { color: #a296a5; font-family: Georgia, "Times New Roman", serif; font-size: 22px; }
+    .dice-stage.is-rolling .die-face { animation: tumble .56s cubic-bezier(.25,.7,.2,1); }
+    .dice-stage.is-rolling .die-face:nth-child(3) { animation-delay: .04s; }
+    @keyframes tumble {
+      0% { transform: rotate(0) translateY(0) scale(.92); }
+      35% { transform: rotate(180deg) translateY(-10px) scale(1.06); }
+      70% { transform: rotate(310deg) translateY(2px) scale(.96); }
+      100% { transform: rotate(356deg) translateY(0) scale(1); }
+    }
+    .roll-readout { min-width: 0; }
+    .roll-total-line { display: flex; align-items: baseline; gap: 9px; }
+    .roll-total-line span { color: #86778a; font-size: 8px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .roll-total-line strong { color: #4d414f; font-family: Georgia, "Times New Roman", serif; font-size: 29px; line-height: 1; }
+    .roll-breakdown { margin: 6px 0 0; color: #766a79; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .roll-flavor { margin: 7px 0 0; color: #70646f; font-size: 10px; line-height: 1.45; }
+    .effect-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .effect-chip { padding: 3px 7px; color: #5f6851; background: rgba(225, 234, 215, .84); border: 1px solid rgba(173, 191, 153, .5); border-radius: 999px; font-size: 8px; font-weight: 800; }
+    .effect-chip.negative { color: #87545a; background: #f7e4df; border-color: #e9c4ba; }
+    .roll-panel.has-majorSuccess { box-shadow: inset 0 0 0 2px rgba(116, 157, 102, .18); }
+    .roll-panel.has-majorFailure { box-shadow: inset 0 0 0 2px rgba(182, 84, 101, .16); }
+
+    .log-panel { padding: 18px 20px 17px; }
+    .log-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 13px; border-bottom: 1px solid #eee2d1; }
+    .log-head h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 20px; }
+    .log-head p { margin: 0; color: #97857b; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .activity-list { display: grid; gap: 0; max-height: 410px; margin: 0; padding: 0; overflow-y: auto; list-style: none; scrollbar-color: #d6c5b1 transparent; scrollbar-width: thin; }
+    .activity-entry { display: grid; grid-template-columns: 31px minmax(0, 1fr); gap: 11px; padding: 13px 0; border-bottom: 1px dashed #e9ddcc; }
+    .activity-entry:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .log-seal { display: grid; place-items: center; width: 30px; height: 30px; color: #8c6070; background: #f2e4e1; border-radius: 10px; font-size: 15px; }
+    .activity-entry:nth-child(even) .log-seal { color: #73825e; background: #e9eddf; }
+    .log-meta { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-bottom: 3px; color: #9c877b; font-size: 8px; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+    .log-meta .tier-text.majorSuccess { color: #4c7651; }
+    .log-meta .tier-text.minorSuccess { color: #7c7c49; }
+    .log-meta .tier-text.minorFailure { color: #a06e4b; }
+    .log-meta .tier-text.majorFailure { color: #a34e5d; }
+    .log-title { display: block; margin: 0; color: #4e4141; font-family: Georgia, "Times New Roman", serif; font-size: 14px; line-height: 1.25; }
+    .log-copy { margin: 4px 0 0; color: #82736c; font-size: 9px; line-height: 1.45; }
+    .log-dice {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 7px;
+      color: #6e6372;
+      background: #f2edf4;
+      border: 1px solid #e5dce9;
+      border-radius: 7px;
+      font-size: 9px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .log-effects { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .log-effect { color: #6c785e; font-size: 8px; font-weight: 800; }
+    .log-effect + .log-effect::before { content: "·"; margin-right: 4px; color: #c1ad98; }
+    .empty-log { padding: 24px 8px; color: #96857c; text-align: center; font-size: 11px; }
+    .toast {
+      position: fixed;
+      z-index: 20;
+      right: 20px;
+      bottom: 20px;
+      max-width: min(390px, calc(100vw - 40px));
+      padding: 12px 15px;
+      color: #fffaf1;
+      background: #584750;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 13px;
+      box-shadow: 0 12px 32px rgba(47, 36, 41, .25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .18s ease, transform .18s ease;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    .ending-banner {
+      margin-top: 12px;
+      padding: 11px 12px;
+      color: #6d593e;
+      background: #fbf0ce;
+      border: 1px solid #eadba8;
+      border-radius: 12px;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1000px) {
+      .creation-grid { grid-template-columns: minmax(240px, .77fr) minmax(480px, 1.23fr); }
+      .scene-card { min-height: 740px; }
+      .game-layout { grid-template-columns: minmax(255px, 290px) minmax(0, 1fr); gap: 14px; }
+      .status-panel { padding: 15px; }
+      .perks-panel, .action-panel, .roll-panel, .log-panel { padding-right: 16px; padding-left: 16px; }
+      .roll-content { grid-template-columns: minmax(148px, .76fr) minmax(0, 1.24fr); gap: 13px; }
+      .die-face { width: 51px; height: 51px; }
+    }
+    @media (max-width: 820px) {
+      .page-shell { width: min(700px, calc(100% - 28px)); padding-top: 13px; }
+      .topbar { margin-bottom: 19px; }
+      .chapter-chip { display: none; }
+      .creation-grid { grid-template-columns: 1fr; }
+      .scene-card { min-height: 390px; max-height: 440px; }
+      .scene-card > svg { object-fit: cover; }
+      .creation-card { padding: 25px; }
+      .game-heading { align-items: start; }
+      .game-layout { grid-template-columns: 1fr; }
+      .sidebar { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: start; }
+      .status-panel, .perks-panel { height: 100%; }
+      .game-title { max-width: 420px; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 14px; }
+      .page-shell { width: calc(100% - 20px); padding-top: 10px; }
+      .topbar { min-height: 49px; gap: 8px; margin-bottom: 14px; }
+      .brand-seal { width: 38px; height: 38px; border-radius: 14px 14px 14px 5px; font-size: 21px; }
+      .brand-lockup { gap: 9px; }
+      .brand-name { font-size: 15px; }
+      .brand-caption { font-size: 8px; }
+      .sound-button { min-height: 36px; padding: 7px 9px; font-size: 10px; }
+      .creation-grid { gap: 12px; }
+      .scene-card { min-height: 310px; max-height: 340px; border-radius: 22px; }
+      .scene-ribbon { top: 12px; left: 12px; font-size: 8px; }
+      .scene-caption { right: 11px; bottom: 11px; left: 11px; padding: 12px 14px; }
+      .scene-caption strong { font-size: 18px; }
+      .scene-caption p { font-size: 10px; }
+      .creation-card { padding: 21px 16px; border-radius: 22px; }
+      .intro-title { font-size: 35px; }
+      .creation-card .intro-title { font-size: 32px; }
+      .intro-copy { font-size: 12px; }
+      .creation-card .intro-copy { font-size: 11px; }
+      .form-section { margin-top: 18px; }
+      .choice-set { margin-top: 18px; }
+      .choice-card { grid-template-columns: 33px minmax(0, 1fr) 18px; gap: 8px; min-height: 58px; padding: 8px; }
+      .choice-icon { width: 32px; height: 32px; }
+      .choice-copy strong { font-size: 12px; }
+      .choice-copy small { font-size: 9px; }
+      .creation-footer { align-items: stretch; flex-direction: column; gap: 9px; margin-top: 19px; }
+      .primary-button { width: 100%; }
+      .form-hint { min-height: 0; }
+      .game-heading { display: grid; gap: 13px; margin: 3px 2px 13px; }
+      .game-title { font-size: 31px; }
+      .game-lede { font-size: 11px; }
+      .year-stamp { width: 100%; padding: 10px 12px; }
+      .year-day { font-size: 21px; }
+      .sidebar { grid-template-columns: 1fr; gap: 11px; }
+      .status-panel { padding: 16px; }
+      .perks-panel { padding: 16px; }
+      .main-column { gap: 11px; }
+      .action-panel { padding: 17px 14px; }
+      .action-panel h2 { font-size: 21px; }
+      .action-footer { align-items: stretch; flex-direction: column; }
+      .cost-note { min-height: 18px; }
+      .roll-button { width: 100%; }
+      .roll-panel { padding: 15px 13px; }
+      .roll-content { grid-template-columns: 1fr; gap: 9px; }
+      .dice-stage { min-height: 68px; }
+      .die-face { width: 48px; height: 48px; padding: 7px; border-radius: 12px; }
+      .die-face .pip { width: 7px; height: 7px; }
+      .roll-readout { text-align: center; }
+      .roll-total-line { justify-content: center; }
+      .effect-chips { justify-content: center; }
+      .log-panel { padding: 15px 13px; }
+      .log-head h2 { font-size: 18px; }
+      .log-head p { font-size: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-lockup" aria-label="Briar and Bell, a storybook raising RPG">
+        <span class="brand-seal" aria-hidden="true">✿</span>
+        <span>
+          <span class="brand-name">BRIAR &amp; BELL</span>
+          <span class="brand-caption">A little adventurer's year</span>
+        </span>
+      </div>
+      <div class="topbar-right">
+        <span class="chapter-chip">A story in four seasons</span>
+        <button id="soundToggle" class="sound-button" type="button" aria-pressed="false" aria-label="Turn sound off">
+          <span id="soundIcon" class="sound-icon" aria-hidden="true">♫</span>
+          <span id="soundLabel">Sound on</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="creationScreen" class="creation-grid" aria-labelledby="creationTitle">
+        <div class="scene-card">
+          <span class="scene-ribbon">A NEW CHAPTER · 40 DAYS</span>
+          <svg id="storybookArt" class="storybook-art" data-gender="female" viewBox="0 0 520 700" role="img" aria-label="A young adventurer stands beneath a bright moon near a cozy cottage">
+            <defs>
+              <linearGradient id="skyGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#697d93"/>
+                <stop offset=".56" stop-color="#bd9c91"/>
+                <stop offset="1" stop-color="#e8c89d"/>
+              </linearGradient>
+              <linearGradient id="hillGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9caa82"/>
+                <stop offset="1" stop-color="#687c68"/>
+              </linearGradient>
+              <linearGradient id="dressGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f4c6bd"/>
+                <stop offset="1" stop-color="#c96e79"/>
+              </linearGradient>
+            </defs>
+            <rect width="520" height="700" fill="url(#skyGradient)"/>
+            <circle cx="393" cy="128" r="61" fill="#f9e5ac" opacity=".96"/>
+            <circle cx="419" cy="112" r="56" fill="#8490a0" opacity=".46"/>
+            <g fill="#fff3cb" opacity=".92">
+              <path d="M86 110l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+              <path d="M292 78l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+              <path d="M455 247l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+              <circle cx="171" cy="164" r="3"/><circle cx="334" cy="207" r="2.5"/><circle cx="56" cy="238" r="2"/>
+              <circle cx="237" cy="119" r="2"/><circle cx="465" cy="72" r="2"/>
+            </g>
+            <path d="M0 375c93-42 145-30 231 3 91 35 163-8 289-52v374H0z" fill="#abb58d"/>
+            <path d="M0 441c92-54 169-34 261 18 94 53 168 8 259-25v266H0z" fill="url(#hillGradient)"/>
+            <path d="M0 534c112-35 220-20 306 34 85 54 147 46 214 4v162H0z" fill="#74866f"/>
+            <g stroke="#5b6557" stroke-width="5" stroke-linejoin="round">
+              <path d="M73 372h162v154H73z" fill="#f0d5ab"/>
+              <path d="M54 376l100-93 102 93z" fill="#955b59"/>
+              <path d="M52 377l101-92 18 17-95 93z" fill="#ad6f63" stroke-width="3"/>
+              <path d="M155 337l101 39-8 18-107-40z" fill="#805451" stroke-width="3"/>
+              <rect x="95" y="416" width="43" height="53" rx="2" fill="#b88169"/>
+              <rect x="167" y="405" width="42" height="37" rx="3" fill="#f7e7b5"/>
+              <path d="M188 405v37m-21-18h42" fill="none" stroke="#785c55" stroke-width="4"/>
+              <path d="M116 469v57m-26 0h56" fill="none" stroke="#775750" stroke-width="4"/>
+            </g>
+            <path d="M0 576c73-24 90-10 124 20 27 25 62 32 91 9 39-31 77-26 109 5 38 37 93 43 196 6v84H0z" fill="#526f61"/>
+            <g fill="#e7ad80" opacity=".95">
+              <circle cx="55" cy="533" r="5"/><circle cx="76" cy="555" r="4"/><circle cx="246" cy="560" r="5"/>
+              <circle cx="275" cy="542" r="4"/><circle cx="431" cy="566" r="5"/><circle cx="468" cy="534" r="4"/>
+              <circle cx="376" cy="600" r="5"/><circle cx="143" cy="603" r="4"/>
+            </g>
+            <g class="figure-female" stroke="#5d4945" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <ellipse cx="315" cy="622" rx="55" ry="11" fill="#495c50" opacity=".42" stroke="none"/>
+              <path d="M284 508c-22 20-31 60-32 102 17 17 65 24 101 3-3-47-11-79-32-105z" fill="url(#dressGradient)"/>
+              <path d="M281 519c-20 9-35 28-40 49l15 10 32-36z" fill="#eab7aa"/>
+              <path d="M322 519c18 9 30 27 38 46l-14 11-30-36z" fill="#d98284"/>
+              <path d="M284 607l-3 24m49-20 5 20" fill="none"/>
+              <path d="M292 481c-4 20-5 32 1 42 13 12 35 12 48-2 3-10 0-28-3-42z" fill="#f3c4a6"/>
+              <ellipse cx="309" cy="459" rx="43" ry="51" fill="#f4c9a9"/>
+              <path d="M267 461c-8-35 9-68 42-72 34-4 57 24 48 63l-9 20-8-32c-13-1-22-9-28-21-13 18-33 27-55 24z" fill="#654d55"/>
+              <path d="M270 457c-16 25-10 65 11 81l10-24-8-25z" fill="#73535a"/>
+              <path d="M349 454c13 24 9 58-9 78l-12-19 9-31z" fill="#654d55"/>
+              <path d="M294 463c4-4 9-4 13 0m12 0c4-4 9-4 13 0" fill="none" stroke-width="3"/>
+              <path d="M308 485c5 3 10 3 14 0" fill="none" stroke="#b66f72" stroke-width="3"/>
+              <path d="M295 427c10-10 26-13 42-5" fill="none" stroke="#8f6461" stroke-width="4"/>
+              <path d="M295 523l15 15 18-15" fill="#fff0d1" stroke-width="3"/>
+              <path d="M310 535l-1 20" fill="none" stroke="#9e6a68" stroke-width="3"/>
+              <path d="M280 520c19 14 42 15 58 0" fill="none" stroke="#f9e6ce" stroke-width="4"/>
+              <path d="M278 546c20 10 44 12 66 3" fill="none" stroke="#a84e60" stroke-width="4"/>
+            </g>
+            <g class="figure-male" stroke="#5d4945" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <ellipse cx="315" cy="622" rx="55" ry="11" fill="#495c50" opacity=".42" stroke="none"/>
+              <path d="M291 589h27l-3 39-14 7-13-6z" fill="#586d83"/>
+              <path d="M320 589h27l6 40-13 7-15-7z" fill="#586d83"/>
+              <path d="M289 628h24l-4 12h-29c0-5 3-9 9-12zm32 0h24c6 3 9 7 9 12h-29z" fill="#695252"/>
+              <path d="M285 510c-20 8-31 27-37 54l17 12 22-30 1 55h66l1-55 22 30 17-12c-7-27-19-46-38-54l-19-8h-34z" fill="#83a5a1"/>
+              <path d="M289 508l20 16-12 17-20-18zm39 0-20 16 12 17 20-18z" fill="#d7e4d6"/>
+              <path d="M282 559h65v30h-65z" fill="#628783" stroke-width="3"/>
+              <path d="M309 526v62" fill="none" stroke="#5d4945" stroke-width="3"/>
+              <path d="M294 480c-3 17-3 30 2 39 13 12 35 12 47-1 3-9 1-26-2-39z" fill="#f3c4a6"/>
+              <ellipse cx="309" cy="459" rx="41" ry="49" fill="#f4c9a9"/>
+              <path d="M269 458c-7-29 4-59 32-68 29-9 54 9 58 37 2 12 0 25-5 38l-10-11-3-22c-9 2-19 0-28-8-8 12-24 19-41 19z" fill="#624b48"/>
+              <path d="M294 463c4-4 9-4 13 0m12 0c4-4 9-4 13 0" fill="none" stroke-width="3"/>
+              <path d="M308 485c5 3 10 3 14 0" fill="none" stroke="#b66f72" stroke-width="3"/>
+              <path d="M295 523l15 14 18-14" fill="#fff0d1" stroke-width="3"/>
+            </g>
+            <g fill="#f3d78c">
+              <path d="M245 480l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+              <path d="M379 510l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+            </g>
+          </svg>
+          <div class="scene-caption">
+            <span>Somewhere beyond the old orchard</span>
+            <strong>A little magic is waiting.</strong>
+            <p>Four seasons to grow into a story all their own.</p>
+          </div>
+        </div>
+
+        <div class="creation-card">
+          <p class="kicker">PROLOGUE · CHARACTER CREATION</p>
+          <h1 id="creationTitle" class="intro-title">A little life,<br><em>all their own.</em></h1>
+          <p class="intro-copy">Create a male or female character, choose an origin, and pick one small treasure to carry. These choices shape how the story plays—not just the numbers on the page.</p>
+
+          <form id="creationForm" novalidate>
+            <div class="form-section">
+              <label class="form-label" for="characterName">Character's name</label>
+              <input id="characterName" class="name-input" type="text" maxlength="18" autocomplete="off" placeholder="What shall we call them?" aria-describedby="creationHint">
+            </div>
+
+            <fieldset class="choice-set">
+              <legend class="choice-legend"><span class="step-number">1</span>Character's gender</legend>
+              <div id="genderChoices" class="choice-list gender-list"></div>
+            </fieldset>
+
+            <fieldset class="choice-set">
+              <legend class="choice-legend"><span class="step-number">2</span>Origin</legend>
+              <div id="originChoices" class="choice-list"></div>
+            </fieldset>
+
+            <fieldset class="choice-set">
+              <legend class="choice-legend"><span class="step-number">3</span>Keepsake</legend>
+              <div id="keepsakeChoices" class="choice-list"></div>
+            </fieldset>
+
+            <div class="creation-footer">
+              <button id="beginButton" class="primary-button" type="submit" disabled>
+                Begin their story <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+              <p id="creationHint" class="form-hint" aria-live="polite">Choose a name, gender, origin, and keepsake to begin.</p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="game-screen" aria-labelledby="gameTitle" hidden>
+        <div class="game-heading">
+          <div>
+            <p class="kicker">YEAR ONE · A SEASONAL STORY</p>
+            <h1 id="gameTitle" class="game-title">Every little choice <em>takes root.</em></h1>
+            <p id="gameLede" class="game-lede">One action each day. Four seasons to see who they become.</p>
+          </div>
+          <div class="year-stamp" aria-label="Current season and day">
+            <div class="year-stamp-top"><span id="seasonSymbol" class="season-symbol" aria-hidden="true">✿</span><span id="seasonName">Spring</span></div>
+            <div id="dayDisplay" class="year-day">DAY 01 <small>OF 10</small></div>
+            <div class="progress-track" role="progressbar" aria-label="Year progress" aria-valuemin="0" aria-valuemax="40" aria-valuenow="1">
+              <div id="yearProgress" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-layout">
+          <aside class="sidebar" aria-label="Character status and perks">
+            <section class="panel status-panel" aria-labelledby="statusHeading">
+              <div class="panel-overline"><span id="statusHeading">CHARACTER SHEET</span><span class="flower-dot" aria-hidden="true">✿</span></div>
+              <div class="heroine-row">
+                <div id="characterPortrait" class="heroine-portrait character-portrait" data-gender="female" aria-hidden="true">
+                  <svg viewBox="0 0 100 100">
+                    <rect width="100" height="100" fill="#d8d9bf"/>
+                    <circle cx="74" cy="23" r="13" fill="#f2db9c"/>
+                    <path d="M0 67c24-17 42-5 59 2 17 7 29 1 41-7v38H0z" fill="#8e9a77"/>
+                    <g class="avatar-female">
+                      <path d="M28 100c1-22 6-33 22-38 17 6 22 17 23 38z" fill="#c86f7b" stroke="#624951" stroke-width="3"/>
+                      <ellipse cx="50" cy="42" rx="19" ry="23" fill="#f1c7a7" stroke="#624951" stroke-width="3"/>
+                      <path d="M30 44c-5-20 7-34 22-34 18 0 27 15 21 37l-7-11c-8-1-13-6-17-13-5 10-12 16-20 16z" fill="#624d55" stroke="#624951" stroke-width="3" stroke-linejoin="round"/>
+                      <path d="M39 44h5m12 0h5" stroke="#51404a" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M46 55c3 2 6 2 9 0" fill="none" stroke="#ad6c72" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M42 62l8 8 9-8" fill="#fff0d2" stroke="#624951" stroke-width="2.5" stroke-linejoin="round"/>
+                    </g>
+                    <g class="avatar-male">
+                      <path d="M30 100c2-20 7-30 20-36 14 6 19 16 20 36z" fill="#83a5a1" stroke="#624951" stroke-width="3"/>
+                      <path d="M43 64l7 8 8-8" fill="#f7e7cb" stroke="#624951" stroke-width="2.5" stroke-linejoin="round"/>
+                      <ellipse cx="50" cy="42" rx="19" ry="23" fill="#f1c7a7" stroke="#624951" stroke-width="3"/>
+                      <path d="M31 43c-4-17 5-30 20-31 16-1 24 11 19 31l-7-8c-8 2-17 0-23-7-2 8-5 12-9 15z" fill="#624d55" stroke="#624951" stroke-width="3" stroke-linejoin="round"/>
+                      <path d="M39 44h5m12 0h5" stroke="#51404a" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M46 55c3 2 6 2 9 0" fill="none" stroke="#ad6c72" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                  </svg>
+                </div>
+                <div>
+                  <h2 id="characterStatusName" class="heroine-name">Character</h2>
+                  <p class="heroine-tagline"><span id="characterRole">Adventurer</span> · A bright little story in progress</p>
+                </div>
+              </div>
+
+              <div class="gold-line"><span>Coin purse</span><span><span aria-hidden="true">✦ </span><span id="goldValue">25</span> G</span></div>
+
+              <div class="meter-block">
+                <div class="meter-heading"><span>HP · VITALITY</span><strong id="hpValue">28 / 28</strong></div>
+                <div class="meter-track"><div id="hpBar" class="meter-fill hp"></div></div>
+              </div>
+              <div class="meter-block">
+                <div class="meter-heading"><span>MP · MANA</span><strong id="mpValue">16 / 16</strong></div>
+                <div class="meter-track"><div id="mpBar" class="meter-fill mp"></div></div>
+              </div>
+
+              <div class="abilities" aria-label="Core attributes">
+                <div class="ability-row" data-stat="strength"><span class="ability-name">Strength</span><strong class="ability-number">12</strong><div class="ability-track"><div class="ability-fill"></div></div></div>
+                <div class="ability-row" data-stat="magic"><span class="ability-name">Magic</span><strong class="ability-number">12</strong><div class="ability-track"><div class="ability-fill"></div></div></div>
+                <div class="ability-row" data-stat="charm"><span class="ability-name">Charm</span><strong class="ability-number">12</strong><div class="ability-track"><div class="ability-fill"></div></div></div>
+                <div class="ability-row" data-stat="intelligence"><span class="ability-name">Intelligence</span><strong class="ability-number">12</strong><div class="ability-track"><div class="ability-fill"></div></div></div>
+              </div>
+
+              <div class="soul-meters">
+                <div class="meter-block">
+                  <div class="meter-heading"><span>Stress</span><strong id="stressValue">18</strong></div>
+                  <div class="meter-track"><div id="stressBar" class="meter-fill stress"></div></div>
+                </div>
+                <div class="meter-block">
+                  <div class="meter-heading"><span>Sin</span><strong id="sinValue">0</strong></div>
+                  <div class="meter-track"><div id="sinBar" class="meter-fill sin"></div></div>
+                </div>
+              </div>
+              <p id="soulNote" class="soul-note">A calm heart makes room for wonder.</p>
+            </section>
+
+            <section class="panel perks-panel" aria-labelledby="perksHeading">
+              <div class="section-title-row"><h2 id="perksHeading">Little edges</h2><span class="tiny-label">PASSIVES</span></div>
+              <div id="perkList" class="perk-list"></div>
+            </section>
+          </aside>
+
+          <div class="main-column">
+            <section class="panel action-panel" aria-labelledby="actionHeading">
+              <p class="kicker">ONE DAY · ONE LITTLE CHOICE</p>
+              <h2 id="actionHeading">How will <span id="characterActionName">your character</span> spend today?</h2>
+              <p class="action-intro">Pick an activity, then let two six-sided dice decide how it goes. Every action uses the same 2d6 story engine.</p>
+              <label class="action-label" for="actionSelect">Today's plan</label>
+              <select id="actionSelect" class="action-select" aria-describedby="actionDescription"></select>
+              <p id="actionDescription" class="action-detail"></p>
+              <div class="action-footer">
+                <span id="actionCost" class="cost-note"><span class="cost-gem" aria-hidden="true">✧</span>No MP cost</span>
+                <button id="rollButton" class="primary-button roll-button" type="button">
+                  <span class="dice-icon" aria-hidden="true">⚄</span> Test 2d6 Action
+                </button>
+              </div>
+              <div id="endingBanner" class="ending-banner" hidden></div>
+            </section>
+
+            <section id="rollPanel" class="panel roll-panel" aria-labelledby="rollHeading" aria-live="polite">
+              <div class="roll-panel-head">
+                <h2 id="rollHeading" class="roll-heading">THE 2d6 RESOLUTION</h2>
+                <span id="tierBadge" class="tier-pill">READY TO ROLL</span>
+              </div>
+              <div class="roll-content">
+                <div id="diceStage" class="dice-stage" aria-label="Two six-sided dice">
+                  <div id="dieOne" class="die-face die-placeholder" aria-hidden="true">?</div>
+                  <span class="dice-plus" aria-hidden="true">+</span>
+                  <div id="dieTwo" class="die-face die-placeholder" aria-hidden="true">?</div>
+                </div>
+                <div class="roll-readout">
+                  <div class="roll-total-line"><span>Final total</span><strong id="rollTotal">—</strong></div>
+                  <p id="rollBreakdown" class="roll-breakdown">2d6 + Stat Modifier = Total</p>
+                  <p id="rollFlavor" class="roll-flavor">Choose a daily action to see how the dice tell their story.</p>
+                  <div id="effectChips" class="effect-chips"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel log-panel" aria-labelledby="logHeading">
+              <div class="log-head">
+                <h2 id="logHeading">The story so far</h2>
+                <p>Recent moments · newest first</p>
+              </div>
+              <ol id="activityLog" class="activity-list" aria-live="polite"></ol>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    // All mutable game data lives here; static catalogs below define the rules.
+    const gameState = {
+      version: 1,
+      phase: "creation",
+      creationDraft: { name: "", genderId: "", originId: "", keepsakeId: "" },
+      character: { name: "", gender: "female" },
+      time: {
+        day: 1,
+        totalDays: 40,
+        seasonLength: 10,
+        completed: false,
+        charmDecayRemainder: 0
+      },
+      stats: {
+        hp: 28,
+        maxHP: 28,
+        mp: 16,
+        maxMP: 16,
+        strength: 12,
+        magic: 12,
+        charm: 12,
+        intelligence: 12,
+        sin: 0,
+        stress: 18,
+        gold: 25
+      },
+      perks: [],
+      modifiers: { shopDiscount: 0, magicCostReduction: 0 },
+      flags: { highSocietyUnlocked: false },
+      daily: { locketShieldUsed: false },
+      lastRoll: null,
+      activityLog: [],
+      audio: { muted: false },
+      ui: { selectedAction: "strength", rolling: false, toast: "" }
+    };
+
+    const SEASONS = [
+      { name: "Spring", symbol: "✿" },
+      { name: "Summer", symbol: "☼" },
+      { name: "Autumn", symbol: "❧" },
+      { name: "Winter", symbol: "❄" }
+    ];
+
+    const GENDERS = [
+      { id: "female", name: "Female", icon: "♀", description: "She / her pronouns in the story." },
+      { id: "male", name: "Male", icon: "♂", description: "He / him pronouns in the story." }
+    ];
+
+    const PRONOUNS = {
+      female: { subject: "she", object: "her", possessive: "her", title: "Heroine" },
+      male: { subject: "he", object: "him", possessive: "his", title: "Hero" }
+    };
+
+    const ORIGINS = [
+      {
+        id: "fae_touched", name: "Fae-Touched", icon: "✧", slot: "Origin",
+        description: "Whenever an action raises Stress, regain 1 MP (once per action)."
+      },
+      {
+        id: "cursed_blood", name: "Cursed Blood", icon: "☾", slot: "Origin",
+        description: "At 20 or more Sin, Magic checks add +2 to the 2d6 total."
+      },
+      {
+        id: "noble_born", name: "Noble-Born", icon: "♜", slot: "Origin",
+        description: "Unlock the Court Salon; on days without a Charm activity, Charm decays at half rate."
+      }
+    ];
+
+    const KEEPSAKES = [
+      {
+        id: "merchant_signet", name: "Merchant's Signet", icon: "✦", slot: "Keepsake",
+        description: "Shop items cost 25% less; successful Village Errands earn +5 Gold."
+      },
+      {
+        id: "moonstone_locket", name: "Moonstone Locket", icon: "◌", slot: "Keepsake",
+        description: "Once each day, a failed roll has its Stress gain reduced by 2."
+      },
+      {
+        id: "spellkeepers_almanac", name: "Spellkeeper's Almanac", icon: "▤", slot: "Keepsake",
+        description: "Magic actions cost 1 less MP (minimum 0)."
+      }
+    ];
+
+    const TIERS = {
+      majorFailure: {
+        id: "majorFailure", label: "Major Failure", flavor: "A hard tumble. The setback is severe.",
+        threshold: "6 or less"
+      },
+      minorFailure: {
+        id: "minorFailure", label: "Minor Failure", flavor: "A small stumble. Stress rises, but tomorrow brings another chance.",
+        threshold: "7–8"
+      },
+      minorSuccess: {
+        id: "minorSuccess", label: "Minor Success", flavor: "Steady progress. The day's effort pays off.",
+        threshold: "9–11"
+      },
+      majorSuccess: {
+        id: "majorSuccess", label: "Major Success", flavor: "A bright breakthrough! There is extra growth, and the worry lifts a little.",
+        threshold: "12 or more"
+      }
+    };
+
+    const ACTIONS = [
+      {
+        id: "strength", title: "Practice sword forms", stat: "strength", mpCost: 0,
+        description: "A brisk morning drill builds Strength. Success restores a little HP; failure can leave the character winded."
+      },
+      {
+        id: "study", title: "Study the star almanac", stat: "intelligence", mpCost: 0,
+        description: "A quiet hour of study sharpens Intelligence. Success replenishes MP for future magic."
+      },
+      {
+        id: "spell", title: "Weave a moonlit spell", stat: "magic", mpCost: 2,
+        description: "Spend MP on a careful spell to practice Magic. The Spellkeeper's Almanac reduces its cost."
+      },
+      {
+        id: "market", title: "Run a village errand", stat: "charm", mpCost: 0,
+        description: "A useful day's work tests Charm and earns Gold on success. The Merchant's Signet adds +5 Gold."
+      },
+      {
+        id: "rite", title: "Trace a forbidden sigil", stat: "magic", mpCost: 1,
+        description: "A risky rite tests Magic and raises Sin: more on a failure, less on a breakthrough."
+      },
+      {
+        id: "court", title: "Attend the Court Salon", stat: "charm", mpCost: 0, requiresNoble: true,
+        description: "A high-society invitation tests Charm. Success brings a generous purse and a little prestige."
+      }
+    ];
+
+    const STAT_LABELS = {
+      strength: "Strength",
+      magic: "Magic",
+      charm: "Charm",
+      intelligence: "Intelligence"
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const creationScreen = $("#creationScreen");
+    const gameScreen = $("#gameScreen");
+    const creationForm = $("#creationForm");
+    const characterNameInput = $("#characterName");
+    const beginButton = $("#beginButton");
+    const creationHint = $("#creationHint");
+    const actionSelect = $("#actionSelect");
+    const rollButton = $("#rollButton");
+    const toastElement = $("#toast");
+    let toastTimeout = null;
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    function clamp(value, minimum, maximum) {
+      return Math.min(maximum, Math.max(minimum, value));
+    }
+
+    function perkIsActive(id) {
+      return gameState.perks.some((perk) => perk.id === id);
+    }
+
+    function getPronouns() {
+      return PRONOUNS[gameState.character.gender] || PRONOUNS.female;
+    }
+
+    function getSeason(day) {
+      const safeDay = clamp(day, 1, gameState.time.totalDays);
+      const index = Math.min(SEASONS.length - 1, Math.floor((safeDay - 1) / gameState.time.seasonLength));
+      return SEASONS[index];
+    }
+
+    function getSeasonDay(day) {
+      return ((day - 1) % gameState.time.seasonLength) + 1;
+    }
+
+    function renderChoiceGroup(container, name, choices) {
+      container.innerHTML = choices.map((choice) => `
+        <label class="choice-option">
+          <input class="visually-hidden" type="radio" name="${escapeHTML(name)}" value="${escapeHTML(choice.id)}" required>
+          <span class="choice-card">
+            <span class="choice-icon" aria-hidden="true">${escapeHTML(choice.icon)}</span>
+            <span class="choice-copy"><strong>${escapeHTML(choice.name)}</strong><small>${escapeHTML(choice.description)}</small></span>
+            <span class="choice-check" aria-hidden="true"></span>
+          </span>
+        </label>
+      `).join("");
+    }
+
+    function populateActionSelect() {
+      actionSelect.innerHTML = ACTIONS.map((action) => {
+        const locked = Boolean(action.requiresNoble && !gameState.flags.highSocietyUnlocked);
+        const label = locked ? `${action.title} — requires Noble-Born` : action.title;
+        return `<option value="${escapeHTML(action.id)}"${locked ? " disabled" : ""}>${escapeHTML(label)}</option>`;
+      }).join("");
+      if (ACTIONS.some((action) => action.id === gameState.ui.selectedAction && !(action.requiresNoble && !gameState.flags.highSocietyUnlocked))) {
+        actionSelect.value = gameState.ui.selectedAction;
+      } else {
+        gameState.ui.selectedAction = "strength";
+        actionSelect.value = "strength";
+      }
+      updateActionDetails();
+    }
+
+    function updateCreationDraft() {
+      gameState.creationDraft.name = characterNameInput.value.trim().slice(0, 18);
+      gameState.creationDraft.genderId = $("input[name='gender']:checked")?.value || "";
+      gameState.creationDraft.originId = $("input[name='origin']:checked")?.value || "";
+      gameState.creationDraft.keepsakeId = $("input[name='keepsake']:checked")?.value || "";
+      const ready = Boolean(gameState.creationDraft.name && gameState.creationDraft.genderId && gameState.creationDraft.originId && gameState.creationDraft.keepsakeId);
+      const art = $("#storybookArt");
+      const artGender = gameState.creationDraft.genderId || "female";
+      art.dataset.gender = artGender;
+      art.setAttribute("aria-label", `A young ${artGender === "male" ? "boy" : "girl"} adventurer stands beneath a bright moon near a cozy cottage`);
+      beginButton.disabled = !ready;
+      if (ready) {
+        creationHint.textContent = "Lovely. Their first day is waiting just beyond the door.";
+      } else {
+        const missing = [];
+        if (!gameState.creationDraft.name) missing.push("a name");
+        if (!gameState.creationDraft.genderId) missing.push("a gender");
+        if (!gameState.creationDraft.originId) missing.push("an origin");
+        if (!gameState.creationDraft.keepsakeId) missing.push("a keepsake");
+        creationHint.textContent = `Choose ${missing.join(", ")} to begin.`;
+      }
+    }
+
+    function buildPerks(origin, keepsake) {
+      gameState.perks = [
+        { id: origin.id, slot: origin.slot, name: origin.name, icon: origin.icon, description: origin.description },
+        { id: keepsake.id, slot: keepsake.slot, name: keepsake.name, icon: keepsake.icon, description: keepsake.description }
+      ];
+      gameState.modifiers.shopDiscount = keepsake.id === "merchant_signet" ? 0.25 : 0;
+      gameState.modifiers.magicCostReduction = keepsake.id === "spellkeepers_almanac" ? 1 : 0;
+      gameState.flags.highSocietyUnlocked = origin.id === "noble_born";
+    }
+
+    function startStory(event) {
+      event.preventDefault();
+      updateCreationDraft();
+      const gender = GENDERS.find((entry) => entry.id === gameState.creationDraft.genderId);
+      const origin = ORIGINS.find((entry) => entry.id === gameState.creationDraft.originId);
+      const keepsake = KEEPSAKES.find((entry) => entry.id === gameState.creationDraft.keepsakeId);
+      if (!gameState.creationDraft.name || !gender || !origin || !keepsake) {
+        updateCreationDraft();
+        creationHint.textContent = "Please choose a name, a gender, an origin, and a keepsake.";
+        return;
+      }
+
+      gameState.character.name = gameState.creationDraft.name;
+      gameState.character.gender = gender.id;
+      gameState.time = { day: 1, totalDays: 40, seasonLength: 10, completed: false, charmDecayRemainder: 0 };
+      gameState.stats = {
+        hp: 28, maxHP: 28, mp: 16, maxMP: 16,
+        strength: 12, magic: 12, charm: 12, intelligence: 12,
+        sin: 0, stress: 18, gold: 25
+      };
+      gameState.daily = { locketShieldUsed: false };
+      gameState.lastRoll = null;
+      gameState.activityLog = [];
+      gameState.ui.rolling = false;
+      gameState.ui.toast = "";
+      buildPerks(origin, keepsake);
+      gameState.phase = "playing";
+      gameState.activityLog.unshift({
+        kind: "story", day: 1, season: "Spring", title: "A new story begins",
+        message: `${gameState.character.name} steps into Spring with forty bright days ahead.`
+      });
+      populateActionSelect();
+      render();
+      AudioEngine.uiClick();
+    }
+
+    function findAction(actionOrId) {
+      if (typeof actionOrId === "string") return ACTIONS.find((action) => action.id === actionOrId) || null;
+      return actionOrId && ACTIONS.some((action) => action.id === actionOrId.id) ? actionOrId : null;
+    }
+
+    function tierForTotal(total) {
+      if (total <= 6) return TIERS.majorFailure;
+      if (total <= 8) return TIERS.minorFailure;
+      if (total <= 11) return TIERS.minorSuccess;
+      return TIERS.majorSuccess;
+    }
+
+    // Reusable 2d6 + floor(relevant Stat / 10) resolution. Optional fixed dice support deterministic tests.
+    function roll2d6(actionOrId, fixedDice) {
+      const action = findAction(actionOrId);
+      if (!action) throw new Error("Unknown action supplied to the 2d6 resolver.");
+      const dieOne = fixedDice ? clamp(Math.floor(fixedDice[0]), 1, 6) : Math.floor(Math.random() * 6) + 1;
+      const dieTwo = fixedDice ? clamp(Math.floor(fixedDice[1]), 1, 6) : Math.floor(Math.random() * 6) + 1;
+      const statValue = gameState.stats[action.stat];
+      const statModifier = Math.floor(statValue / 10);
+      let perkModifier = 0;
+      let perkLabel = "";
+      if (action.stat === "magic" && perkIsActive("cursed_blood") && gameState.stats.sin >= 20) {
+        perkModifier = 2;
+        perkLabel = "Cursed Blood";
+      }
+      const total = dieOne + dieTwo + statModifier + perkModifier;
+      const tier = tierForTotal(total);
+      const bonusPart = perkModifier ? ` + ${perkModifier} ${perkLabel}` : "";
+      const breakdown = `${dieOne} + ${dieTwo} + ${statModifier} ${action.stat.toUpperCase()}${bonusPart} = ${total}`;
+      return {
+        actionId: action.id,
+        dice: [dieOne, dieTwo],
+        stat: action.stat,
+        statValue,
+        statModifier,
+        perkModifier,
+        perkLabel,
+        total,
+        tierId: tier.id,
+        tierLabel: tier.label,
+        tierFlavor: tier.flavor,
+        breakdown
+      };
+    }
+
+    function maximumForStat(key) {
+      if (key === "hp") return gameState.stats.maxHP;
+      if (key === "mp") return gameState.stats.maxMP;
+      if (key === "gold") return Number.MAX_SAFE_INTEGER;
+      return 100;
+    }
+
+    function changeStat(key, amount, effects) {
+      const previous = gameState.stats[key];
+      const maximum = maximumForStat(key);
+      const next = clamp(previous + amount, 0, maximum);
+      gameState.stats[key] = next;
+      const actual = next - previous;
+      if (actual !== 0 && effects) {
+        const label = key === "hp" ? "HP" : key === "mp" ? "MP" : key.charAt(0).toUpperCase() + key.slice(1);
+        effects.push(`${label} ${actual > 0 ? "+" : ""}${actual}`);
+      }
+      return actual;
+    }
+
+    function changeStress(amount, effects, isFailure) {
+      if (amount > 0 && isFailure && perkIsActive("moonstone_locket") && !gameState.daily.locketShieldUsed) {
+        gameState.daily.locketShieldUsed = true;
+        const prevented = Math.min(2, amount);
+        amount -= prevented;
+        if (prevented > 0) effects.push(`Locket softened ${prevented} Stress`);
+      }
+      const actual = changeStat("stress", amount, null);
+      if (actual !== 0) effects.push(`Stress ${actual > 0 ? "+" : ""}${actual}`);
+      if (actual > 0 && perkIsActive("fae_touched")) {
+        const restored = changeStat("mp", 1, null);
+        if (restored > 0) effects.push("Fae-Touched restored 1 MP");
+      }
+      return actual;
+    }
+
+    function applyActionReward(action, tierId, effects) {
+      const major = tierId === "majorSuccess";
+      if (action.id === "strength") {
+        changeStat("hp", major ? 4 : 2, effects);
+      } else if (action.id === "study") {
+        changeStat("mp", major ? 4 : 2, effects);
+      } else if (action.id === "spell") {
+        changeStat("mp", major ? 3 : 1, effects);
+      } else if (action.id === "market") {
+        const signetBonus = perkIsActive("merchant_signet") ? 5 : 0;
+        changeStat("gold", (major ? 14 : 8) + signetBonus, effects);
+        if (signetBonus) effects.push("Signet bonus included (+5 Gold)");
+      } else if (action.id === "rite") {
+        const sinGain = tierId === "majorFailure" ? 8 : tierId === "minorFailure" ? 6 : tierId === "minorSuccess" ? 4 : 2;
+        changeStat("sin", sinGain, effects);
+      } else if (action.id === "court") {
+        changeStat("gold", major ? 12 : 6, effects);
+        if (major) effects.push("A courtly introduction is remembered");
+      }
+    }
+
+    function applyResolution(action, resolution, effects) {
+      switch (resolution.tierId) {
+        case "majorFailure":
+          changeStat(action.stat, -1, effects);
+          changeStat("hp", -2, effects);
+          changeStress(8, effects, true);
+          break;
+        case "minorFailure":
+          changeStress(4, effects, true);
+          break;
+        case "minorSuccess":
+          changeStat(action.stat, 1, effects);
+          applyActionReward(action, resolution.tierId, effects);
+          break;
+        case "majorSuccess":
+          changeStat(action.stat, 2, effects);
+          changeStress(-3, effects, false);
+          applyActionReward(action, resolution.tierId, effects);
+          break;
+      }
+    }
+
+    function closeDay(effects, action) {
+      if (action.stat !== "charm") {
+        if (perkIsActive("noble_born")) {
+          gameState.time.charmDecayRemainder += 0.5;
+          if (gameState.time.charmDecayRemainder >= 1) {
+            gameState.time.charmDecayRemainder -= 1;
+            changeStat("charm", -1, effects);
+          }
+        } else {
+          gameState.time.charmDecayRemainder = 0;
+          changeStat("charm", -1, effects);
+        }
+      }
+
+      if (gameState.time.day >= gameState.time.totalDays) {
+        gameState.time.completed = true;
+        effects.push("The forty-day year is complete");
+        return;
+      }
+
+      const previousSeason = getSeason(gameState.time.day).name;
+      gameState.time.day += 1;
+      gameState.daily.locketShieldUsed = false;
+      const newSeason = getSeason(gameState.time.day).name;
+      if (previousSeason !== newSeason) effects.push(`${newSeason} begins`);
+    }
+
+    function actualActionCost(action) {
+      if (action.stat !== "magic") return 0;
+      return Math.max(0, action.mpCost - gameState.modifiers.magicCostReduction);
+    }
+
+    function showToast(message) {
+      gameState.ui.toast = message;
+      toastElement.textContent = message;
+      toastElement.classList.add("visible");
+      window.clearTimeout(toastTimeout);
+      toastTimeout = window.setTimeout(() => {
+        gameState.ui.toast = "";
+        toastElement.classList.remove("visible");
+      }, 2600);
+    }
+
+    function performAction(actionId) {
+      if (gameState.phase !== "playing" || gameState.ui.rolling || gameState.time.completed) return false;
+      const action = findAction(actionId);
+      if (!action) return false;
+      if (action.requiresNoble && !gameState.flags.highSocietyUnlocked) {
+        showToast("The Court Salon is reserved for a Noble-Born character.");
+        return false;
+      }
+
+      const cost = actualActionCost(action);
+      if (gameState.stats.mp < cost) {
+        showToast(`${action.title} needs ${cost} MP. Study the almanac or choose another action.`);
+        return false;
+      }
+
+      gameState.ui.rolling = true;
+      const actionDay = gameState.time.day;
+      const season = getSeason(actionDay).name;
+      const resolution = roll2d6(action);
+      const effects = [];
+      if (cost > 0) changeStat("mp", -cost, effects);
+      applyResolution(action, resolution, effects);
+      closeDay(effects, action);
+
+      const tier = TIERS[resolution.tierId];
+      const entry = {
+        kind: "roll",
+        day: actionDay,
+        season,
+        actionId: action.id,
+        actionTitle: action.title,
+        stat: action.stat,
+        dice: resolution.dice,
+        statValue: resolution.statValue,
+        statModifier: resolution.statModifier,
+        perkModifier: resolution.perkModifier,
+        perkLabel: resolution.perkLabel,
+        total: resolution.total,
+        breakdown: resolution.breakdown,
+        tierId: resolution.tierId,
+        tierLabel: tier.label,
+        tierFlavor: tier.flavor,
+        effects: effects.slice()
+      };
+      gameState.lastRoll = entry;
+      gameState.activityLog.unshift(entry);
+
+      AudioEngine.diceRoll();
+      render();
+      window.setTimeout(() => {
+        gameState.ui.rolling = false;
+        AudioEngine.playTier(entry.tierId);
+        render();
+      }, 590);
+      return true;
+    }
+
+    function setBar(id, value, maximum) {
+      const element = document.getElementById(id);
+      const percentage = maximum > 0 ? clamp((value / maximum) * 100, 0, 100) : 0;
+      element.style.width = `${percentage}%`;
+      element.setAttribute("aria-valuenow", String(value));
+    }
+
+    function updateTime() {
+      const day = gameState.time.day;
+      const season = getSeason(day);
+      const dayOfSeason = getSeasonDay(day);
+      $("#seasonName").textContent = gameState.time.completed ? `${season.name} · Year's End` : season.name;
+      $("#seasonSymbol").textContent = season.symbol;
+      $("#dayDisplay").innerHTML = `DAY ${String(day).padStart(2, "0")} <small>OF ${gameState.time.seasonLength}</small>`;
+      const progressElement = $("#yearProgress");
+      const progressBar = progressElement.parentElement;
+      const completedDays = gameState.time.completed ? gameState.time.totalDays : day;
+      const percent = (completedDays / gameState.time.totalDays) * 100;
+      progressElement.style.width = `${percent}%`;
+      progressBar.setAttribute("aria-valuenow", String(completedDays));
+      progressBar.setAttribute("aria-valuetext", `${completedDays} of ${gameState.time.totalDays} days`);
+      $("#rollHeading").textContent = `${season.name.toUpperCase()} · DAY ${String(dayOfSeason).padStart(2, "0")} · THE 2d6 RESOLUTION`;
+    }
+
+    function updateStatus() {
+      const stats = gameState.stats;
+      const pronouns = getPronouns();
+      $("#characterStatusName").textContent = gameState.character.name;
+      $("#characterRole").textContent = pronouns.title;
+      $("#characterPortrait").dataset.gender = gameState.character.gender;
+      $("#characterActionName").textContent = gameState.character.name;
+      $("#gameLede").textContent = `One action each day. Four seasons to see who ${pronouns.subject} becomes.`;
+      $("#goldValue").textContent = String(stats.gold);
+      $("#hpValue").textContent = `${stats.hp} / ${stats.maxHP}`;
+      $("#mpValue").textContent = `${stats.mp} / ${stats.maxMP}`;
+      $("#stressValue").textContent = String(stats.stress);
+      $("#sinValue").textContent = String(stats.sin);
+      setBar("hpBar", stats.hp, stats.maxHP);
+      setBar("mpBar", stats.mp, stats.maxMP);
+      setBar("stressBar", stats.stress, 100);
+      setBar("sinBar", stats.sin, 100);
+
+      document.querySelectorAll(".ability-row[data-stat]").forEach((row) => {
+        const key = row.dataset.stat;
+        const value = stats[key];
+        row.querySelector(".ability-number").textContent = String(value);
+        row.querySelector(".ability-fill").style.width = `${clamp(value, 0, 100)}%`;
+      });
+
+      let note = "A calm heart makes room for wonder.";
+      if (stats.stress >= 75) note = `${pronouns.possessive[0].toUpperCase()}${pronouns.possessive.slice(1)} thoughts are crowded. A gentle day may help.`;
+      else if (stats.sin >= 20 && perkIsActive("cursed_blood")) note = "Cursed Blood stirs: Magic checks gain +2 at this Sin.";
+      else if (stats.sin >= 60) note = `The old sigils hum loudly beneath ${pronouns.possessive} skin.`;
+      $("#soulNote").textContent = note;
+    }
+
+    function updatePerks() {
+      $("#perkList").innerHTML = gameState.perks.map((perk) => `
+        <article class="perk-card">
+          <span class="perk-icon" aria-hidden="true">${escapeHTML(perk.icon)}</span>
+          <span><strong>${escapeHTML(perk.name)} <span class="tiny-label">· ${escapeHTML(perk.slot)}</span></strong><small>${escapeHTML(perk.description)}</small></span>
+        </article>
+      `).join("");
+    }
+
+    function faceMarkup(value) {
+      if (!value) return '<div class="die-face die-placeholder" aria-hidden="true">?</div>';
+      const pipLayouts = {
+        1: [[2, 2]],
+        2: [[1, 1], [3, 3]],
+        3: [[1, 1], [2, 2], [3, 3]],
+        4: [[1, 1], [1, 3], [3, 1], [3, 3]],
+        5: [[1, 1], [1, 3], [2, 2], [3, 1], [3, 3]],
+        6: [[1, 1], [1, 3], [2, 1], [2, 3], [3, 1], [3, 3]]
+      };
+      const pips = pipLayouts[value].map(([row, column]) => `<span class="pip" style="grid-row:${row};grid-column:${column}"></span>`).join("");
+      return `<div class="die-face" role="img" aria-label="Die shows ${value}">${pips}</div>`;
+    }
+
+    function updateLastRoll() {
+      const entry = gameState.lastRoll;
+      const panel = $("#rollPanel");
+      panel.classList.remove("has-majorSuccess", "has-majorFailure");
+      $("#diceStage").classList.toggle("is-rolling", gameState.ui.rolling && Boolean(entry));
+
+      if (!entry) {
+        const stage = $("#diceStage");
+        stage.innerHTML = `${faceMarkup(null)}<span class="dice-plus" aria-hidden="true">+</span>${faceMarkup(null)}`;
+        $("#tierBadge").className = "tier-pill";
+        $("#tierBadge").textContent = "READY TO ROLL";
+        $("#rollTotal").textContent = "—";
+        $("#rollBreakdown").textContent = "2d6 + Stat Modifier = Total";
+        $("#rollFlavor").textContent = "Choose a daily action to see how the dice tell their story.";
+        $("#effectChips").innerHTML = "";
+        return;
+      }
+
+      const stage = $("#diceStage");
+      stage.innerHTML = `${faceMarkup(entry.dice[0])}<span class="dice-plus" aria-hidden="true">+</span>${faceMarkup(entry.dice[1])}`;
+      stage.classList.toggle("is-rolling", gameState.ui.rolling);
+      const badge = $("#tierBadge");
+      badge.className = `tier-pill ${entry.tierId}`;
+      badge.textContent = entry.tierLabel;
+      $("#rollTotal").textContent = String(entry.total);
+      $("#rollBreakdown").textContent = entry.breakdown;
+      $("#rollFlavor").textContent = `${entry.actionTitle}: ${entry.tierFlavor}`;
+      $("#effectChips").innerHTML = entry.effects.slice(0, 6).map((effect) => {
+        const negative = /Stress \+|HP -|Gold -|Strength -|Magic -|Charm -|Intelligence -|Sin \+/.test(effect);
+        return `<span class="effect-chip${negative ? " negative" : ""}">${escapeHTML(effect)}</span>`;
+      }).join("");
+      if (entry.tierId === "majorSuccess" || entry.tierId === "majorFailure") panel.classList.add(`has-${entry.tierId}`);
+    }
+
+    function renderLogEntry(entry) {
+      if (entry.kind === "story") {
+        return `<li class="activity-entry">
+          <span class="log-seal" aria-hidden="true">✿</span>
+          <div>
+            <div class="log-meta"><span>${escapeHTML(entry.season)} · DAY ${String(entry.day).padStart(2, "0")}</span><span class="tier-text">PROLOGUE</span></div>
+            <h3 class="log-title">${escapeHTML(entry.title)}</h3>
+            <p class="log-copy">${escapeHTML(entry.message)}</p>
+          </div>
+        </li>`;
+      }
+      const effects = entry.effects.length
+        ? entry.effects.map((effect) => `<span class="log-effect">${escapeHTML(effect)}</span>`).join("")
+        : '<span class="log-effect">No lasting stat change</span>';
+      return `<li class="activity-entry">
+        <span class="log-seal" aria-hidden="true">⚄</span>
+        <div>
+          <div class="log-meta"><span>${escapeHTML(entry.season)} · DAY ${String(entry.day).padStart(2, "0")}</span><span class="tier-text ${escapeHTML(entry.tierId)}">${escapeHTML(entry.tierLabel)}</span></div>
+          <h3 class="log-title">${escapeHTML(entry.actionTitle)}</h3>
+          <p class="log-copy">${escapeHTML(entry.tierFlavor)}</p>
+          <span class="log-dice">${escapeHTML(entry.breakdown)} → ${escapeHTML(entry.tierLabel)}</span>
+          <div class="log-effects">${effects}</div>
+        </div>
+      </li>`;
+    }
+
+    function updateActivityLog() {
+      const list = $("#activityLog");
+      if (gameState.activityLog.length === 0) {
+        list.innerHTML = '<li class="empty-log">The first page is still blank. Choose a little adventure above.</li>';
+        return;
+      }
+      list.innerHTML = gameState.activityLog.map(renderLogEntry).join("");
+    }
+
+    function updateActionDetails() {
+      const action = findAction(gameState.ui.selectedAction) || ACTIONS[0];
+      $("#actionDescription").textContent = action.description;
+      const cost = actualActionCost(action);
+      $("#actionCost").innerHTML = cost > 0
+        ? `<span class="cost-gem" aria-hidden="true">✧</span>Costs ${cost} MP`
+        : '<span class="cost-gem" aria-hidden="true">✧</span>No MP cost';
+    }
+
+    function updateGameControls() {
+      const stopped = gameState.time.completed;
+      rollButton.disabled = stopped || gameState.ui.rolling;
+      actionSelect.disabled = stopped || gameState.ui.rolling;
+      $("#endingBanner").hidden = !stopped;
+      if (stopped) {
+        $("#endingBanner").textContent = `${gameState.character.name}'s forty-day year is complete. The next chapter can build on this state: final stats, passives, and the full activity log are ready for the next module.`;
+        rollButton.textContent = "Year complete";
+      } else if (gameState.ui.rolling) {
+        rollButton.innerHTML = '<span class="dice-icon" aria-hidden="true">⚄</span> The dice are tumbling…';
+      } else {
+        rollButton.innerHTML = '<span class="dice-icon" aria-hidden="true">⚄</span> Test 2d6 Action';
+      }
+    }
+
+    function updateSoundButton() {
+      const muted = gameState.audio.muted;
+      $("#soundToggle").setAttribute("aria-pressed", String(muted));
+      $("#soundToggle").setAttribute("aria-label", muted ? "Turn sound on" : "Turn sound off");
+      $("#soundIcon").textContent = muted ? "♪̸" : "♫";
+      $("#soundLabel").textContent = muted ? "Sound off" : "Sound on";
+    }
+
+    function render() {
+      const playing = gameState.phase === "playing";
+      creationScreen.hidden = playing;
+      gameScreen.hidden = !playing;
+      updateSoundButton();
+      if (!playing) return;
+      populateActionSelect();
+      updateTime();
+      updateStatus();
+      updatePerks();
+      updateLastRoll();
+      updateActivityLog();
+      updateGameControls();
+    }
+
+    const AudioEngine = (() => {
+      let context = null;
+
+      function getContext() {
+        if (gameState.audio.muted) return null;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        try {
+          if (!context) context = new AudioContextClass();
+          if (context.state === "suspended") context.resume().catch(() => {});
+          return context;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function note(frequency, delay, duration, waveform, volume) {
+        const audio = getContext();
+        if (!audio) return;
+        try {
+          const oscillator = audio.createOscillator();
+          const gain = audio.createGain();
+          const start = audio.currentTime + delay;
+          oscillator.type = waveform || "sine";
+          oscillator.frequency.setValueAtTime(frequency, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(volume || 0.025, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          oscillator.connect(gain);
+          gain.connect(audio.destination);
+          oscillator.start(start);
+          oscillator.stop(start + duration + 0.02);
+        } catch (error) {
+          // Sound is decorative; game actions continue if a browser blocks audio.
+        }
+      }
+
+      return Object.freeze({
+        uiClick() {
+          note(620, 0, .055, "sine", .025);
+          note(880, .025, .05, "sine", .014);
+        },
+        diceRoll() {
+          for (let index = 0; index < 6; index += 1) {
+            const frequency = 170 + Math.random() * 340;
+            note(frequency, index * .052, .045, index % 2 ? "triangle" : "square", .012);
+          }
+          note(470, .31, .07, "sine", .018);
+        },
+        minorSuccess() {
+          note(523.25, 0, .13, "sine", .028);
+          note(659.25, .105, .18, "sine", .028);
+        },
+        majorSuccess() {
+          note(523.25, 0, .15, "sine", .026);
+          note(659.25, .1, .16, "sine", .027);
+          note(783.99, .2, .18, "sine", .03);
+          note(1046.5, .32, .27, "triangle", .026);
+        },
+        minorFailure() {
+          note(392, 0, .15, "triangle", .022);
+          note(329.63, .11, .18, "triangle", .02);
+        },
+        majorFailure() {
+          note(349.23, 0, .16, "triangle", .025);
+          note(261.63, .12, .18, "triangle", .024);
+          note(196, .26, .25, "sine", .022);
+        },
+        playTier(tierId) {
+          if (tierId === "majorSuccess") this.majorSuccess();
+          else if (tierId === "minorSuccess") this.minorSuccess();
+          else if (tierId === "majorFailure") this.majorFailure();
+          else this.minorFailure();
+        }
+      });
+    })();
+
+    renderChoiceGroup($("#genderChoices"), "gender", GENDERS);
+    renderChoiceGroup($("#originChoices"), "origin", ORIGINS);
+    renderChoiceGroup($("#keepsakeChoices"), "keepsake", KEEPSAKES);
+    populateActionSelect();
+    updateCreationDraft();
+    render();
+
+    characterNameInput.addEventListener("input", updateCreationDraft);
+    creationForm.addEventListener("change", (event) => {
+      if (event.target.matches("input[type='radio']")) AudioEngine.uiClick();
+      updateCreationDraft();
+    });
+    creationForm.addEventListener("submit", startStory);
+    actionSelect.addEventListener("change", () => {
+      gameState.ui.selectedAction = actionSelect.value;
+      updateActionDetails();
+      AudioEngine.uiClick();
+    });
+    rollButton.addEventListener("click", () => performAction(actionSelect.value));
+    $("#soundToggle").addEventListener("click", () => {
+      gameState.audio.muted = !gameState.audio.muted;
+      updateSoundButton();
+      if (!gameState.audio.muted) AudioEngine.uiClick();
+    });
+
+    // Convenient, stable hooks for future game modules and deterministic browser-console testing.
+    window.gameState = gameState;
+    window.gameEngine = Object.freeze({
+      roll2d6,
+      performAction,
+      tierForTotal,
+      render,
+      getActionCost: (actionId) => {
+        const action = findAction(actionId);
+        return action ? actualActionCost(action) : null;
+      },
+      actions: ACTIONS.map((action) => ({ ...action })),
+      tiers: Object.fromEntries(Object.entries(TIERS).map(([key, tier]) => [key, { ...tier }]))
+    });
+  </script>
+</body>
+</html>
