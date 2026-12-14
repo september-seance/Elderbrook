@@ -1294,6 +1294,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
+    .chronicle-tools{display:flex;gap:.55rem;flex-wrap:wrap;margin:0 0 1rem}.chronicle-tools[hidden]{display:none}.chronicle-tools button,.story-choice,.gallery-close{border:1px solid #bfa58a;border-radius:10px;background:#fffaf2;color:#493d3a;padding:.65rem .9rem;cursor:pointer;font:inherit}.chronicle-tools button:hover,.story-choice:hover,.gallery-close:hover{background:#f4e4d1}.story-overlay{position:fixed;inset:0;z-index:1000;background:rgba(38,31,43,.72);display:grid;place-items:center;padding:1rem;overflow:auto}.story-overlay[hidden]{display:none}.story-card{width:min(680px,100%);max-height:90vh;overflow:auto;background:#fffaf2;border:1px solid #d6bca0;border-radius:20px;box-shadow:0 20px 70px #241c2b77;padding:clamp(1.3rem,4vw,2.6rem);color:#493d3a;animation:story-enter .25s ease-out}.story-card h2{font-family:Georgia,serif;font-size:2rem;margin:.4rem 0}.story-card p{line-height:1.65}.story-choices{display:grid;gap:.6rem;margin-top:1.2rem}.story-choice{text-align:left}.story-choice strong,.story-choice small{display:block}.story-choice small{margin-top:.2rem;line-height:1.4}.ending-badge{display:grid;place-items:center;width:90px;height:90px;border-radius:50%;font-size:3rem;background:var(--ending-color,#dfca94);box-shadow:0 0 0 7px #fff8,0 0 0 9px var(--ending-color,#dfca94);margin:1rem auto}.ending-card{text-align:center;border-top:8px solid var(--ending-color,#dfca94)}.ending-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:1rem 0}.ending-stats span{background:#f2e9de;border-radius:99px;padding:.35rem .65rem}.gallery-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem}.gallery-item{border:1px solid #dfd0bf;border-radius:12px;padding:.8rem}.gallery-item.locked{opacity:.55}.story-kicker{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#9a6b5a;font-weight:bold}@keyframes story-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.story-card{animation:none}}
   </style>
 </head>
 <body>
@@ -1316,6 +1317,7 @@
     </header>
 
     <main>
+      <div class="chronicle-tools" id="creationTools"><button type="button" id="loadFromTitle">Load saved game</button><button type="button" class="open-gallery">Ending gallery</button></div>
       <section id="creationScreen" class="creation-grid" aria-labelledby="creationTitle">
         <div class="scene-card">
           <span class="scene-ribbon">A NEW CHAPTER · 40 DAYS</span>
@@ -1448,6 +1450,7 @@
       </section>
 
       <section id="gameScreen" class="game-screen" aria-labelledby="gameTitle" hidden>
+        <div class="chronicle-tools" aria-label="Chronicle"><button type="button" id="saveGame">Save game</button><button type="button" id="loadGame">Load game</button><button type="button" class="open-gallery">Ending gallery</button></div>
         <div class="game-heading">
           <div>
             <p class="kicker">YEAR ONE · A SEASONAL STORY</p>
@@ -1598,6 +1601,7 @@
       </section>
     </main>
   </div>
+  <div id="storyOverlay" class="story-overlay" hidden><div id="storyCard" class="story-card" role="dialog" aria-modal="true" aria-labelledby="storyTitle"></div></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1661,6 +1665,8 @@
       audio: { muted: false },
       ui: { selectedAction: "blacksmith", rolling: false, toast: "" }
     };
+
+    const initialState = JSON.parse(JSON.stringify(gameState));
 
     const SEASONS = [
       { name: "Spring", symbol: "✿" },
@@ -2160,6 +2166,9 @@
       gameState.ui.selectedAction = "blacksmith";
       gameState.lastRoll = null;
       gameState.activityLog = [];
+      gameState.calendar = { queue: [] };
+      gameState.dungeonClears = 0;
+      gameState.endingId = null;
       gameState.ui.rolling = false;
       gameState.ui.toast = "";
       buildPerks(origin, keepsake);
@@ -2168,6 +2177,7 @@
         kind: "story", day: 1, season: "Spring", title: "A new story begins",
         message: `${gameState.character.name} steps into Spring with forty bright days ahead.`
       });
+      scheduleCalendarDay(1);
       populateActionSelect();
       render();
       AudioEngine.uiClick();
@@ -2366,6 +2376,7 @@
 
       const previousSeason = getSeason(gameState.time.day).name;
       gameState.time.day += 1;
+      scheduleCalendarDay(gameState.time.day);
       gameState.daily.locketShieldUsed = false;
       const newSeason = getSeason(gameState.time.day).name;
       if (previousSeason !== newSeason) effects.push(`${newSeason} begins`);
@@ -3375,6 +3386,7 @@
       const area = findDungeonArea(gameState.dungeon.tierId);
       const summary = gameState.dungeon.runSummary;
       const cleared = gameState.dungeon.phase === "cleared";
+      if (cleared) gameState.dungeonClears = (gameState.dungeonClears || 0) + 1;
       const roomsCleared = gameState.dungeon.roomHistory.length;
       const expeditionDay = gameState.dungeon.dayStarted || gameState.time.day;
       const season = getSeason(expeditionDay).name;
@@ -3885,7 +3897,7 @@
       if (gameState.dungeon.lastFaintNote) $("#faintBanner").textContent = gameState.dungeon.lastFaintNote;
       $("#endingBanner").hidden = !stopped;
       if (stopped) {
-        $("#endingBanner").textContent = `${gameState.character.name}'s forty-day year is complete. The next chapter can build on this state: final stats, passives, rare relics, and the full activity log are ready for the next module.`;
+        $("#endingBanner").textContent = "The forty-day year is complete.";
         rollButton.textContent = "Year complete";
       } else if (gameState.ui.rolling) {
         rollButton.innerHTML = '<span class="dice-icon" aria-hidden="true">⚄</span> The dice are tumbling…';
@@ -3907,6 +3919,7 @@
     function render() {
       const playing = gameState.phase === "playing";
       creationScreen.hidden = playing;
+      $("#creationTools").hidden = playing;
       gameScreen.hidden = !playing;
       updateSoundButton();
       if (!playing) return;
@@ -3919,6 +3932,7 @@
       updateLastRoll();
       updateActivityLog();
       updateGameControls();
+      advanceChronicle();
     }
 
     const AudioEngine = (() => {
@@ -4093,6 +4107,159 @@
       });
     })();
 
+    // Calendar entries are queued when a day starts, including days spent recovering.
+    const CALENDAR_EVENTS = {
+      spring: { title: "The Blossom Petition", text: "At the spring fair, a noble's guards turn away villagers seeking help for a blighted orchard. One conversation could change the harvest.", stat: "charm", check: "Persuade the noble", success: { charm: 3, gold: 15 }, failure: { stress: 6 }, kind: "Offer your own help", kindEffects: { sin: -4, stress: 3 }, dark: "Take a bribe to look away", darkEffects: { gold: 25, sin: 7 } },
+      summer: { title: "Midsummer's Broken Ward", text: "Blue fire crawls across the old bridge. A curse has trapped the festival's lanterns, and the river is rising beneath them.", stat: "magic", check: "Dispel the curse", success: { magic: 4, gold: 15 }, failure: { stress: 8, hp: -4 }, kind: "Lead the crowd to safety", kindEffects: { sin: -4, charm: 2 }, dark: "Bottle the curse for a collector", darkEffects: { gold: 30, sin: 8 } },
+      autumn: { title: "The Harvest Ledger", text: "A guild ledger reveals that grain meant for winter has vanished. The merchants offer a reward for discretion; hungry families wait outside.", stat: "intelligence", check: "Trace the missing grain", success: { intelligence: 4, gold: 20 }, failure: { stress: 7 }, kind: "Share your own provisions", kindEffects: { sin: -5, gold: -10 }, dark: "Sell the ledger to the highest bidder", darkEffects: { gold: 35, sin: 8 } },
+      traveler: { title: "A Stranger at the Gate", text: "A weary traveler asks for an escort past the treeline. Their sealed purse would be easy to take, but their gratitude might be worth more.", stat: "strength", check: "Escort them through the woods", success: { strength: 3, gold: 18 }, failure: { hp: -5, stress: 5 }, kind: "Share a meal and directions", kindEffects: { sin: -3, charm: 2 }, dark: "Steal the purse", darkEffects: { gold: 24, sin: 6 } },
+      spirit: { title: "The Well's Whisper", text: "A voice in the village well offers a secret in exchange for a promise. The water reflects a face older and wiser than your own.", stat: "magic", check: "Unravel the spirit's riddle", success: { magic: 3, intelligence: 2 }, failure: { stress: 6 }, kind: "Promise to protect the well", kindEffects: { sin: -4, mp: 4 }, dark: "Bind the spirit to your service", darkEffects: { magic: 3, sin: 7 } },
+      court: { title: "An Invitation in Wax", text: "A court messenger seeks a companion for a delicate negotiation. Behind the velvet invitation lies a chance to influence the town's future.", stat: "charm", check: "Negotiate for Elderbrook", success: { charm: 4, gold: 15 }, failure: { stress: 6 }, kind: "Speak for the overlooked", kindEffects: { sin: -3, charm: 2 }, dark: "Trade favors for coin", darkEffects: { gold: 25, sin: 6 } }
+    };
+    const ENDINGS = [
+      { id:"shadow", title:"Shadow Empress", icon:"☾", color:"#755477", text:"From whispered bargains and dangerous ambition, a dominion rises. Your name travels ahead of you like a shadow across candlelight. The throne is yours, but the people closest to it know how much it cost." },
+      { id:"paladin", title:"Radiant Paladin", icon:"☀", color:"#e0bc65", text:"You take up a bright oath, not because the world is without darkness, but because you have seen it. Villages light their windows when your banner approaches, and the vulnerable find a champion at their door." },
+      { id:"archmage", title:"Archmage of the Tower", icon:"✧", color:"#a69ada", text:"The tower opens its highest chamber to you. In its library you teach apprentices to question old certainties, and by its windows you turn difficult magic toward a kinder future." },
+      { id:"consort", title:"Royal Consort", icon:"♛", color:"#df9eae", text:"A friendship forged through honest conversation grows into a place beside the crown. At court your grace becomes a bridge between palace and village, and your voice reaches rooms once closed to Elderbrook." },
+      { id:"tycoon", title:"Guild Tycoon", icon:"◆", color:"#d6ae5e", text:"Your ledgers become the foundation of a thriving guild. Caravans carry Elderbrook's craft beyond the hills, and you discover that wealth can build doors as well as lock them." },
+      { id:"hero", title:"Hero of Legend", icon:"★", color:"#e4a975", text:"Songs cannot agree on your greatest gift: courage, wit, magic, or the kindness that held them together. You leave the roads safer than you found them, and a new generation sets out with your story in its heart." },
+      { id:"mercenary", title:"Wandering Mercenary", icon:"⚔", color:"#a7b4a3", text:"You choose the open road, carrying hard-won skill and a practical sense of honor. Every contract brings another village, another fire to share, and another chance to decide what kind of hero you will be." },
+      { id:"townsperson", title:"Humble Townsperson", icon:"⌂", color:"#b9c99e", text:"You make a home where your story began. There are gardens to tend, neighbors to welcome, and evenings when the ordinary warmth of a familiar window feels like an adventure all its own." }
+    ];
+    const SAVE_KEY = "elderbrook.save.v1", GALLERY_KEY = "elderbrook.endings.v1";
+    let overlayMode = "", galleryReturn = "";
+    function readGallery() {
+      try { const value = JSON.parse(localStorage.getItem(GALLERY_KEY) || "[]"); return Array.isArray(value) ? value.filter(id => ENDINGS.some(e => e.id === id)) : []; } catch (_) { return []; }
+    }
+    function scheduleCalendarDay(day) {
+      if (!gameState.calendar) gameState.calendar = { queue: [] };
+      const milestones = { 10:"spring", 20:"summer", 30:"autumn" };
+      let id = milestones[day];
+      if (!id && Math.random() < .25) { const randoms = ["traveler", "spirit", "court"]; id = randoms[Math.floor(Math.random() * randoms.length)]; }
+      if (id) gameState.calendar.queue.push({ id, day });
+    }
+    function showStory(content, mode, extraClass = "") {
+      overlayMode = mode;
+      const overlay = $("#storyOverlay"), card = $("#storyCard");
+      card.className = `story-card ${extraClass}`;
+      card.innerHTML = content;
+      overlay.hidden = false;
+      const first = card.querySelector("button"); if (first) first.focus();
+    }
+    function hideStory() { $("#storyOverlay").hidden = true; overlayMode = ""; }
+    function showCalendarEvent(entry) {
+      const e = CALENDAR_EVENTS[entry.id];
+      const trait = gameState.perks[0];
+      showStory(`<div class="story-kicker">${escapeHTML(getSeason(entry.day).name)} · Day ${entry.day} · A chance encounter</div><h2 id="storyTitle">${escapeHTML(e.title)}</h2><p>${escapeHTML(e.text)}</p><div class="story-choices"><button class="story-choice" data-event-choice="check"><strong>[${escapeHTML(STAT_LABELS[e.stat])} check] ${escapeHTML(e.check)}</strong><small>Roll 2d6 + your stat modifier; success brings a reward.</small></button><button class="story-choice" data-event-choice="kind"><strong>${escapeHTML(e.kind)}</strong><small>A compassionate choice; may reduce Sin.</small></button><button class="story-choice" data-event-choice="dark"><strong>${escapeHTML(e.dark)}</strong><small>A tempting shortcut that increases Sin.</small></button><button class="story-choice" data-event-choice="trait"><strong>Draw on ${escapeHTML(trait ? trait.name : "your past")}</strong><small>Your origin shapes a personal response.</small></button></div>`, "event");
+    }
+    function resolveCalendarChoice(choice) {
+      const entry = gameState.calendar.queue[0], e = entry && CALENDAR_EVENTS[entry.id];
+      if (!e || !["check","kind","dark","trait"].includes(choice)) return;
+      let effects = [], message = "", resolution = null;
+      if (choice === "check") {
+        resolution = roll2d6Check({ id:"calendar_" + entry.id, stat:e.stat });
+        const success = resolution.tierId === "minorSuccess" || resolution.tierId === "majorSuccess";
+        Object.entries(success ? e.success : e.failure).forEach(([key,value]) => key === "stress" ? changeStress(value,effects,!success) : changeStat(key,value,effects));
+        message = `${success ? "Your effort succeeds." : "The attempt goes awry."} ${resolution.breakdown} · ${resolution.tierLabel}.`;
+        AudioEngine.playTier(resolution.tierId);
+      } else if (choice === "trait") {
+        const origin = gameState.creationDraft.originId;
+        const bonuses = { fae_touched:{magic:2,mp:3}, noble_born:{charm:3}, cursed_blood:{magic:3,sin:2} };
+        const chosen = bonuses[origin] || { strength:2, stress:-3 };
+        Object.entries(chosen).forEach(([key,value]) => key === "stress" ? changeStress(value,effects,false) : changeStat(key,value,effects));
+        message = `Your ${gameState.perks[0].name} background guides your answer, giving the encounter a meaning only you could have found.`;
+        AudioEngine.uiClick();
+      } else {
+        Object.entries(choice === "kind" ? e.kindEffects : e.darkEffects).forEach(([key,value]) => key === "stress" ? changeStress(value,effects,false) : changeStat(key,value,effects));
+        message = choice === "kind" ? "You choose compassion, and someone in Elderbrook remembers." : "You take the easier reward, though the choice leaves its mark.";
+        AudioEngine.uiClick();
+      }
+      if (!effects.length) effects.push("No stats changed");
+      gameState.calendar.queue.shift();
+      gameState.activityLog.unshift({kind:"story", day:entry.day, season:getSeason(entry.day).name, title:e.title, label:"CALENDAR EVENT", message, effects});
+      showStory(`<div class="story-kicker">A choice made</div><h2 id="storyTitle">${escapeHTML(e.title)}</h2><p>${escapeHTML(message)}</p><div class="ending-stats">${effects.map(x=>`<span>${escapeHTML(x)}</span>`).join("")}</div><button class="gallery-close" data-story-continue>Continue</button>`, "result");
+      updateStatus(); updateActivityLog();
+    }
+    function evaluateEnding(state) {
+      const s = state.stats, clears = state.dungeonClears || 0, origin = state.creationDraft.originId, keepsake = state.creationDraft.keepsakeId;
+      if (s.sin >= 40) return "shadow";
+      if (s.strength >= 35 && s.sin <= 10 && clears >= 1) return "paladin";
+      if (s.magic >= 40 && (s.magic >= s.charm || keepsake === "spellkeepers_almanac")) return "archmage";
+      if (s.charm >= (origin === "noble_born" ? 30 : 40)) return "consort";
+      if (s.gold >= (keepsake === "merchant_signet" ? 250 : 300)) return "tycoon";
+      if (clears >= 2 && Math.min(s.strength,s.magic,s.charm,s.intelligence) >= 20) return "hero";
+      if (s.strength >= 25 || clears >= 1) return "mercenary";
+      return "townsperson";
+    }
+    function showEnding() {
+      if (!gameState.endingId) {
+        gameState.endingId = evaluateEnding(gameState);
+        const gallery = readGallery();
+        if (!gallery.includes(gameState.endingId)) {
+          gallery.push(gameState.endingId);
+          try { localStorage.setItem(GALLERY_KEY, JSON.stringify(gallery)); } catch (_) { showToast("Ending unlocked, but browser storage is unavailable."); }
+        }
+        AudioEngine.lootDiscovery(true);
+      }
+      const e = ENDINGS.find(x=>x.id === gameState.endingId) || ENDINGS[7], s = gameState.stats;
+      const origin = gameState.perks[0], keepsake = gameState.perks[1];
+      const stats = [["Strength",s.strength],["Magic",s.magic],["Charm",s.charm],["Intelligence",s.intelligence],["HP",`${s.hp}/${s.maxHP}`],["MP",`${s.mp}/${s.maxMP}`],["Stress",s.stress],["Sin",s.sin],["Gold",s.gold],["Dungeon clears",gameState.dungeonClears || 0]];
+      showStory(`<div class="story-kicker">Epilogue &amp; Future · Day 40</div><div class="ending-badge" aria-hidden="true">${e.icon}</div><h2 id="storyTitle">${escapeHTML(e.title)}</h2><p>${escapeHTML(gameState.character.name)}, ${escapeHTML(e.text)}</p><p>Your ${escapeHTML(origin ? origin.name : "unique")} beginnings and ${escapeHTML(keepsake ? keepsake.name : "cherished keepsake")} remain part of your story. Whatever comes next, the choices you made in Elderbrook are yours to carry.</p><div class="ending-stats">${stats.map(([k,v])=>`<span>${escapeHTML(k)}: <strong>${escapeHTML(v)}</strong></span>`).join("")}</div><div class="story-choices"><button class="story-choice" data-new-game><strong>Play Again (New Game+)</strong><small>Begin a fresh story; your discovered endings remain in the gallery.</small></button><button class="story-choice" data-gallery><strong>View ending gallery</strong></button></div>`, "ending", "ending-card");
+      $("#storyCard").style.setProperty("--ending-color",e.color);
+    }
+    function advanceChronicle() {
+      if (overlayMode || gameState.ui.rolling || gameState.dungeon.active) return;
+      if (gameState.calendar && gameState.calendar.queue.length) { showCalendarEvent(gameState.calendar.queue[0]); return; }
+      if (gameState.time.completed) showEnding();
+    }
+    function showGallery() {
+      galleryReturn = overlayMode;
+      const found = readGallery();
+      showStory(`<div class="story-kicker">Your collection · ${found.length} / ${ENDINGS.length}</div><h2 id="storyTitle">Ending Gallery</h2><p>Each completed story adds its ending to your chronicle on this browser.</p><div class="gallery-list">${ENDINGS.map(e=>found.includes(e.id) ? `<div class="gallery-item"><strong>${e.icon} ${escapeHTML(e.title)}</strong><p>Discovered</p></div>` : `<div class="gallery-item locked"><strong>✦ Undiscovered</strong><p>Complete another story to reveal it.</p></div>`).join("")}</div><p><button class="gallery-close" data-close-gallery>Close gallery</button></p>`, "gallery");
+    }
+    function saveGame() {
+      if (gameState.phase !== "playing" || gameState.dungeon.active || gameState.ui.rolling || overlayMode) { showToast("Save from town after the current event or roll."); return false; }
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(gameState)); showToast("Your story has been saved."); return true; } catch (_) { showToast("Could not save: browser storage is unavailable or full."); return false; }
+    }
+    function loadGame() {
+      if (gameState.ui.rolling || gameState.dungeon.active || overlayMode) { showToast("Return to town and finish the current event before loading."); return false; }
+      try {
+        const raw = localStorage.getItem(SAVE_KEY); if (!raw) { showToast("No saved story found."); return false; }
+        const saved = JSON.parse(raw);
+        if (!saved || saved.version !== 1 || saved.phase !== "playing" || !saved.stats || !saved.time || !saved.dungeon || !saved.ui || !Array.isArray(saved.perks) || !Array.isArray(saved.activityLog) || !saved.character || !saved.creationDraft || !saved.modifiers || !saved.flags || !saved.daily || !saved.inventory || !saved.equipment || !saved.audio) throw new Error("Invalid save");
+        Object.keys(gameState).forEach(k=>delete gameState[k]); Object.assign(gameState, saved);
+        gameState.ui.rolling = false; gameState.ui.toast = "";
+        if (!gameState.calendar || !Array.isArray(gameState.calendar.queue)) gameState.calendar = {queue:[]};
+        if (!Number.isFinite(gameState.dungeonClears)) gameState.dungeonClears = gameState.activityLog.filter(e=>e.label === "DUNGEON CLEARED").length;
+        hideStory(); render(); showToast("Your saved story has been restored."); return true;
+      } catch (_) { showToast("Could not load this save; it may be damaged or storage is unavailable."); return false; }
+    }
+    function newGame() {
+      const muted = gameState.audio.muted;
+      Object.keys(gameState).forEach(k=>delete gameState[k]); Object.assign(gameState, JSON.parse(JSON.stringify(initialState)));
+      gameState.audio.muted = muted; creationForm.reset(); characterNameInput.value = "";
+      hideStory(); updateCreationDraft(); render(); window.scrollTo(0,0);
+    }
+    $("#saveGame").addEventListener("click",saveGame);
+    $("#loadGame").addEventListener("click",loadGame);
+    $("#loadFromTitle").addEventListener("click",loadGame);
+    document.querySelectorAll(".open-gallery").forEach(button=>button.addEventListener("click",showGallery));
+    $("#storyCard").addEventListener("click", event => {
+      const button = event.target.closest("button"); if (!button) return;
+      if (button.dataset.eventChoice) resolveCalendarChoice(button.dataset.eventChoice);
+      else if (button.hasAttribute("data-story-continue")) { hideStory(); render(); }
+      else if (button.hasAttribute("data-new-game")) newGame();
+      else if (button.hasAttribute("data-gallery")) showGallery();
+      else if (button.hasAttribute("data-close-gallery")) { const previous = galleryReturn; hideStory(); if (previous === "ending") showEnding(); else if (gameState.phase === "playing") render(); }
+    });
+    // Keep keyboard focus inside the active modal.
+    $("#storyOverlay").addEventListener("keydown", event => {
+      if (event.key !== "Tab") return;
+      const buttons = [...$("#storyCard").querySelectorAll("button:not(:disabled)")]; if (!buttons.length) return;
+      if (event.shiftKey && document.activeElement === buttons[0]) { event.preventDefault(); buttons[buttons.length-1].focus(); }
+      else if (!event.shiftKey && document.activeElement === buttons[buttons.length-1]) { event.preventDefault(); buttons[0].focus(); }
+    });
+
     renderChoiceGroup($("#genderChoices"), "gender", GENDERS);
     renderChoiceGroup($("#originChoices"), "origin", ORIGINS);
     renderChoiceGroup($("#keepsakeChoices"), "keepsake", KEEPSAKES);
@@ -4182,6 +4349,7 @@
       rareItems: DUNGEON_ITEMS.map((item) => ({ ...item })),
       dungeonAreas: DUNGEON_AREAS.map((area) => ({ ...area })),
       tierForTotal,
+      evaluateEnding, saveGame, loadGame,
       render,
       getActionCost: (actionId) => {
         const action = findAction(actionId);
