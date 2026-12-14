@@ -602,13 +602,614 @@
       font-size: 10px;
       line-height: 1.45;
     }
+    .faint-banner {
+      margin-top: 12px;
+      padding: 11px 13px;
+      color: #7d3f4d;
+      background: #fae8e6;
+      border: 1px solid #e7c0be;
+      border-radius: 12px;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    .shop-town-note {
+      margin: 8px 0 10px;
+      padding: 8px 10px;
+      color: #7c5c4a;
+      background: #faf1dc;
+      border: 1px solid #e7d5b1;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .relic-tag {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      color: #7b4e73;
+      background: #efe3f3;
+      border: 1px solid #dbc6e2;
+      border-radius: 999px;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .stat-boost-note {
+      color: #5b7850;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      margin-left: 3px;
+    }
+
+    /* Dungeon destination picker (inside daily action panel) */
+    .dungeon-picker {
+      margin: 12px 0 14px;
+    }
+    .dungeon-picker-label {
+      margin: 0 0 8px;
+      color: #665650;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .dungeon-tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .dungeon-tier-card {
+      display: grid;
+      gap: 4px;
+      padding: 11px 11px 10px;
+      text-align: left;
+      background: #fffdf8;
+      border: 1.5px solid #e6d7c3;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .dungeon-tier-card:hover {
+      transform: translateY(-1px);
+      border-color: #cca29d;
+    }
+    .dungeon-tier-card.is-selected {
+      background: #fff3ee;
+      border-color: var(--berry);
+      box-shadow: 0 0 0 2px rgba(169, 76, 96, .13);
+    }
+    .dungeon-tier-card[data-tier="whispering_woods"].is-selected {
+      background: #f3f7ed;
+      border-color: #778e62;
+      box-shadow: 0 0 0 2px rgba(119, 142, 98, .16);
+    }
+    .dungeon-tier-card[data-tier="sunken_ruins"].is-selected {
+      background: #eef4f7;
+      border-color: #5b7f96;
+      box-shadow: 0 0 0 2px rgba(91, 127, 150, .16);
+    }
+    .dungeon-tier-card[data-tier="demon_citadel"].is-selected {
+      background: #faf0f3;
+      border-color: #9c475f;
+      box-shadow: 0 0 0 2px rgba(156, 71, 95, .16);
+    }
+    .tier-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tier-card-badge {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      background: #f1e6d8;
+      color: #6f5b52;
+    }
+    .dungeon-tier-card[data-tier="whispering_woods"] .tier-card-badge { background: #e3ecd8; color: #4d6742; }
+    .dungeon-tier-card[data-tier="sunken_ruins"] .tier-card-badge { background: #ddeaf2; color: #3c6078; }
+    .dungeon-tier-card[data-tier="demon_citadel"] .tier-card-badge { background: #f2dbe2; color: #873a50; }
+    .tier-card-icon { font-size: 16px; line-height: 1; }
+    .dungeon-tier-card strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px;
+      color: #493a3b;
+      line-height: 1.2;
+    }
+    .dungeon-tier-card small {
+      color: #7c6d66;
+      font-size: 9.5px;
+      line-height: 1.38;
+    }
+    .tier-card-meta {
+      margin-top: 3px;
+      padding-top: 5px;
+      border-top: 1px dashed #e6d8c5;
+      color: #6e5c55;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .low-hp-warning {
+      margin: 8px 0 0;
+      color: #a24b41;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* Active Dungeon Exploration Panel */
+    .dungeon-panel {
+      padding: 20px 22px 21px;
+      background: #fffaf1;
+      border-width: 1.5px;
+      position: relative;
+      overflow: hidden;
+    }
+    .dungeon-panel[data-tier="whispering_woods"] {
+      border-color: #c8d5b8;
+      background: linear-gradient(180deg, #f9fcf4 0%, #fffaf1 36%);
+    }
+    .dungeon-panel[data-tier="sunken_ruins"] {
+      border-color: #bed0dc;
+      background: linear-gradient(180deg, #f3f8fb 0%, #fffaf1 36%);
+    }
+    .dungeon-panel[data-tier="demon_citadel"] {
+      border-color: #dcc0ca;
+      background: linear-gradient(180deg, #fbf3f6 0%, #fffaf1 36%);
+    }
+    .dungeon-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 13px;
+    }
+    .dungeon-header h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      line-height: 1.15;
+    }
+    .dungeon-subtitle {
+      margin: 4px 0 0;
+      color: #7d6d67;
+      font-size: 11px;
+    }
+    .depth-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: #f2e8da;
+      color: #6f584d;
+      border: 1px solid #e2d2bc;
+    }
+    .dungeon-panel[data-tier="whispering_woods"] .depth-pill { background: #e6efdc; color: #4a633f; border-color: #cadab9; }
+    .dungeon-panel[data-tier="sunken_ruins"] .depth-pill { background: #e1edf5; color: #3a5d75; border-color: #c0d6e5; }
+    .dungeon-panel[data-tier="demon_citadel"] .depth-pill { background: #f4dfe6; color: #84384e; border-color: #dfb9c6; }
+
+    .room-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 9px 11px;
+      background: rgba(255, 250, 241, .85);
+      border: 1px solid #eadcc8;
+      border-radius: 13px;
+    }
+    .room-stepper-label {
+      margin-right: 4px;
+      color: #826f64;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .room-node {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #8e7e75;
+      background: #f2e9db;
+      border: 1px solid #e2d5c2;
+    }
+    .room-node.is-cleared {
+      color: #4f6945;
+      background: #e3edd9;
+      border-color: #c2d4b0;
+    }
+    .room-node.is-current {
+      color: #fffaf1;
+      background: var(--berry);
+      border-color: var(--berry-dark);
+      box-shadow: 0 2px 6px rgba(169, 76, 96, .25);
+    }
+    .room-node.is-boss {
+      border-style: dashed;
+    }
+    .room-node.is-boss.is-current {
+      border-style: solid;
+      background: #8a354b;
+    }
+
+    .run-haul-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .haul-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #faf1dc;
+      border: 1px solid #ead8b4;
+      color: #71593c;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .haul-chip.buff {
+      background: #e8f0e2;
+      border-color: #c9dbbc;
+      color: #4b6542;
+    }
+    .haul-chip.sin {
+      background: #f2e3ec;
+      border-color: #d9bfd0;
+      color: #7a4262;
+    }
+
+    .encounter-stage {
+      padding: 16px;
+      background: #fffdf8;
+      border: 1px solid #e9dcc9;
+      border-radius: 17px;
+      box-shadow: inset 0 2px 8px rgba(114, 83, 59, .04);
+    }
+    .encounter-top {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+    .encounter-art {
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 0 #d9c5aa, 0 6px 14px rgba(85, 62, 50, .09);
+      background: #f2e7d7;
+      flex-shrink: 0;
+    }
+    .encounter-art svg { width: 100%; height: 100%; display: block; }
+    .encounter-type-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .encounter-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      background: #f3e4de;
+      color: #8c4855;
+    }
+    .encounter-badge.trap { background: #f3ead4; color: #876335; }
+    .encounter-badge.shrine { background: #ebe4f3; color: #674f82; }
+    .encounter-badge.chest { background: #f8ecc7; color: #876122; }
+    .encounter-badge.boss { background: #8f3a4f; color: #fffaf1; }
+    .trait-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 800;
+      background: #e6eef4;
+      color: #46657d;
+    }
+    .trait-pill.stunned {
+      background: #f8ebc8;
+      color: #875f21;
+    }
+    .encounter-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      line-height: 1.2;
+      color: #48393a;
+    }
+    .encounter-desc {
+      margin: 5px 0 0;
+      color: #796a64;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .enemy-hud {
+      margin-top: 13px;
+      padding: 10px 12px;
+      background: #fbf3ea;
+      border: 1px solid #ecd9c8;
+      border-radius: 12px;
+    }
+    .enemy-hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #6b5250;
+    }
+    .enemy-hp-track {
+      height: 11px;
+      overflow: hidden;
+      background: #eee0d4;
+      border-radius: 999px;
+      border: 1px solid rgba(130, 74, 72, .12);
+    }
+    .enemy-hp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #b84f5c, #df7b68);
+      border-radius: inherit;
+      transition: width .3s ease;
+    }
+
+    .dungeon-narrative {
+      margin: 12px 0 0;
+      padding: 9px 11px;
+      background: #f7f0e4;
+      border-left: 3px solid var(--berry);
+      border-radius: 0 10px 10px 0;
+      color: #5d4d49;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .combat-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .combat-btn {
+      display: grid;
+      gap: 2px;
+      padding: 10px 12px;
+      text-align: left;
+      background: #fffaf2;
+      border: 1.5px solid #dfd0bd;
+      border-radius: 13px;
+      box-shadow: 0 3px 0 rgba(124, 92, 68, .1);
+      cursor: pointer;
+      transition: transform .13s ease, background .13s ease, border-color .13s ease;
+    }
+    .combat-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: #fff;
+      border-color: var(--berry);
+    }
+    .combat-btn:active:not(:disabled) { transform: translateY(1px); }
+    .combat-btn:disabled { opacity: .52; cursor: not-allowed; }
+    .combat-btn strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13.5px;
+      color: #4b3b3d;
+    }
+    .combat-btn small {
+      color: #7d6d66;
+      font-size: 9.5px;
+      line-height: 1.35;
+    }
+    .combat-btn.primary-strike {
+      background: #fff2ee;
+      border-color: #d6989b;
+    }
+    .combat-btn.magic-strike {
+      background: #f5f0fa;
+      border-color: #c7b6dc;
+    }
+
+    .combat-item-tray {
+      margin-top: 11px;
+      padding: 11px 12px;
+      background: #f8f2e5;
+      border: 1px dashed #d8c6ae;
+      border-radius: 12px;
+    }
+    .combat-item-tray-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #6e5c55;
+    }
+    .combat-item-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .mini-action-btn {
+      padding: 6px 10px;
+      border: 1px solid #d5c1aa;
+      border-radius: 10px;
+      background: #fffdf8;
+      color: #5a4449;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mini-action-btn:hover:not(:disabled) { border-color: var(--berry); background: #fff; }
+    .mini-action-btn:disabled { opacity: .48; cursor: not-allowed; }
+
+    .choice-btn-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .encounter-choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      text-align: left;
+      background: #fffbf3;
+      border: 1.5px solid #e3d3bf;
+      border-radius: 13px;
+      box-shadow: 0 3px 0 rgba(124, 92, 68, .08);
+      cursor: pointer;
+      transition: transform .13s ease, border-color .13s ease, background .13s ease;
+    }
+    .encounter-choice-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: #fff;
+      border-color: var(--berry);
+    }
+    .encounter-choice-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .encounter-choice-btn.is-shady {
+      background: #fbf1f5;
+      border-color: #dab8c8;
+    }
+    .encounter-choice-btn strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13.5px;
+      color: #4b3b3d;
+    }
+    .encounter-choice-btn small {
+      display: block;
+      margin-top: 2px;
+      color: #7d6d66;
+      font-size: 10px;
+      line-height: 1.38;
+    }
+    .choice-tags {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .stat-tag {
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      background: #ede6f2;
+      color: #635175;
+      white-space: nowrap;
+    }
+    .sin-tag {
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: #f2d8e4;
+      color: #843757;
+      white-space: nowrap;
+    }
+
+    .between-rooms-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px dashed #e3d3bf;
+    }
+    .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 16px;
+      color: #5f474d;
+      background: #fffdf8;
+      border: 1.5px solid #d9c4af;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 rgba(124, 92, 68, .1);
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 900;
+      transition: transform .13s ease, background .13s ease, border-color .13s ease;
+    }
+    .secondary-button:hover:not(:disabled) { background: #fff; border-color: var(--berry); transform: translateY(-1px); }
+    .secondary-button:disabled { opacity: .5; cursor: not-allowed; }
+
+    .victory-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .victory-stat-box {
+      padding: 9px 10px;
+      background: #fcf6e9;
+      border: 1px solid #eadbc4;
+      border-radius: 11px;
+      text-align: center;
+    }
+    .victory-stat-box span {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #8b7669;
+    }
+    .victory-stat-box strong {
+      display: block;
+      margin-top: 2px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      color: #4f3e3f;
+    }
 
     @media (max-width: 1000px) {
       .creation-grid { grid-template-columns: minmax(240px, .77fr) minmax(480px, 1.23fr); }
       .scene-card { min-height: 740px; }
       .game-layout { grid-template-columns: minmax(255px, 290px) minmax(0, 1fr); gap: 14px; }
       .status-panel { padding: 15px; }
-      .perks-panel, .action-panel, .roll-panel, .log-panel { padding-right: 16px; padding-left: 16px; }
+      .perks-panel, .action-panel, .dungeon-panel, .roll-panel, .log-panel { padding-right: 16px; padding-left: 16px; }
+      .dungeon-tier-grid { grid-template-columns: 1fr; }
       .roll-content { grid-template-columns: minmax(148px, .76fr) minmax(0, 1.24fr); gap: 13px; }
       .die-face { width: 51px; height: 51px; }
     }
@@ -664,8 +1265,17 @@
       .status-panel { padding: 16px; }
       .perks-panel { padding: 16px; }
       .main-column { gap: 11px; }
-      .action-panel { padding: 17px 14px; }
-      .action-panel h2 { font-size: 21px; }
+      .action-panel, .dungeon-panel { padding: 17px 14px; }
+      .action-panel h2, .dungeon-header h2 { font-size: 21px; }
+      .dungeon-header { flex-direction: column; gap: 8px; }
+      .encounter-top { grid-template-columns: 58px minmax(0, 1fr); gap: 10px; }
+      .encounter-art { width: 58px; height: 58px; border-radius: 14px; }
+      .combat-actions { grid-template-columns: 1fr; }
+      .encounter-choice-btn { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .choice-tags { flex-direction: row; align-items: center; }
+      .between-rooms-bar { flex-direction: column; align-items: stretch; }
+      .between-rooms-bar > * { width: 100%; }
+      .victory-summary-grid { grid-template-columns: 1fr; }
       .action-footer { align-items: stretch; flex-direction: column; }
       .cost-note { min-height: 18px; }
       .roll-button { width: 100%; }
@@ -925,13 +1535,14 @@
           </aside>
 
           <div class="main-column">
-            <section class="panel action-panel" aria-labelledby="actionHeading">
+            <section id="actionPanel" class="panel action-panel" aria-labelledby="actionHeading">
               <p class="kicker">ONE DAY · ONE LITTLE CHOICE</p>
               <h2 id="actionHeading">How will <span id="characterActionName">your character</span> spend today?</h2>
-              <p class="action-intro">Work and training use 2d6; recovery is guaranteed. Each plan takes one day. Shop visits are free of time.</p>
+              <p class="action-intro">Work, training, and dungeon expeditions use 2d6; recovery is guaranteed. Each plan takes one day. Shop visits are free of time.</p>
               <label class="action-label" for="actionSelect">Today's plan</label>
               <select id="actionSelect" class="action-select" aria-describedby="actionDescription"></select>
               <p id="actionDescription" class="action-detail"></p>
+              <div id="dungeonPicker" class="dungeon-picker" hidden></div>
               <p id="overworkWarning" class="overwork-warning" role="status" hidden>Overworked: Stress of 80 or more applies −2 to every 2d6 roll. Consider a day of recovery.</p>
               <div class="action-footer">
                 <span id="actionCost" class="cost-note"><span class="cost-gem" aria-hidden="true">✧</span>No MP cost</span>
@@ -939,13 +1550,17 @@
                   <span class="dice-icon" aria-hidden="true">⚄</span> Spend the day
                 </button>
               </div>
+              <div id="faintBanner" class="faint-banner" role="status" hidden></div>
               <div id="endingBanner" class="ending-banner" hidden></div>
             </section>
+
+            <section id="dungeonPanel" class="panel dungeon-panel" aria-labelledby="dungeonHeading" hidden></section>
 
             <section class="panel shop-panel" aria-label="Town shop and inventory">
               <details id="shopDetails">
                 <summary>Visit Shop &amp; Inventory</summary>
                 <p class="shop-intro">Browse, buy, equip, and use items without spending a day. Equipment adds to the relevant stat for checks only; it does not change base growth.</p>
+                <p id="shopTownNote" class="shop-town-note" hidden>You are out in the dungeon — town purchases are paused until you return. You may still inspect your pack or equip relics between rooms.</p>
                 <p id="shopEquipped" class="shop-equipped"></p>
                 <div id="shopCatalog"></div>
               </details>
@@ -988,6 +1603,26 @@
   <script>
     "use strict";
 
+    function createInitialDungeonState() {
+      return {
+        active: false,
+        selectedTierId: "whispering_woods",
+        tierId: null,
+        dayStarted: 1,
+        roomIndex: 0,
+        totalRooms: 0,
+        roomHistory: [],
+        phase: "idle",
+        encounter: null,
+        choosingItem: false,
+        tempBoosts: { strength: 0, magic: 0, charm: 0, intelligence: 0 },
+        runSummary: { gold: 0, monstersDefeated: 0, itemsFound: [], statGains: [], sinGained: 0 },
+        usedCharm: false,
+        lastNarrative: "",
+        lastFaintNote: ""
+      };
+    }
+
     // All mutable game data lives here; static catalogs below define the rules.
     const gameState = {
       version: 1,
@@ -1020,6 +1655,7 @@
       daily: { locketShieldUsed: false },
       inventory: {},
       equipment: { weapon: null, armor: null, accessory: null },
+      dungeon: createInitialDungeonState(),
       lastRoll: null,
       activityLog: [],
       audio: { muted: false },
@@ -1107,7 +1743,8 @@
       { id: "court", title: "Court Salon", category: "Training / School", stat: "charm", goldCost: 15, requiresNoble: true, description: "A Noble-Born invitation to practice Charm in high society. Costs 15 G." },
       { id: "rest", title: "Free rest", category: "Rest & Recovery", description: "Rest at home: Stress −20, HP +10, MP +8. Free; no roll." },
       { id: "vacation", title: "Lavish vacation", category: "Rest & Recovery", goldCost: 25, description: "A restorative day away: Stress −50, HP +15, MP +12. Costs 25 G; no roll." },
-      { id: "confession", title: "Church confession", category: "Rest & Recovery", description: "Find a little peace: Sin −15 and Stress −12. Free; no roll." }
+      { id: "confession", title: "Church confession", category: "Rest & Recovery", description: "Find a little peace: Sin −15 and Stress −12. Free; no roll." },
+      { id: "explore_dungeon", title: "Explore Dungeon", category: "Dungeon Exploration", description: "Venture beyond Elderbrook for a 5–8 room dungeon run of monsters, traps, shrines, and treasure chests. Entering consumes 1 Day." }
     ];
 
     const SHOP_ITEMS = [
@@ -1121,6 +1758,274 @@
       { id: "mana_potion", name: "Mana Potion", type: "consumable", price: 8, description: "Restore 8 MP." },
       { id: "tea", name: "Calming Tea", type: "consumable", price: 10, description: "Reduce Stress by 15." },
       { id: "book", name: "Book of Insight", type: "consumable", price: 18, description: "Permanently raise Intelligence by 3." }
+    ];
+
+    const DUNGEON_ITEMS = [
+      { id: "briarblade", name: "Briarblade", type: "weapon", rare: true, tier: "whispering_woods", stat: "strength", bonus: 14, attackDamageBonus: 2, description: "+14 Strength for checks & +2 Attack damage in combat." },
+      { id: "sylvan_mantle", name: "Sylvan Mantle", type: "armor", rare: true, tier: "whispering_woods", stat: "charm", bonus: 14, armorDefense: 1, description: "+14 Charm for checks & reduces dungeon combat damage by 1." },
+      { id: "dewdrop_brooch", name: "Dewdrop Brooch", type: "accessory", rare: true, tier: "whispering_woods", stat: "magic", bonus: 14, victoryMp: 2, description: "+14 Magic for checks & restores 2 MP after each battle victory." },
+      { id: "tidecaller_staff", name: "Tidecaller Staff", type: "weapon", rare: true, tier: "sunken_ruins", stat: "magic", bonus: 18, spellDamageBonus: 3, description: "+18 Magic for checks & +3 Spell damage in combat." },
+      { id: "sunken_aegis", name: "Sunken Aegis", type: "armor", rare: true, tier: "sunken_ruins", stat: "intelligence", bonus: 18, armorDefense: 2, description: "+18 Intelligence for checks & reduces dungeon combat damage by 2." },
+      { id: "pearl_signet", name: "Pearl Signet", type: "accessory", rare: true, tier: "sunken_ruins", stat: "charm", bonus: 18, victoryGold: 6, description: "+18 Charm for checks & +6 bonus Gold on monster victories." },
+      { id: "hellfire_edge", name: "Hellfire Edge", type: "weapon", rare: true, tier: "demon_citadel", stat: "strength", bonus: 22, attackDamageBonus: 4, description: "+22 Strength for checks & +4 Attack damage in combat." },
+      { id: "mantle_of_ash", name: "Mantle of Ash", type: "armor", rare: true, tier: "demon_citadel", stat: "magic", bonus: 22, armorDefense: 3, description: "+22 Magic for checks & reduces dungeon combat damage by 3." },
+      { id: "crown_of_abyss", name: "Crown of the Abyss", type: "accessory", rare: true, tier: "demon_citadel", stat: "intelligence", bonus: 22, dungeonRollBonus: 1, description: "+22 Intelligence for checks & +1 to all dungeon 2d6 rolls." },
+      { id: "sunleaf_tonic", name: "Sunleaf Tonic", type: "consumable", rare: true, description: "Rare dungeon draught. Restores 18 HP and 8 MP." }
+    ];
+
+    const DUNGEON_AREAS = [
+      {
+        id: "whispering_woods",
+        name: "Whispering Woods",
+        tierRank: 1,
+        badge: "Tier I · Gentle",
+        icon: "❧",
+        rooms: 5,
+        difficultyMod: 0,
+        difficultyLabel: "Whispering Woods",
+        recommended: "5 Rooms · 2d6 +0 · Early adventure",
+        summary: "Lantern-lit bramble paths, mischievous sprites, ancient root snares, and mossy forest shrines.",
+        rareDropChance: 0.28,
+        rareDrops: ["briarblade", "sylvan_mantle", "dewdrop_brooch"],
+        monsters: [
+          { id: "thorn_sprite", name: "Thorn Sprite", hp: 14, atk: 4, gold: [10, 15], weakTo: "magic", statReward: "magic", art: "sprite", flavor: "A giggling sprite woven from rose-thorns and dappled dewlight." },
+          { id: "lantern_moth", name: "Lantern Moth", hp: 16, atk: 5, gold: [12, 17], weakTo: null, statReward: "charm", art: "moth", flavor: "A velvet-winged moth scattering sparks of drowsy golden pollen." },
+          { id: "moss_goblin", name: "Moss Goblin", hp: 18, atk: 5, gold: [13, 19], weakTo: null, statReward: "strength", art: "goblin", flavor: "A mossy rascal jingling with stolen buttons, acorns, and copper coins." },
+          { id: "hollow_wolf", name: "Hollow Wolf", hp: 20, atk: 6, gold: [15, 21], weakTo: "magic", statReward: "strength", art: "wolf", flavor: "A silver-eyed woodland prowler shaped from birch bark and evening mist." }
+        ],
+        boss: {
+          id: "bramble_stag", name: "Bramble Stag", hp: 28, atk: 7, gold: [26, 35], isBoss: true, weakTo: "magic", statReward: "strength", art: "stag",
+          flavor: "The antlered guardian of the deep orchard, crowned in glowing woodland berries."
+        },
+        traps: [
+          {
+            id: "briar_snare", title: "Enchanted Briar Snare",
+            description: "Thorny vines coil tightly across the lantern path, humming with prickly fey mischief.",
+            choices: [
+              { id: "disarm", label: "Unravel the thorn-knot carefully", stat: "intelligence", mpCost: 0, dmgBase: 6, goldReward: 8, hint: "Intelligence 2d6 · Clean disarm & study" },
+              { id: "slash", label: "Hew straight through the brambles", stat: "strength", mpCost: 0, dmgBase: 7, goldReward: 8, hint: "Strength 2d6 · Direct force" },
+              { id: "ward", label: "Singe the vines with a guiding spark", stat: "magic", mpCost: 2, dmgBase: 5, goldReward: 10, hint: "Magic 2d6 · Costs MP, higher reward" }
+            ]
+          },
+          {
+            id: "mist_bridge", title: "Collapsed Fairy Bridge",
+            description: "Rotten stepping stones span a foaming brook where pale will-o'-wisps bob beneath the mist.",
+            choices: [
+              { id: "study", label: "Chart the firmest stepping stones", stat: "intelligence", mpCost: 0, dmgBase: 6, goldReward: 9, hint: "Intelligence 2d6 · Careful pathfinding" },
+              { id: "leap", label: "Vault across the chasm in one bound", stat: "strength", mpCost: 0, dmgBase: 7, goldReward: 9, hint: "Strength 2d6 · Athletic leap" },
+              { id: "charm_wisps", label: "Coax the wisps to light the safe stones", stat: "charm", mpCost: 0, dmgBase: 5, goldReward: 10, hint: "Charm 2d6 · Befriend the wisps" }
+            ]
+          }
+        ],
+        shrines: [
+          {
+            id: "lantern_spirit", title: "Moss-Grown Lantern Shrine",
+            description: "A shy forest spirit hovers above a porcelain bowl brimming with silver offering coins.",
+            choices: [
+              { id: "appease", label: "Offer a warm melody to appease the spirit", stat: "charm", mpCost: 0, sinGain: 0, goldBase: 10, healHp: 8, healMp: 5, hint: "Charm 2d6 · Blessing & healing" },
+              { id: "read", label: "Decipher the moss-covered prayer plaques", stat: "intelligence", mpCost: 0, sinGain: 0, goldBase: 8, healHp: 4, healMp: 6, hint: "Intelligence 2d6 · Insight & mana" },
+              { id: "loot_shrine", label: "Swipe the sacred offering coins", stat: "strength", mpCost: 0, sinGain: 8, shady: true, goldBase: 22, healHp: 0, healMp: 0, dmgBase: 6, hint: "Strength 2d6 · Shady · +8 Sin for big Gold" }
+            ]
+          },
+          {
+            id: "dew_well", title: "Moon-Dew Wishing Well",
+            description: "Clear starlit water shimmers at the rim, whispered to bless gentle hearts—or bribe bold hands.",
+            choices: [
+              { id: "speak", label: "Whisper an earnest wish to the reflection", stat: "charm", mpCost: 0, sinGain: 0, goldBase: 8, healHp: 9, healMp: 6, hint: "Charm 2d6 · Restores HP/MP & boosts stat" },
+              { id: "channel", label: "Draw a ladle of shimmering arcane dew", stat: "magic", mpCost: 1, sinGain: 0, goldBase: 10, healHp: 5, healMp: 8, hint: "Magic 2d6 · Arcane empowerment" },
+              { id: "dredge", label: "Dredge up the villagers' wishing coins", stat: "intelligence", mpCost: 0, sinGain: 8, shady: true, goldBase: 24, healHp: 0, healMp: 0, dmgBase: 6, hint: "Intelligence 2d6 · Shady · +8 Sin for Gold" }
+            ]
+          }
+        ],
+        chests: [
+          {
+            id: "hollow_chest", title: "Oak-Root Treasure Chest",
+            description: "Nestled inside a hollow willow sits a brass-bound strongbox wrapped in faint ward-thread.",
+            choices: [
+              { id: "pick", label: "Disarm the ward and pick the latch", stat: "intelligence", mpCost: 0, goldBase: 18, dmgBase: 5, hint: "Intelligence 2d6 · Safe precision" },
+              { id: "pry", label: "Pry the rusted hinges open", stat: "strength", mpCost: 0, goldBase: 18, dmgBase: 6, hint: "Strength 2d6 · Brute force" },
+              { id: "sense", label: "Unweave the latch with a minor spell", stat: "magic", mpCost: 1, goldBase: 22, dmgBase: 4, hint: "Magic 2d6 · Costs MP, richer haul" }
+            ]
+          },
+          {
+            id: "fey_coffer", title: "Gilded Fey Reliquary",
+            description: "A velvet-lined coffer glints beside an old milestone—a mischievous charm ticks beneath its clasp.",
+            choices: [
+              { id: "inspect", label: "Study the clockwork clasp", stat: "intelligence", mpCost: 0, goldBase: 20, dmgBase: 5, hint: "Intelligence 2d6 · Careful unlock" },
+              { id: "sweet_talk", label: "Recite the fey courtesy rhyme etched on the lid", stat: "charm", mpCost: 0, goldBase: 20, dmgBase: 4, hint: "Charm 2d6 · Polite riddle" },
+              { id: "pocket_idol", label: "Pocket the forbidden fey idol inside", stat: "strength", mpCost: 0, sinGain: 6, shady: true, goldBase: 30, dmgBase: 6, hint: "Strength 2d6 · Shady · +6 Sin, extra Gold" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sunken_ruins",
+        name: "Sunken Ruins",
+        tierRank: 2,
+        badge: "Tier II · Perilous",
+        icon: "≋",
+        rooms: 6,
+        difficultyMod: -1,
+        difficultyLabel: "Sunken Ruins",
+        recommended: "6 Rooms · 2d6 −1 · Gear or training advised",
+        summary: "Flooded marble vaults beneath the mirror lake, humming with ancient wards and drowned treasures.",
+        rareDropChance: 0.32,
+        rareDrops: ["tidecaller_staff", "sunken_aegis", "pearl_signet"],
+        monsters: [
+          { id: "drowned_sentinel", name: "Drowned Sentinel", hp: 24, atk: 7, gold: [19, 26], weakTo: "magic", statReward: "strength", art: "sentinel", flavor: "A barnacled marble knight patrolling ankle-deep sapphire water." },
+          { id: "glass_jelly", name: "Glass Jelly", hp: 22, atk: 8, gold: [20, 28], weakTo: null, statReward: "magic", art: "jelly", flavor: "A translucent bell of pale lightning drifting along the arches." },
+          { id: "siren_shade", name: "Siren Shade", hp: 26, atk: 8, gold: [22, 30], weakTo: null, statReward: "charm", art: "siren", flavor: "A mourning melody woven into silver mist above the sunken steps." },
+          { id: "relic_gargoyle", name: "Relic Gargoyle", hp: 29, atk: 9, gold: [24, 33], weakTo: "magic", statReward: "intelligence", art: "gargoyle", flavor: "A winged limestone keeper stirred awake by the ripple of footsteps." }
+        ],
+        boss: {
+          id: "tidebound_golem", name: "Tidebound Golem", hp: 40, atk: 10, gold: [44, 56], isBoss: true, weakTo: "magic", statReward: "magic", art: "golem",
+          flavor: "A towering colossus of coral, brass gears, and whirlpool glyphs guarding the drowned sanctum."
+        },
+        traps: [
+          {
+            id: "floodgate_ward", title: "Arcane Floodgate Ward",
+            description: "Glowing cyan sigils seal the submerged archway; one misstep will release a torrent of freezing water.",
+            choices: [
+              { id: "disarm_runes", label: "Trace and disarm the water-lock runes", stat: "intelligence", mpCost: 0, dmgBase: 9, goldReward: 14, hint: "Intelligence 2d6 · Magical trap disarm" },
+              { id: "counter_ward", label: "Counter-chant the ward's harmonic seal", stat: "magic", mpCost: 2, dmgBase: 8, goldReward: 16, hint: "Magic 2d6 · Costs MP, arcane counter" },
+              { id: "crank", label: "Force the corroded bronze sluice-wheel", stat: "strength", mpCost: 0, dmgBase: 10, goldReward: 14, hint: "Strength 2d6 · Heavy crank" }
+            ]
+          },
+          {
+            id: "mirror_hall", title: "Hall of Sunken Mirrors",
+            description: "Phantom reflections mimic your steps along cracked mosaic tiles hiding pressure-darts.",
+            choices: [
+              { id: "analyze", label: "Spot the mirrored pattern in the tiles", stat: "intelligence", mpCost: 0, dmgBase: 9, goldReward: 15, hint: "Intelligence 2d6 · Pattern deduction" },
+              { id: "shatter", label: "Shatter the guiding mirror with a swift blow", stat: "strength", mpCost: 0, dmgBase: 10, goldReward: 14, hint: "Strength 2d6 · Bold smash" },
+              { id: "charm_echo", label: "Harmonize with the echoing chorus", stat: "charm", mpCost: 0, dmgBase: 8, goldReward: 15, hint: "Charm 2d6 · Soothe the hall" }
+            ]
+          }
+        ],
+        shrines: [
+          {
+            id: "oracle_basin", title: "Weeping Oracle Basin",
+            description: "An ancient water-spirit rests inside an alabaster font strewn with pearls and drowned crowns.",
+            choices: [
+              { id: "commune", label: "Speak gently to appease the oracle spirit", stat: "charm", mpCost: 0, sinGain: 0, goldBase: 16, healHp: 10, healMp: 7, hint: "Charm 2d6 · Spirit blessing & recovery" },
+              { id: "star_chart", label: "Study the drowned constellations etched inside", stat: "intelligence", mpCost: 0, sinGain: 0, goldBase: 14, healHp: 5, healMp: 8, hint: "Intelligence 2d6 · Wisdom & mana" },
+              { id: "siphon", label: "Plunder the sacred pearls & siphon dark dregs", stat: "magic", mpCost: 0, sinGain: 10, shady: true, goldBase: 34, healHp: 0, healMp: 0, dmgBase: 9, hint: "Magic 2d6 · Shady · +10 Sin for rich haul" }
+            ]
+          },
+          {
+            id: "saint_alcove", title: "Drowned Saint's Alcove",
+            description: "A serene statue holds a glowing censer beneath dripping vaults. Dark murmurs tempt your hand.",
+            choices: [
+              { id: "pray", label: "Light a respectful candle at the alcove", stat: "charm", mpCost: 0, sinGain: 0, purifySin: 4, goldBase: 12, healHp: 11, healMp: 6, hint: "Charm 2d6 · Restores HP/MP & eases Sin" },
+              { id: "inscriptions", label: "Translate the submerged abbey ledger", stat: "intelligence", mpCost: 0, sinGain: 0, goldBase: 16, healHp: 4, healMp: 6, hint: "Intelligence 2d6 · Knowledge & Gold" },
+              { id: "steal_censer", label: "Pry loose the gilded censer from the statue", stat: "strength", mpCost: 0, sinGain: 10, shady: true, goldBase: 36, healHp: 0, healMp: 0, dmgBase: 9, hint: "Strength 2d6 · Shady · +10 Sin for Gold" }
+            ]
+          }
+        ],
+        chests: [
+          {
+            id: "pearl_vault", title: "Coral-Encrusted Vault Box",
+            description: "A heavy sapphire-studded chest rests atop a dry marble dais, humming with a damp ward.",
+            choices: [
+              { id: "pick_vault", label: "Bypass the salt-crusted tumbler lock", stat: "intelligence", mpCost: 0, goldBase: 28, dmgBase: 8, hint: "Intelligence 2d6 · Careful disarm" },
+              { id: "break_vault", label: "Crack the coral seal with raw force", stat: "strength", mpCost: 0, goldBase: 28, dmgBase: 9, hint: "Strength 2d6 · Heavy strike" },
+              { id: "dispell_vault", label: "Dissolve the ward with arcane resonance", stat: "magic", mpCost: 2, goldBase: 34, dmgBase: 7, hint: "Magic 2d6 · Costs MP, richer treasure" }
+            ]
+          },
+          {
+            id: "sunken_reliquary", title: "Sealed Captain's Strongbox",
+            description: "Gold glints through a cracked bronze lid, beside a whispering black-coral idol.",
+            choices: [
+              { id: "careful", label: "Check for hidden needle springs first", stat: "intelligence", mpCost: 0, goldBase: 30, dmgBase: 8, hint: "Intelligence 2d6 · Safe opening" },
+              { id: "force", label: "Wrench the lid straight off", stat: "strength", mpCost: 0, goldBase: 30, dmgBase: 9, hint: "Strength 2d6 · Fast & loud" },
+              { id: "black_idol", label: "Claim the cursed black-coral idol as well", stat: "magic", mpCost: 0, sinGain: 7, shady: true, goldBase: 44, dmgBase: 9, hint: "Magic 2d6 · Shady · +7 Sin, huge Gold" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "demon_citadel",
+        name: "Demon Citadel",
+        tierRank: 3,
+        badge: "Tier III · Abyssal",
+        icon: "✦",
+        rooms: 8,
+        difficultyMod: -2,
+        difficultyLabel: "Demon Citadel",
+        recommended: "8 Rooms · 2d6 −2 · High stats & relics urged",
+        summary: "Obsidian spires veiled in violet ash, crimson wards, cursed altars, and legendary infernal spoils.",
+        rareDropChance: 0.36,
+        rareDrops: ["hellfire_edge", "mantle_of_ash", "crown_of_abyss"],
+        monsters: [
+          { id: "ember_imp", name: "Ember Imp", hp: 30, atk: 9, gold: [30, 40], weakTo: null, statReward: "magic", art: "imp", flavor: "A cackling fiend juggling white-hot coals from an infernal hearth." },
+          { id: "cinder_knight", name: "Cinder Knight", hp: 36, atk: 11, gold: [36, 48], weakTo: "magic", statReward: "strength", art: "knight", flavor: "A hollow obsidian helm blazing with ash-gold flame and a towering blade." },
+          { id: "vesper_succubus", name: "Vesper Succubus", hp: 34, atk: 11, gold: [38, 50], weakTo: null, statReward: "charm", art: "succubus", flavor: "A velvet-winged courtier of the abyss weaving silvered illusions." },
+          { id: "obsidian_warden", name: "Obsidian Warden", hp: 40, atk: 12, gold: [42, 54], weakTo: "magic", statReward: "intelligence", art: "warden", flavor: "A horned sentinel carved from volcanic glass and chained crimson runes." }
+        ],
+        boss: {
+          id: "ashen_archfiend", name: "Ashen Archfiend", hp: 56, atk: 14, gold: [72, 92], isBoss: true, weakTo: "magic", statReward: "magic", art: "archfiend",
+          flavor: "The crowned lord of the Citadel spire, wreathing the vaulted chamber in amethyst fire."
+        },
+        traps: [
+          {
+            id: "hellfire_pendulum", title: "Crimson Sigil Corridor",
+            description: "Spinning brass pendulums sweep through waves of violet flame carved into the obsidian floor.",
+            choices: [
+              { id: "decode_sigils", label: "Decode the timing runes to disarm the ward", stat: "intelligence", mpCost: 0, dmgBase: 12, goldReward: 22, hint: "Intelligence 2d6 · Precision disarm" },
+              { id: "mana_veil", label: "Wrap yourself in an arcane barrier and dash", stat: "magic", mpCost: 3, dmgBase: 11, goldReward: 26, hint: "Magic 2d6 · Costs MP, bold bypass" },
+              { id: "shatter_chain", label: "Shatter the pendulum anchor chain", stat: "strength", mpCost: 0, dmgBase: 13, goldReward: 22, hint: "Strength 2d6 · Mighty smash" }
+            ]
+          },
+          {
+            id: "whisper_gate", title: "Gate of Whispering Shadows",
+            description: "Shadow-hands claw from a barred arch, demanding either clever wit, sharp magic, or charm.",
+            choices: [
+              { id: "parley", label: "Beguile the bound gate-shadows with poise", stat: "charm", mpCost: 0, dmgBase: 11, goldReward: 24, hint: "Charm 2d6 · Velvet persuasion" },
+              { id: "unseal", label: "Trace the geometric counter-key on the arch", stat: "intelligence", mpCost: 0, dmgBase: 12, goldReward: 24, hint: "Intelligence 2d6 · Scholarly bypass" },
+              { id: "break_bars", label: "Bend the blackened iron bars apart", stat: "strength", mpCost: 0, dmgBase: 13, goldReward: 22, hint: "Strength 2d6 · Raw might" }
+            ]
+          }
+        ],
+        shrines: [
+          {
+            id: "obsidian_altar", title: "Obsidian Pact Altar",
+            description: "A captive angel-shade flickers above a ruby chalice overflowing with dark gold.",
+            choices: [
+              { id: "bargain", label: "Parley respectfully with the bound shade", stat: "charm", mpCost: 0, sinGain: 0, goldBase: 24, healHp: 12, healMp: 9, hint: "Charm 2d6 · Noble grace & recovery" },
+              { id: "purify", label: "Purify the tainted runes of the altar", stat: "intelligence", mpCost: 0, sinGain: 0, purifySin: 8, goldBase: 20, healHp: 10, healMp: 8, hint: "Intelligence 2d6 · Cleanses Sin & heals" },
+              { id: "plunder_chalice", label: "Desecrate & plunder the blood-chalice", stat: "strength", mpCost: 0, sinGain: 14, shady: true, goldBase: 54, healHp: 0, healMp: 0, dmgBase: 12, hint: "Strength 2d6 · Shady · +14 Sin, immense Gold" }
+            ]
+          },
+          {
+            id: "mirror_throne", title: "Brazier of Cursed Embers",
+            description: "Amethyst coals whisper secrets of forbidden power—and tempt mortal hands toward dark glory.",
+            choices: [
+              { id: "soothe_flame", label: "Calm the restless spirits in the brazier", stat: "charm", mpCost: 0, sinGain: 0, goldBase: 24, healHp: 12, healMp: 8, hint: "Charm 2d6 · Gentle blessing" },
+              { id: "decipher_ash", label: "Read the forgotten citadel chronicles", stat: "intelligence", mpCost: 0, sinGain: 0, goldBase: 26, healHp: 6, healMp: 8, hint: "Intelligence 2d6 · Lore & Gold" },
+              { id: "drink_ash", label: "Drink the forbidden ember-draught", stat: "magic", mpCost: 0, sinGain: 12, shady: true, goldBase: 48, healHp: 0, healMp: 6, dmgBase: 11, hint: "Magic 2d6 · Shady · +12 Sin, big Magic/Gold" }
+            ]
+          }
+        ],
+        chests: [
+          {
+            id: "abyssal_coffer", title: "Gilded Abyssal Treasury Chest",
+            description: "A jewel-inlaid war chest rests beneath charred banners, sealed by scorching infernal locks.",
+            choices: [
+              { id: "pick_abyss", label: "Disarm the infernal tumbler with steady hands", stat: "intelligence", mpCost: 0, goldBase: 44, dmgBase: 11, hint: "Intelligence 2d6 · Master lockpicking" },
+              { id: "smash_abyss", label: "Cleave the blackened clasp in two", stat: "strength", mpCost: 0, goldBase: 44, dmgBase: 12, hint: "Strength 2d6 · Brutal force" },
+              { id: "unseal_abyss", label: "Unravel the hellfire seal with magic", stat: "magic", mpCost: 2, goldBase: 52, dmgBase: 10, hint: "Magic 2d6 · Costs MP, richest spoils" }
+            ]
+          },
+          {
+            id: "demon_vault", title: "Cursed Reliquary of the Spire",
+            description: "Piles of stamped ducats gleam around a laughing ruby skull radiating wicked energy.",
+            choices: [
+              { id: "take_coins", label: "Extract the stamped ducats without touching the skull", stat: "intelligence", mpCost: 0, goldBase: 46, dmgBase: 11, hint: "Intelligence 2d6 · Clean heist" },
+              { id: "charm_ward", label: "Speak the courtly title of the vault's old keeper", stat: "charm", mpCost: 0, goldBase: 46, dmgBase: 10, hint: "Charm 2d6 · Noble command" },
+              { id: "steal_skull", label: "Steal the cursed ruby skull too", stat: "strength", mpCost: 0, sinGain: 10, shady: true, goldBase: 68, dmgBase: 12, hint: "Strength 2d6 · Shady · +10 Sin, massive Gold" }
+            ]
+          }
+        ]
+      }
     ];
 
     const STAT_LABELS = {
@@ -1184,7 +2089,7 @@
     }
 
     function populateActionSelect() {
-      actionSelect.innerHTML = ["Work", "Training / School", "Rest & Recovery"].map((category) =>
+      actionSelect.innerHTML = ["Work", "Training / School", "Rest & Recovery", "Dungeon Exploration"].map((category) =>
         `<optgroup label="${escapeHTML(category)}">${ACTIONS.filter((action) => action.category === category).map((action) => {
           const locked = Boolean(action.requiresNoble && !gameState.flags.highSocietyUnlocked);
           return `<option value="${escapeHTML(action.id)}"${locked ? " disabled" : ""}>${escapeHTML(action.title + (locked ? " — requires Noble-Born" : ""))}</option>`;
@@ -1251,6 +2156,7 @@
       gameState.daily = { locketShieldUsed: false };
       gameState.inventory = {};
       gameState.equipment = { weapon: null, armor: null, accessory: null };
+      gameState.dungeon = createInitialDungeonState();
       gameState.ui.selectedAction = "blacksmith";
       gameState.lastRoll = null;
       gameState.activityLog = [];
@@ -1279,39 +2185,86 @@
       return TIERS.majorSuccess;
     }
 
-    // Reusable 2d6 + floor(relevant Stat / 10) resolution. Optional fixed dice support deterministic tests.
-    function roll2d6(actionOrId, fixedDice) {
-      const action = findAction(actionOrId);
-      if (!action) throw new Error("Unknown action supplied to the 2d6 resolver.");
+    function findItem(id) {
+      if (!id) return null;
+      return SHOP_ITEMS.find((entry) => entry.id === id) || DUNGEON_ITEMS.find((entry) => entry.id === id) || null;
+    }
+
+    function findDungeonArea(id) {
+      return DUNGEON_AREAS.find((area) => area.id === id) || DUNGEON_AREAS[0];
+    }
+
+    function getEquipmentBonus(stat) {
+      return Object.values(gameState.equipment).reduce((sum, id) => {
+        const item = findItem(id);
+        return sum + (item && item.stat === stat ? item.bonus : 0);
+      }, 0);
+    }
+
+    function getDungeonTempBonus(stat) {
+      if (!gameState.dungeon.active) return 0;
+      return gameState.dungeon.tempBoosts[stat] || 0;
+    }
+
+    function getEquippedCombatBonus(field) {
+      return Object.values(gameState.equipment).reduce((sum, id) => {
+        const item = findItem(id);
+        return sum + (item && item[field] ? item[field] : 0);
+      }, 0);
+    }
+
+    function actualMpCost(baseCost) {
+      if (!baseCost) return 0;
+      return Math.max(0, baseCost - gameState.modifiers.magicCostReduction);
+    }
+
+    // Core 2d6 + floor(effective Stat / 10) resolution shared by daily life-sim and dungeon exploration.
+    function roll2d6Check(config, fixedDice) {
+      const stat = config.stat;
+      if (!stat || !STAT_LABELS[stat]) throw new Error("Valid stat required for 2d6 check.");
       const dieOne = fixedDice ? clamp(Math.floor(fixedDice[0]), 1, 6) : Math.floor(Math.random() * 6) + 1;
       const dieTwo = fixedDice ? clamp(Math.floor(fixedDice[1]), 1, 6) : Math.floor(Math.random() * 6) + 1;
-      if (!action.stat) throw new Error("Recovery actions do not require a 2d6 roll.");
-      const equipmentBonus = Object.values(gameState.equipment).reduce((sum, id) => {
-        const item = SHOP_ITEMS.find((entry) => entry.id === id);
-        return sum + (item && item.stat === action.stat ? item.bonus : 0);
-      }, 0);
-      const statValue = gameState.stats[action.stat] + equipmentBonus;
+      const equipmentBonus = getEquipmentBonus(stat);
+      const tempBonus = config.isDungeon ? getDungeonTempBonus(stat) : 0;
+      const statValue = gameState.stats[stat] + equipmentBonus + tempBonus;
       const statModifier = Math.floor(statValue / 10);
       let perkModifier = 0;
       let perkLabel = "";
-      if (action.stat === "magic" && perkIsActive("cursed_blood") && gameState.stats.sin >= 20) {
+      if (stat === "magic" && perkIsActive("cursed_blood") && gameState.stats.sin >= 20) {
         perkModifier = 2;
         perkLabel = "Cursed Blood";
       }
+      const relicModifier = config.isDungeon ? getEquippedCombatBonus("dungeonRollBonus") : 0;
+      const difficultyMod = config.difficultyMod || 0;
+      const difficultyLabel = config.difficultyLabel || "";
       const overworkModifier = gameState.stats.stress >= 80 ? -2 : 0;
-      const total = dieOne + dieTwo + statModifier + perkModifier + overworkModifier;
+      const total = dieOne + dieTwo + statModifier + perkModifier + relicModifier + difficultyMod + overworkModifier;
       const tier = tierForTotal(total);
+
+      const statNotes = [];
+      if (equipmentBonus) statNotes.push(`+${equipmentBonus} equipment stat`);
+      if (tempBonus) statNotes.push(`+${tempBonus} run boost`);
+      const statNoteText = statNotes.length ? ` (includes ${statNotes.join(", ")})` : "";
       const bonusPart = perkModifier ? ` + ${perkModifier} ${perkLabel}` : "";
-      const breakdown = `${dieOne} + ${dieTwo} + ${statModifier} ${action.stat.toUpperCase()}${equipmentBonus ? ` (includes +${equipmentBonus} equipment stat)` : ""}${bonusPart}${overworkModifier ? " − 2 Overwork" : ""} = ${total}`;
+      const relicPart = relicModifier ? ` + ${relicModifier} Relic` : "";
+      const diffPart = difficultyMod < 0
+        ? ` − ${Math.abs(difficultyMod)} ${difficultyLabel || "Depth"}`
+        : difficultyMod > 0 ? ` + ${difficultyMod} ${difficultyLabel || "Bonus"}` : "";
+      const overworkPart = overworkModifier ? " − 2 Overwork" : "";
+      const breakdown = `${dieOne} + ${dieTwo} + ${statModifier} ${stat.toUpperCase()}${statNoteText}${bonusPart}${relicPart}${diffPart}${overworkPart} = ${total}`;
+
       return {
-        actionId: action.id,
+        actionId: config.id || stat,
         dice: [dieOne, dieTwo],
-        stat: action.stat,
+        stat,
         statValue,
         statModifier,
         perkModifier,
         perkLabel,
         equipmentBonus,
+        tempBonus,
+        relicModifier,
+        difficultyMod,
         overworkModifier,
         total,
         tierId: tier.id,
@@ -1319,6 +2272,14 @@
         tierFlavor: tier.flavor,
         breakdown
       };
+    }
+
+    // Reusable 2d6 + floor(relevant Stat / 10) resolution. Optional fixed dice support deterministic tests.
+    function roll2d6(actionOrId, fixedDice) {
+      const action = findAction(actionOrId);
+      if (!action) throw new Error("Unknown action supplied to the 2d6 resolver.");
+      if (!action.stat) throw new Error("Recovery actions do not require a 2d6 roll.");
+      return roll2d6Check({ id: action.id, stat: action.stat, isDungeon: false }, fixedDice);
     }
 
     function maximumForStat(key) {
@@ -1411,8 +2372,7 @@
     }
 
     function actualActionCost(action) {
-      if (!action.mpCost) return 0;
-      return Math.max(0, action.mpCost - gameState.modifiers.magicCostReduction);
+      return actualMpCost(action.mpCost);
     }
 
     function showToast(message) {
@@ -1427,9 +2387,12 @@
     }
 
     function performAction(actionId) {
-      if (gameState.phase !== "playing" || gameState.ui.rolling || gameState.time.completed) return false;
+      if (gameState.phase !== "playing" || gameState.ui.rolling || gameState.time.completed || gameState.dungeon.active) return false;
       const action = findAction(actionId);
       if (!action) return false;
+      if (action.id === "explore_dungeon") {
+        return enterDungeon(gameState.dungeon.selectedTierId);
+      }
       if (action.requiresNoble && !gameState.flags.highSocietyUnlocked) {
         showToast("The Court Salon is reserved for a Noble-Born character.");
         return false;
@@ -1439,6 +2402,7 @@
       if (gameState.stats.gold < goldCost) { showToast(`${action.title} needs ${goldCost} Gold.`); return false; }
       if (gameState.stats.mp < cost) { showToast(`${action.title} needs ${cost} MP. Rest or use a potion first.`); return false; }
 
+      gameState.dungeon.lastFaintNote = "";
       const actionDay = gameState.time.day;
       const season = getSeason(actionDay).name;
       const effects = [];
@@ -1486,12 +2450,22 @@
     }
 
     function logShop(title, effects) {
-      gameState.activityLog.unshift({ kind: "story", day: gameState.time.day, season: getSeason(gameState.time.day).name,
-        title, label: "TOWN SHOP", message: "No time passes in town.", effects });
+      const inDungeon = gameState.dungeon.active;
+      gameState.activityLog.unshift({
+        kind: "story", day: gameState.time.day, season: getSeason(gameState.time.day).name,
+        title, label: inDungeon ? "DUNGEON PACK" : "TOWN SHOP",
+        message: inDungeon ? "Adjusted gear between dungeon rooms." : "No time passes in town.",
+        effects
+      });
+    }
+
+    function isInActiveCombat() {
+      return gameState.dungeon.active && gameState.dungeon.phase === "encounter" && gameState.dungeon.encounter?.kind === "combat";
     }
 
     function buyItem(id) {
       if (gameState.phase !== "playing" || gameState.ui.rolling) return false;
+      if (gameState.dungeon.active) { showToast("Return to town before buying from the shop."); return false; }
       const item = SHOP_ITEMS.find((entry) => entry.id === id);
       if (!item || (item.type !== "consumable" && gameState.inventory[id])) return false;
       const price = itemPrice(item);
@@ -1506,7 +2480,8 @@
 
     function equipItem(id) {
       if (gameState.phase !== "playing" || gameState.ui.rolling) return false;
-      const item = SHOP_ITEMS.find((entry) => entry.id === id);
+      if (isInActiveCombat()) { showToast("Finish combat before swapping equipment."); return false; }
+      const item = findItem(id);
       if (!item || item.type === "consumable" || !gameState.inventory[id]) return false;
       const unequip = gameState.equipment[item.type] === id;
       gameState.equipment[item.type] = unequip ? null : id;
@@ -1514,35 +2489,1213 @@
       AudioEngine.uiClick(); render(); return true;
     }
 
+    function applyConsumableEffect(id, effects) {
+      if (id === "sunleaf_tonic") {
+        const hpRoom = gameState.stats.hp < gameState.stats.maxHP;
+        const mpRoom = gameState.stats.mp < gameState.stats.maxMP;
+        if (!hpRoom && !mpRoom) return false;
+        changeStat("hp", 18, effects);
+        changeStat("mp", 8, effects);
+        return true;
+      }
+      const targets = { potion: ["hp", 12], mana_potion: ["mp", 8], tea: ["stress", -15], book: ["intelligence", 3] };
+      const target = targets[id];
+      if (!target) return false;
+      const [stat, amount] = target;
+      if ((amount > 0 && gameState.stats[stat] >= maximumForStat(stat)) || (amount < 0 && gameState.stats[stat] <= 0)) {
+        return false;
+      }
+      if (stat === "stress") changeStress(amount, effects, false);
+      else changeStat(stat, amount, effects);
+      return true;
+    }
+
     function useItem(id) {
       if (gameState.phase !== "playing" || gameState.ui.rolling) return false;
-      const item = SHOP_ITEMS.find((entry) => entry.id === id);
+      if (isInActiveCombat()) { showToast("Use items from the Combat menu during battle."); return false; }
+      const item = findItem(id);
       if (!item || item.type !== "consumable" || !gameState.inventory[id]) return false;
-      const targets = { potion: ["hp", 12], mana_potion: ["mp", 8], tea: ["stress", -15], book: ["intelligence", 3] };
-      const [stat, amount] = targets[id];
-      if ((amount > 0 && gameState.stats[stat] >= maximumForStat(stat)) || (amount < 0 && gameState.stats[stat] <= 0)) {
+      const effects = [];
+      if (!applyConsumableEffect(id, effects)) {
         showToast(`${item.name} would have no effect right now.`); return false;
       }
       gameState.inventory[id]--;
-      const effects = [];
-      if (stat === "stress") changeStress(amount, effects, false); else changeStat(stat, amount, effects);
       logShop(`Used ${item.name}`, effects); AudioEngine.uiClick(); render(); return true;
     }
 
     function updateShop() {
       const slots = ["weapon", "armor", "accessory"];
+      const inDungeon = gameState.dungeon.active;
+      const inCombat = isInActiveCombat();
+      $("#shopTownNote").hidden = !inDungeon;
       $("#shopEquipped").textContent = slots.map((slot) => {
-        const item = SHOP_ITEMS.find((entry) => entry.id === gameState.equipment[slot]);
+        const item = findItem(gameState.equipment[slot]);
         return `${slot[0].toUpperCase() + slot.slice(1)}: ${item ? item.name : "none"}`;
       }).join(" · ");
       const names = { weapon: "Weapons", armor: "Armor", accessory: "Accessories", consumable: "Consumables" };
-      $("#shopCatalog").innerHTML = [...slots, "consumable"].map((type) => `<h3 class="shop-section">${names[type]}</h3><div class="shop-grid">${SHOP_ITEMS.filter((item) => item.type === type).map((item) => {
+      const shopHtml = [...slots, "consumable"].map((type) => `<h3 class="shop-section">${names[type]}</h3><div class="shop-grid">${SHOP_ITEMS.filter((item) => item.type === type).map((item) => {
         const count = gameState.inventory[item.id] || 0;
         const equipped = gameState.equipment[type] === item.id;
-        const buyDisabled = gameState.ui.rolling || (type !== "consumable" && count > 0);
-        const actionDisabled = gameState.ui.rolling || !count;
+        const buyDisabled = gameState.ui.rolling || inDungeon || (type !== "consumable" && count > 0);
+        const actionDisabled = gameState.ui.rolling || inCombat || !count;
         return `<div class="shop-item"><div><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.description)} ${type === "consumable" ? `Owned: ${count}.` : count ? "Owned." : ""}</small></div><div class="shop-buttons"><button class="shop-button" type="button" data-shop="buy" data-id="${item.id}" ${buyDisabled ? "disabled" : ""}>Buy · ${itemPrice(item)} G</button><button class="shop-button" type="button" data-shop="${type === "consumable" ? "use" : "equip"}" data-id="${item.id}" ${actionDisabled ? "disabled" : ""}>${type === "consumable" ? "Use" : equipped ? "Unequip" : "Equip"}</button></div></div>`;
       }).join("")}</div>`).join("");
+
+      const ownedRelics = DUNGEON_ITEMS.filter((item) => (gameState.inventory[item.id] || 0) > 0);
+      const relicHtml = `<h3 class="shop-section">Dungeon Relics &amp; Rare Drops</h3><div class="shop-grid">${
+        ownedRelics.length
+          ? ownedRelics.map((item) => {
+            const count = gameState.inventory[item.id] || 0;
+            const isConsumable = item.type === "consumable";
+            const equipped = !isConsumable && gameState.equipment[item.type] === item.id;
+            const actionDisabled = gameState.ui.rolling || inCombat || !count;
+            return `<div class="shop-item"><div><strong>${escapeHTML(item.name)} <span class="relic-tag">Rare ${escapeHTML(item.type)}</span></strong><small>${escapeHTML(item.description)} ${isConsumable ? `Owned: ${count}.` : "Found in dungeon."}</small></div><div class="shop-buttons"><button class="shop-button" type="button" data-shop="${isConsumable ? "use" : "equip"}" data-id="${item.id}" ${actionDisabled ? "disabled" : ""}>${isConsumable ? "Use" : equipped ? "Unequip" : "Equip"}</button></div></div>`;
+          }).join("")
+          : '<div class="shop-item"><div><strong>No rare dungeon relics yet</strong><small>Defeat monsters, open chests, and conquer bosses in Whispering Woods, Sunken Ruins, or Demon Citadel to discover rare equipment.</small></div></div>'
+      }</div>`;
+      $("#shopCatalog").innerHTML = shopHtml + relicHtml;
+    }
+
+    // =========================================================================
+    // DUNGEON EXPLORATION MODULE (Step 3)
+    // =========================================================================
+
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickRandom(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function cloneEncounterTemplate(template, kind) {
+      return {
+        kind,
+        id: template.id,
+        title: template.title,
+        description: template.description,
+        choices: template.choices.map((choice) => ({ ...choice }))
+      };
+    }
+
+    function generateRoomEncounter(area, roomNumber, totalRooms, history) {
+      if (roomNumber >= totalRooms) {
+        const b = area.boss;
+        return {
+          kind: "combat",
+          enemy: {
+            ...b,
+            maxHp: b.hp,
+            hp: b.hp,
+            stunned: false
+          }
+        };
+      }
+
+      const lastKind = history.length ? history[history.length - 1] : null;
+      const combatCount = history.filter((k) => k === "combat").length;
+      const nonCombatCount = history.length - combatCount;
+
+      let kind = "combat";
+      if (roomNumber === 1) {
+        const roll = Math.random();
+        kind = roll < 0.58 ? "combat" : roll < 0.78 ? "trap" : roll < 0.90 ? "shrine" : "chest";
+      } else if (roomNumber === totalRooms - 1 && nonCombatCount === 0) {
+        kind = pickRandom(["trap", "shrine", "chest"]);
+      } else {
+        const roll = Math.random();
+        if (roll < 0.46) kind = "combat";
+        else if (roll < 0.66) kind = "trap";
+        else if (roll < 0.84) kind = "shrine";
+        else kind = "chest";
+        if (kind !== "combat" && kind === lastKind) {
+          kind = pickRandom(["combat", "trap", "shrine", "chest"].filter((k) => k !== lastKind));
+        }
+      }
+
+      if (kind === "combat") {
+        const m = pickRandom(area.monsters);
+        return {
+          kind: "combat",
+          enemy: {
+            ...m,
+            maxHp: m.hp,
+            hp: m.hp,
+            stunned: false
+          }
+        };
+      }
+      if (kind === "trap") return cloneEncounterTemplate(pickRandom(area.traps), "trap");
+      if (kind === "shrine") return cloneEncounterTemplate(pickRandom(area.shrines), "shrine");
+      return cloneEncounterTemplate(pickRandom(area.chests), "chest");
+    }
+
+    function enterDungeon(tierId) {
+      if (gameState.phase !== "playing" || gameState.ui.rolling || gameState.time.completed || gameState.dungeon.active) return false;
+      if (gameState.stats.hp <= 0) {
+        showToast("You need at least 1 HP to enter a dungeon. Rest or drink a potion first.");
+        return false;
+      }
+      const area = findDungeonArea(tierId || gameState.dungeon.selectedTierId);
+      const dayStarted = gameState.time.day;
+      const season = getSeason(dayStarted).name;
+
+      gameState.dungeon = {
+        ...createInitialDungeonState(),
+        active: true,
+        selectedTierId: area.id,
+        tierId: area.id,
+        dayStarted,
+        roomIndex: 1,
+        totalRooms: area.rooms,
+        roomHistory: [],
+        phase: "encounter",
+        encounter: generateRoomEncounter(area, 1, area.rooms, []),
+        lastNarrative: `${gameState.character.name} steps across the threshold of ${area.name}, lantern glowing softly in the gloom.`,
+        lastFaintNote: ""
+      };
+
+      gameState.activityLog.unshift({
+        kind: "story",
+        day: dayStarted,
+        season,
+        title: `Entered ${area.name}`,
+        label: "DUNGEON RUN",
+        message: `${gameState.character.name} begins a ${area.rooms}-room expedition into ${area.name} (${area.badge}).`,
+        effects: ["Consumes 1 Day", `${area.rooms} rooms ahead`]
+      });
+
+      AudioEngine.dungeonEnter();
+      render();
+      return true;
+    }
+
+    function recordDungeonRoll(actionTitle, resolution, flavor, effects, postSoundCallback) {
+      const day = gameState.dungeon.dayStarted || gameState.time.day;
+      const season = getSeason(day).name;
+      const entry = {
+        kind: "roll",
+        day,
+        season,
+        actionId: resolution.actionId,
+        actionTitle,
+        stat: resolution.stat,
+        dice: resolution.dice,
+        statValue: resolution.statValue,
+        statModifier: resolution.statModifier,
+        perkModifier: resolution.perkModifier,
+        perkLabel: resolution.perkLabel,
+        equipmentBonus: resolution.equipmentBonus,
+        tempBonus: resolution.tempBonus,
+        relicModifier: resolution.relicModifier,
+        difficultyMod: resolution.difficultyMod,
+        overworkModifier: resolution.overworkModifier,
+        total: resolution.total,
+        breakdown: resolution.breakdown,
+        tierId: resolution.tierId,
+        tierLabel: resolution.tierLabel,
+        tierFlavor: flavor,
+        effects: effects.slice()
+      };
+      gameState.lastRoll = entry;
+      gameState.activityLog.unshift(entry);
+      gameState.ui.rolling = true;
+      AudioEngine.diceRoll();
+      render();
+      window.setTimeout(() => {
+        gameState.ui.rolling = false;
+        if (typeof postSoundCallback === "function") postSoundCallback();
+        else AudioEngine.playTier(entry.tierId);
+        render();
+      }, 590);
+      return entry;
+    }
+
+    function getEffectiveEnemyAtk(enemy) {
+      const defense = getEquippedCombatBonus("armorDefense");
+      return Math.max(1, enemy.atk - defense);
+    }
+
+    function grantDungeonDrop(area, isBoss, effects) {
+      const unownedRelics = area.rareDrops
+        .map((id) => findItem(id))
+        .filter((item) => item && !gameState.inventory[item.id]);
+
+      const shouldDropRelic = isBoss
+        ? unownedRelics.length > 0
+        : (unownedRelics.length > 0 && Math.random() < area.rareDropChance);
+
+      if (shouldDropRelic) {
+        const relic = pickRandom(unownedRelics);
+        gameState.inventory[relic.id] = 1;
+        gameState.dungeon.runSummary.itemsFound.push(relic.name);
+        effects.push(`Rare Drop: ${relic.name}!`);
+        return { kind: "rare", item: relic };
+      }
+
+      if (isBoss) {
+        const bounty = 18 + area.tierRank * 8;
+        changeStat("gold", bounty, effects);
+        gameState.dungeon.runSummary.gold += bounty;
+        gameState.inventory.sunleaf_tonic = (gameState.inventory.sunleaf_tonic || 0) + 1;
+        gameState.dungeon.runSummary.itemsFound.push("Sunleaf Tonic");
+        effects.push("Boss Hoard: Sunleaf Tonic!");
+        return { kind: "rare", item: findItem("sunleaf_tonic") };
+      }
+
+      if (Math.random() < 0.34) {
+        const pool = area.tierRank >= 2 ? ["potion", "mana_potion", "sunleaf_tonic"] : ["potion", "mana_potion", "tea"];
+        const found = findItem(pickRandom(pool));
+        if (found) {
+          gameState.inventory[found.id] = (gameState.inventory[found.id] || 0) + 1;
+          gameState.dungeon.runSummary.itemsFound.push(found.name);
+          effects.push(`Found ${found.name}`);
+          return { kind: "common", item: found };
+        }
+      }
+      return null;
+    }
+
+    function handleMonsterDefeat(enemy, area, effects) {
+      const baseGold = randomInt(enemy.gold[0], enemy.gold[1]);
+      const signetBonus = getEquippedCombatBonus("victoryGold");
+      const totalGold = baseGold + signetBonus;
+      changeStat("gold", totalGold, effects);
+      gameState.dungeon.runSummary.gold += totalGold;
+      gameState.dungeon.runSummary.monstersDefeated += 1;
+      if (signetBonus) effects.push(`Pearl Signet: +${signetBonus} G`);
+
+      const victoryMp = getEquippedCombatBonus("victoryMp");
+      if (victoryMp) {
+        const restored = changeStat("mp", victoryMp, null);
+        if (restored > 0) effects.push(`Dewdrop Brooch: MP +${restored}`);
+      }
+
+      const statKey = enemy.statReward || "strength";
+      const statLabel = STAT_LABELS[statKey];
+      if (enemy.isBoss) {
+        const permBoost = area.tierRank === 1 ? 2 : area.tierRank === 2 ? 2 : 3;
+        const gained = changeStat(statKey, permBoost, effects);
+        if (gained > 0) gameState.dungeon.runSummary.statGains.push(`+${gained} ${statLabel}`);
+      } else if (Math.random() < 0.45) {
+        const gained = changeStat(statKey, 1, effects);
+        if (gained > 0) gameState.dungeon.runSummary.statGains.push(`+${gained} ${statLabel}`);
+      } else {
+        const tempGain = 4 + area.tierRank * 2;
+        gameState.dungeon.tempBoosts[statKey] += tempGain;
+        effects.push(`Run Boost: +${tempGain} ${statLabel}`);
+      }
+
+      const drop = grantDungeonDrop(area, Boolean(enemy.isBoss), effects);
+      gameState.dungeon.roomHistory.push("combat");
+      gameState.dungeon.choosingItem = false;
+
+      if (gameState.dungeon.roomIndex >= gameState.dungeon.totalRooms) {
+        gameState.dungeon.phase = "cleared";
+        gameState.dungeon.lastNarrative = `${enemy.name} falls! ${gameState.character.name} stands triumphant over the heart of ${area.name}, satchel heavy with hard-won treasure.`;
+      } else {
+        gameState.dungeon.phase = "between";
+        gameState.dungeon.lastNarrative = `${enemy.name} is defeated! Earned ${totalGold} G${drop ? ` and discovered ${drop.item.name}` : ""}. Delve deeper or retreat to town with your loot?`;
+      }
+      return drop;
+    }
+
+    function handleDungeonFaint(causeLabel, effects) {
+      const area = findDungeonArea(gameState.dungeon.tierId);
+      const pronouns = getPronouns();
+      const faintDay = gameState.dungeon.dayStarted || gameState.time.day;
+      const season = getSeason(faintDay).name;
+
+      const goldDropped = gameState.stats.gold > 0
+        ? Math.min(gameState.stats.gold, Math.max(5, Math.min(25, Math.floor(gameState.stats.gold * 0.15))))
+        : 0;
+      if (goldDropped > 0) changeStat("gold", -goldDropped, effects);
+
+      changeStress(18, effects, true);
+      effects.push("Fainted at 0 HP");
+
+      const usedCharm = gameState.dungeon.usedCharm;
+      gameState.dungeon.active = false;
+      gameState.dungeon.phase = "idle";
+      gameState.dungeon.encounter = null;
+      gameState.dungeon.choosingItem = false;
+      gameState.dungeon.tempBoosts = { strength: 0, magic: 0, charm: 0, intelligence: 0 };
+
+      // Close the dungeon expedition day
+      const dayOneEffects = [];
+      closeDay(dayOneEffects, { stat: usedCharm ? "charm" : null });
+
+      // Lose 1 extra day recovering in town (unless the year already ended on Day 40)
+      let lostExtraDay = false;
+      const recoverHp = Math.max(1, Math.ceil(gameState.stats.maxHP * 0.5));
+      const recoveryEffects = [];
+      let recoveryEntry = null;
+      if (!gameState.time.completed) {
+        lostExtraDay = true;
+        const recoveryDay = gameState.time.day;
+        const recoverySeason = getSeason(recoveryDay).name;
+        changeStat("hp", recoverHp, recoveryEffects);
+        changeStat("mp", 4, recoveryEffects);
+        closeDay(recoveryEffects, { stat: null });
+        recoveryEntry = {
+          kind: "story",
+          day: recoveryDay,
+          season: recoverySeason,
+          title: `Recovered in town after ${area.name}`,
+          label: "RECOVERY DAY",
+          message: `Town healers tended ${gameState.character.name} after ${pronouns.subject} fainted from ${causeLabel}. One day was spent resting in bed.`,
+          effects: [
+            ...(goldDropped ? [`Dropped ${goldDropped} G in the retreat`] : []),
+            ...recoveryEffects
+          ]
+        };
+      } else {
+        changeStat("hp", recoverHp, recoveryEffects);
+      }
+
+      const faintSummary = `${gameState.character.name} fainted in ${area.name} (${causeLabel})! Rescued back to town: ${lostExtraDay ? "lost 1 extra day recovering, " : ""}gained Stress, ${goldDropped ? `dropped ${goldDropped} G, ` : ""}and awoke with ${gameState.stats.hp} HP.`;
+      gameState.dungeon.lastFaintNote = faintSummary;
+      showToast(`${gameState.character.name} fainted and was carried back to town to recover!`);
+      return { summary: faintSummary, recoveryEntry };
+    }
+
+    function dungeonCombatAction(actionType, payload, fixedDice) {
+      if (gameState.phase !== "playing" || gameState.ui.rolling || !isInActiveCombat()) return false;
+      const area = findDungeonArea(gameState.dungeon.tierId);
+      const enemy = gameState.dungeon.encounter.enemy;
+      const enemyAtk = getEffectiveEnemyAtk(enemy);
+      const pronouns = getPronouns();
+
+      if (actionType === "item") {
+        const itemId = payload;
+        const item = findItem(itemId);
+        if (!item || item.type !== "consumable" || !gameState.inventory[itemId]) {
+          showToast("That item is not available.");
+          return false;
+        }
+        const effects = [];
+        if (!applyConsumableEffect(itemId, effects)) {
+          showToast(`${item.name} would have no effect right now.`);
+          return false;
+        }
+        gameState.inventory[itemId]--;
+        gameState.dungeon.choosingItem = false;
+
+        let narrative = `${gameState.character.name} uses ${item.name}!`;
+        let faintResult = null;
+        if (enemy.stunned) {
+          enemy.stunned = false;
+          effects.push(`${enemy.name} recovers from stun (0 damage taken)`);
+          narrative += ` ${enemy.name} is still dazed and misses its chance to strike.`;
+          AudioEngine.uiClick();
+        } else {
+          const guardedDmg = Math.max(1, Math.floor(enemyAtk * 0.75));
+          changeStat("hp", -guardedDmg, effects);
+          narrative += ` ${enemy.name} strikes while you drink for ${guardedDmg} damage.`;
+          if (gameState.stats.hp <= 0) {
+            faintResult = handleDungeonFaint(enemy.name, effects);
+            AudioEngine.faint();
+          } else {
+            AudioEngine.enemyHit(false);
+          }
+        }
+        if (!faintResult) gameState.dungeon.lastNarrative = narrative;
+        gameState.activityLog.unshift({
+          kind: "story",
+          day: gameState.dungeon.dayStarted,
+          season: getSeason(gameState.dungeon.dayStarted).name,
+          title: `${area.name} · Used ${item.name}`,
+          label: "COMBAT ITEM",
+          message: narrative,
+          effects
+        });
+        if (faintResult?.recoveryEntry) gameState.activityLog.unshift(faintResult.recoveryEntry);
+        render();
+        return true;
+      }
+
+      if (actionType === "flee") {
+        gameState.dungeon.choosingItem = false;
+        const resolution = roll2d6Check({
+          id: "dungeon_flee",
+          stat: "intelligence",
+          isDungeon: true,
+          difficultyMod: area.difficultyMod,
+          difficultyLabel: area.difficultyLabel
+        }, fixedDice);
+        const effects = [];
+        if (resolution.overworkModifier) effects.push("Overwork: −2 to roll");
+        let flavor = "";
+        let faintResult = null;
+
+        if (resolution.tierId === "majorSuccess") {
+          const foundGold = 4 + area.tierRank * 2;
+          changeStat("gold", foundGold, effects);
+          gameState.dungeon.runSummary.gold += foundGold;
+          flavor = `A clean getaway! ${gameState.character.name} slips past ${enemy.name} and snatches ${foundGold} stray coins.`;
+          gameState.dungeon.roomHistory.push("combat");
+          gameState.dungeon.phase = gameState.dungeon.roomIndex >= gameState.dungeon.totalRooms ? "cleared" : "between";
+          gameState.dungeon.lastNarrative = flavor;
+        } else if (resolution.tierId === "minorSuccess") {
+          flavor = `${gameState.character.name} darts through a side arch and leaves ${enemy.name} behind safely.`;
+          gameState.dungeon.roomHistory.push("combat");
+          gameState.dungeon.phase = gameState.dungeon.roomIndex >= gameState.dungeon.totalRooms ? "cleared" : "between";
+          gameState.dungeon.lastNarrative = flavor;
+        } else if (resolution.tierId === "minorFailure") {
+          const graze = enemy.stunned ? 0 : Math.max(1, Math.floor(enemyAtk * 0.65));
+          if (enemy.stunned) enemy.stunned = false;
+          if (graze) changeStat("hp", -graze, effects);
+          changeStress(4, effects, true);
+          flavor = graze
+            ? `A narrow escape! ${enemy.name} clips ${gameState.character.name} for ${graze} damage before ${pronouns.subject} breaks away.`
+            : `${gameState.character.name} scrambles away while ${enemy.name} shakes off its stun.`;
+          if (gameState.stats.hp <= 0) {
+            faintResult = handleDungeonFaint(enemy.name, effects);
+          } else {
+            gameState.dungeon.roomHistory.push("combat");
+            gameState.dungeon.phase = gameState.dungeon.roomIndex >= gameState.dungeon.totalRooms ? "cleared" : "between";
+            gameState.dungeon.lastNarrative = flavor;
+          }
+        } else {
+          const heavyDmg = enemy.stunned ? 0 : Math.max(2, Math.round(enemyAtk * 1.25));
+          if (enemy.stunned) enemy.stunned = false;
+          if (heavyDmg) changeStat("hp", -heavyDmg, effects);
+          changeStress(6, effects, true);
+          flavor = heavyDmg
+            ? `Cornered! ${enemy.name} blocks the exit and lands a heavy blow for ${heavyDmg} damage!`
+            : `The exit is blocked, though ${enemy.name} was too stunned to punish the stumble.`;
+          if (gameState.stats.hp <= 0) {
+            faintResult = handleDungeonFaint(enemy.name, effects);
+          } else {
+            gameState.dungeon.lastNarrative = flavor;
+          }
+        }
+
+        recordDungeonRoll(`Flee from ${enemy.name}`, resolution, flavor, effects, () => {
+          if (faintResult) AudioEngine.faint();
+          else if (resolution.tierId === "majorSuccess" || resolution.tierId === "minorSuccess") AudioEngine.playTier(resolution.tierId);
+          else AudioEngine.enemyHit(resolution.tierId === "majorFailure");
+        });
+        if (faintResult?.recoveryEntry) {
+          gameState.activityLog.unshift(faintResult.recoveryEntry);
+          render();
+        }
+        return true;
+      }
+
+      const isSpell = actionType === "spell";
+      const spellMpCost = isSpell ? actualMpCost(3) : 0;
+      if (isSpell && gameState.stats.mp < spellMpCost) {
+        showToast(`Cast Spell needs ${spellMpCost} MP. Use a Mana Potion or Attack instead.`);
+        return false;
+      }
+
+      gameState.dungeon.choosingItem = false;
+      const stat = isSpell ? "magic" : "strength";
+      const resolution = roll2d6Check({
+        id: isSpell ? "dungeon_spell" : "dungeon_attack",
+        stat,
+        isDungeon: true,
+        difficultyMod: area.difficultyMod,
+        difficultyLabel: area.difficultyLabel
+      }, fixedDice);
+
+      const effects = [];
+      if (isSpell && spellMpCost > 0) changeStat("mp", -spellMpCost, effects);
+      if (isSpell && perkIsActive("spellkeepers_almanac")) effects.push("Spellkeeper's Almanac: saved 1 MP");
+      if (resolution.perkModifier) effects.push("Cursed Blood: +2 Magic check");
+      if (resolution.overworkModifier) effects.push("Overwork: −2 to roll");
+
+      let baseDamage = isSpell
+        ? Math.max(6, Math.round(7 + resolution.statValue * 0.34 + getEquippedCombatBonus("spellDamageBonus")))
+        : Math.max(4, Math.round(5 + resolution.statValue * 0.28 + getEquippedCombatBonus("attackDamageBonus")));
+
+      const hitWeakness = isSpell && enemy.weakTo === "magic";
+      if (hitWeakness) {
+        baseDamage = Math.round(baseDamage * 1.25);
+        effects.push("Weakness to Magic (+25% dmg)");
+      }
+
+      let playerDmg = 0;
+      let enemyDmg = 0;
+      let flavor = "";
+      let drop = null;
+      const wasStunned = enemy.stunned;
+
+      if (resolution.tierId === "majorFailure") {
+        playerDmg = 0;
+        if (wasStunned) {
+          enemy.stunned = false;
+          enemyDmg = 0;
+          flavor = `${gameState.character.name}'s ${isSpell ? "spell fizzles wide" : "swing misses completely"}, but ${enemy.name} was still stunned and couldn't counter!`;
+          effects.push("Missed (0 dmg)", `${enemy.name} shook off stun`);
+        } else {
+          enemyDmg = Math.max(2, Math.round(enemyAtk * 1.45));
+          changeStat("hp", -enemyDmg, effects);
+          flavor = `Wide open! ${gameState.character.name} misses and ${enemy.name} unleashes a strong counter-attack for ${enemyDmg} damage!`;
+          effects.unshift("Missed (0 dmg)");
+        }
+      } else if (resolution.tierId === "minorFailure") {
+        playerDmg = Math.max(1, Math.floor(baseDamage * 0.5));
+        enemy.hp = Math.max(0, enemy.hp - playerDmg);
+        effects.push(`Glancing hit: ${playerDmg} dmg`);
+        if (enemy.hp <= 0) {
+          flavor = `A glancing ${isSpell ? "bolt" : "blow"} (${playerDmg} dmg) finishes off ${enemy.name}!`;
+          drop = handleMonsterDefeat(enemy, area, effects);
+        } else if (wasStunned) {
+          enemy.stunned = false;
+          flavor = `Glancing blow for ${playerDmg} damage! ${enemy.name} shakes off its stun without striking back.`;
+          effects.push(`${enemy.name} stunned (0 dmg taken)`);
+        } else {
+          enemyDmg = enemyAtk;
+          changeStat("hp", -enemyDmg, effects);
+          flavor = `Glancing blow for ${playerDmg} damage (50%), while ${enemy.name} hits back for ${enemyDmg} damage.`;
+        }
+      } else if (resolution.tierId === "minorSuccess") {
+        playerDmg = baseDamage;
+        enemy.hp = Math.max(0, enemy.hp - playerDmg);
+        effects.push(`Solid hit: ${playerDmg} dmg`);
+        if (enemy.hp <= 0) {
+          flavor = `A solid ${isSpell ? "arcane blast" : "strike"} (${playerDmg} dmg) defeats ${enemy.name}!`;
+          drop = handleMonsterDefeat(enemy, area, effects);
+        } else if (wasStunned) {
+          enemy.stunned = false;
+          flavor = `Solid hit for ${playerDmg} damage! ${enemy.name} staggers out of its stun and cannot counter.`;
+          effects.push(`${enemy.name} stunned (0 dmg taken)`);
+        } else {
+          enemyDmg = Math.max(1, Math.floor(enemyAtk * 0.5));
+          changeStat("hp", -enemyDmg, effects);
+          flavor = `Solid hit for ${playerDmg} damage! You parry cleanly, mitigating ${enemy.name}'s reply to ${enemyDmg} damage.`;
+        }
+      } else {
+        // Major Success: 160% crit damage + bonus effect (Stun / Mana Drain / Bonus Gold) + dodge enemy attack!
+        playerDmg = Math.max(2, Math.round(baseDamage * 1.6));
+        enemy.hp = Math.max(0, enemy.hp - playerDmg);
+        effects.push(`Critical hit: ${playerDmg} dmg!`, "Dodged enemy attack!");
+
+        if (isSpell) {
+          const drained = changeStat("mp", 3, null);
+          effects.push(drained > 0 ? `Mana Drain: MP +${drained}` : "Mana Drain (MP full)");
+          if (enemy.hp > 0) {
+            enemy.stunned = true;
+            effects.push(`Stunned ${enemy.name}!`);
+            flavor = `Brilliant critical spell for ${playerDmg} damage! Siphoned mana, stunned ${enemy.name}, and dodged its retaliation!`;
+          } else {
+            const bonusGold = 4 + area.tierRank * 2;
+            changeStat("gold", bonusGold, effects);
+            gameState.dungeon.runSummary.gold += bonusGold;
+            flavor = `Devastating critical spell for ${playerDmg} damage! Drained mana and blasted ${bonusGold} bonus Gold loose as ${enemy.name} falls!`;
+            drop = handleMonsterDefeat(enemy, area, effects);
+          }
+        } else {
+          const bonusGold = 4 + area.tierRank * 2;
+          changeStat("gold", bonusGold, effects);
+          gameState.dungeon.runSummary.gold += bonusGold;
+          if (enemy.hp > 0) {
+            enemy.stunned = true;
+            effects.push(`Stunned ${enemy.name}!`);
+            flavor = `Critical strike for ${playerDmg} damage! Stunned ${enemy.name}, knocked loose ${bonusGold} bonus Gold, and dodged cleanly!`;
+          } else {
+            flavor = `Critical strike for ${playerDmg} damage! Knocked loose ${bonusGold} bonus Gold as ${enemy.name} collapses!`;
+            drop = handleMonsterDefeat(enemy, area, effects);
+          }
+        }
+      }
+
+      let faintResult = null;
+      if (gameState.stats.hp <= 0) {
+        faintResult = handleDungeonFaint(enemy.name, effects);
+      } else if (enemy.hp > 0) {
+        gameState.dungeon.lastNarrative = flavor;
+      }
+
+      const actionTitle = `${isSpell ? "Cast Spell" : "Attack"} · ${enemy.name}`;
+      recordDungeonRoll(actionTitle, resolution, flavor, effects, () => {
+        if (faintResult) {
+          AudioEngine.faint();
+        } else if (drop) {
+          if (isSpell) AudioEngine.magicCast(resolution.tierId === "majorSuccess");
+          else AudioEngine.combatHit(resolution.tierId === "majorSuccess");
+          window.setTimeout(() => AudioEngine.lootDiscovery(drop.kind === "rare"), 210);
+        } else if (resolution.tierId === "majorFailure") {
+          AudioEngine.enemyHit(true);
+        } else if (isSpell) {
+          AudioEngine.magicCast(resolution.tierId === "majorSuccess");
+          if (enemyDmg > 0) window.setTimeout(() => AudioEngine.enemyHit(false), 180);
+        } else {
+          AudioEngine.combatHit(resolution.tierId === "majorSuccess");
+          if (enemyDmg > 0) window.setTimeout(() => AudioEngine.enemyHit(false), 160);
+        }
+      });
+      if (faintResult?.recoveryEntry) {
+        gameState.activityLog.unshift(faintResult.recoveryEntry);
+        render();
+      }
+      return true;
+    }
+
+    function dungeonResolveChoice(choiceIndex, fixedDice) {
+      if (gameState.phase !== "playing" || gameState.ui.rolling || !gameState.dungeon.active || gameState.dungeon.phase !== "encounter") return false;
+      const encounter = gameState.dungeon.encounter;
+      if (!encounter || encounter.kind === "combat") return false;
+      const choice = encounter.choices[choiceIndex];
+      if (!choice) return false;
+
+      const area = findDungeonArea(gameState.dungeon.tierId);
+      const mpCost = actualMpCost(choice.mpCost || 0);
+      if (gameState.stats.mp < mpCost) {
+        showToast(`That option needs ${mpCost} MP.`);
+        return false;
+      }
+
+      if (choice.stat === "charm") gameState.dungeon.usedCharm = true;
+
+      const resolution = roll2d6Check({
+        id: `dungeon_${encounter.kind}_${choice.id}`,
+        stat: choice.stat,
+        isDungeon: true,
+        difficultyMod: area.difficultyMod,
+        difficultyLabel: area.difficultyLabel
+      }, fixedDice);
+
+      const effects = [];
+      if (mpCost > 0) changeStat("mp", -mpCost, effects);
+      if ((choice.mpCost || 0) > 0 && perkIsActive("spellkeepers_almanac")) effects.push("Spellkeeper's Almanac: saved 1 MP");
+      if (resolution.perkModifier) effects.push("Cursed Blood: +2 Magic check");
+      if (resolution.overworkModifier) effects.push("Overwork: −2 to roll");
+
+      if (choice.sinGain) {
+        const sinAdded = changeStat("sin", choice.sinGain, effects);
+        gameState.dungeon.runSummary.sinGained += sinAdded;
+      }
+
+      let flavor = "";
+      let lootChime = null;
+      const statLabel = STAT_LABELS[choice.stat];
+
+      if (encounter.kind === "trap") {
+        const baseDmg = choice.dmgBase || 6;
+        const goldBase = choice.goldReward || 10;
+        if (resolution.tierId === "majorFailure") {
+          const dmg = Math.round(baseDmg * 1.45);
+          changeStat("hp", -dmg, effects);
+          changeStress(8, effects, true);
+          flavor = `The ${encounter.title} snaps shut! ${gameState.character.name} takes ${dmg} damage pushing through.`;
+        } else if (resolution.tierId === "minorFailure") {
+          const dmg = Math.max(2, Math.round(baseDmg * 0.65));
+          changeStat("hp", -dmg, effects);
+          changeStress(4, effects, true);
+          flavor = `Scraped getting past the ${encounter.title} (−${dmg} HP), though the path ahead opens.`;
+        } else if (resolution.tierId === "minorSuccess") {
+          changeStat("gold", goldBase, effects);
+          gameState.dungeon.runSummary.gold += goldBase;
+          const gained = changeStat(choice.stat, 1, effects);
+          if (gained > 0) gameState.dungeon.runSummary.statGains.push(`+${gained} ${statLabel}`);
+          flavor = `Cleanly bypassed the ${encounter.title}! Recovered ${goldBase} G of salvage and sharpened ${statLabel}.`;
+          lootChime = "common";
+        } else {
+          const bigGold = Math.round(goldBase * 1.75);
+          changeStat("gold", bigGold, effects);
+          gameState.dungeon.runSummary.gold += bigGold;
+          const gained = changeStat(choice.stat, 2, effects);
+          if (gained > 0) gameState.dungeon.runSummary.statGains.push(`+${gained} ${statLabel}`);
+          changeStress(-4, effects, false);
+          flavor = `Masterful work! Disarmed the ${encounter.title} completely, uncovering ${bigGold} G and boosting ${statLabel}!`;
+          lootChime = "rare";
+        }
+      } else if (encounter.kind === "shrine") {
+        const goldBase = choice.goldBase || 12;
+        if (choice.shady) {
+          if (resolution.tierId === "majorFailure") {
+            const dmg = Math.round((choice.dmgBase || 7) * 1.35);
+            const stolen = Math.floor(goldBase * 0.45);
+            changeStat("gold", stolen, effects);
+            gameState.dungeon.runSummary.gold += stolen;
+            changeStat("hp", -dmg, effects);
+            changeStress(9, effects, true);
+            flavor = `A vengeful ward lashes out as you plunder the ${encounter.title}! Grabbed ${stolen} G, but suffered ${dmg} damage and dark dread.`;
+          } else if (resolution.tierId === "minorFailure") {
+            const dmg = Math.max(2, Math.floor((choice.dmgBase || 7) * 0.6));
+            const stolen = Math.floor(goldBase * 0.75);
+            changeStat("gold", stolen, effects);
+            gameState.dungeon.runSummary.gold += stolen;
+            changeStat("hp", -dmg, effects);
+            changeStress(5, effects, true);
+            flavor = `You pocket ${stolen} G from the sacred shrine, taking a cold chill (−${dmg} HP) from its angry keeper.`;
+          } else if (resolution.tierId === "minorSuccess") {
+            changeStat("gold", goldBase, effects);
+            gameState.dungeon.runSummary.gold += goldBase;
+            const tempGain = 6 + area.tierRank * 2;
+            gameState.dungeon.tempBoosts[choice.stat] += tempGain;
+            effects.push(`Dark Surge: +${tempGain} ${statLabel} (run)`);
+            flavor = `You claim ${goldBase} G from the ${encounter.title} unchallenged, dark power humming in your fingertips.`;
+            lootChime = "common";
+          } else {
+            const bigGold = Math.round(goldBase * 1.5);
+            changeStat("gold", bigGold, effects);
+            gameState.dungeon.runSummary.gold += bigGold;
+            const gained = changeStat(choice.stat, 2, effects);
+            if (gained > 0) gameState.dungeon.runSummary.statGains.push(`+${gained} ${statLabel}`);
+            const drop = grantDungeonDrop(area, false, effects);
+            flavor = `Audacious plunder! Claimed ${bigGold} G${drop ? ` and ${drop.item.name}` : ""} from the ${encounter.title} without a scratch.`;
+            lootChime = "rare";
+          }
+        } else {
+          if (resolution.tierId === "majorFailure") {
+            changeStress(7, effects, true);
+            flavor = `The ${encounter.title} stays silent and cold, leaving ${gameState.character.name} unsettled.`;
+          } else if (resolution.tierId === "minorFailure") {
+            if (choice.healHp) changeStat("hp", Math.max(2, Math.floor(choice.healHp * 0.5)), effects);
+            changeStress(2, effects, true);
+            flavor = `A faint warmth answers from the ${encounter.title}, offering modest comfort.`;
+          } else if (resolution.tierId === "minorSuccess") {
+            if (choice.healHp) changeStat("hp", choice.healHp, effects);
+            if (choice.healMp) changeStat("mp", choice.healMp, effects);
+            if (choice.purifySin) changeStat("sin", -choice.purifySin, effects);
+            if (goldBase) {
+              changeStat("gold", goldBase, effects);
+              gameState.dungeon.runSummary.gold += goldBase;
+            }
+            const tempGain = 6 + area.tierRank * 2;
+            gameState.dungeon.tempBoosts[choice.stat] += tempGain;
+            effects.push(`Shrine Blessing: +${tempGain} ${statLabel} (run)`);
+            flavor = `The ${encounter.title} answers kindly! Warm light restores strength and grants a blessing for the rest of the run.`;
+            lootChime = "common";
+          } else {
+            if (choice.healHp) changeStat("hp", Math.round(choice.healHp * 1.5), effects);
+            if (choice.healMp) changeStat("mp", Math.round(choice.healMp * 1.5), effects);
+            if (choice.purifySin) changeStat("sin", -(choice.purifySin + 3), effects);
+            const bigGold = Math.round(goldBase * 1.4);
+            changeStat("gold", bigGold, effects);
+            gameState.dungeon.runSummary.gold += bigGold;
+            const gained = changeStat(choice.stat, 2, effects);
+            if (gained > 0) gameState.dungeon.runSummary.statGains.push(`+${gained} ${statLabel}`);
+            changeStress(-6, effects, false);
+            flavor = `Radiant favor! The spirit of the ${encounter.title} showers ${gameState.character.name} with healing, ${bigGold} G, and lasting ${statLabel}!`;
+            lootChime = "rare";
+          }
+        }
+      } else if (encounter.kind === "chest") {
+        const goldBase = choice.goldBase || 18;
+        const dmgBase = choice.dmgBase || 6;
+        if (resolution.tierId === "majorFailure") {
+          const dmg = Math.round(dmgBase * 1.3);
+          const crumbs = Math.max(4, Math.floor(goldBase * 0.3));
+          changeStat("hp", -dmg, effects);
+          changeStat("gold", crumbs, effects);
+          gameState.dungeon.runSummary.gold += crumbs;
+          changeStress(6, effects, true);
+          flavor = `A hidden ward springs! Took ${dmg} damage opening the ${encounter.title}, salvaging only ${crumbs} G.`;
+        } else if (resolution.tierId === "minorFailure") {
+          const modest = Math.floor(goldBase * 0.65);
+          changeStat("gold", modest, effects);
+          gameState.dungeon.runSummary.gold += modest;
+          changeStress(3, effects, true);
+          flavor = `The lock jams halfway, yielding ${modest} G from the ${encounter.title}.`;
+          lootChime = "common";
+        } else if (resolution.tierId === "minorSuccess") {
+          changeStat("gold", goldBase, effects);
+          gameState.dungeon.runSummary.gold += goldBase;
+          const consumableId = pickRandom(area.tierRank >= 2 ? ["potion", "mana_potion", "sunleaf_tonic"] : ["potion", "mana_potion", "tea"]);
+          const found = findItem(consumableId);
+          if (found) {
+            gameState.inventory[found.id] = (gameState.inventory[found.id] || 0) + 1;
+            gameState.dungeon.runSummary.itemsFound.push(found.name);
+            effects.push(`Found ${found.name}`);
+          }
+          flavor = `Click! The ${encounter.title} pops open cleanly, revealing ${goldBase} G${found ? ` and a ${found.name}` : ""}!`;
+          lootChime = "common";
+        } else {
+          const bigGold = Math.round(goldBase * 1.6);
+          changeStat("gold", bigGold, effects);
+          gameState.dungeon.runSummary.gold += bigGold;
+          const drop = grantDungeonDrop(area, false, effects) || (() => {
+            const unowned = area.rareDrops.map((id) => findItem(id)).filter((item) => item && !gameState.inventory[item.id]);
+            if (unowned.length) {
+              const relic = pickRandom(unowned);
+              gameState.inventory[relic.id] = 1;
+              gameState.dungeon.runSummary.itemsFound.push(relic.name);
+              effects.push(`Rare Drop: ${relic.name}!`);
+              return { kind: "rare", item: relic };
+            }
+            gameState.inventory.sunleaf_tonic = (gameState.inventory.sunleaf_tonic || 0) + 1;
+            gameState.dungeon.runSummary.itemsFound.push("Sunleaf Tonic");
+            effects.push("Found Sunleaf Tonic!");
+            return { kind: "rare", item: findItem("sunleaf_tonic") };
+          })();
+          flavor = `Jackpot! A hidden velvet drawer inside the ${encounter.title} yields ${bigGold} G and ${drop.item.name}!`;
+          lootChime = "rare";
+        }
+      }
+
+      let faintResult = null;
+      if (gameState.stats.hp <= 0) {
+        faintResult = handleDungeonFaint(encounter.title, effects);
+      } else {
+        gameState.dungeon.roomHistory.push(encounter.kind);
+        gameState.dungeon.phase = gameState.dungeon.roomIndex >= gameState.dungeon.totalRooms ? "cleared" : "between";
+        gameState.dungeon.lastNarrative = flavor;
+      }
+
+      recordDungeonRoll(`${encounter.title} · ${STAT_LABELS[choice.stat]}`, resolution, flavor, effects, () => {
+        if (faintResult) AudioEngine.faint();
+        else if (lootChime) AudioEngine.lootDiscovery(lootChime === "rare");
+        else if (choice.stat === "magic") AudioEngine.magicCast(resolution.tierId === "majorSuccess");
+        else if (resolution.tierId === "majorFailure") AudioEngine.enemyHit(true);
+        else AudioEngine.playTier(resolution.tierId);
+      });
+      if (faintResult?.recoveryEntry) {
+        gameState.activityLog.unshift(faintResult.recoveryEntry);
+        render();
+      }
+      return true;
+    }
+
+    function dungeonDelveDeeper() {
+      if (gameState.phase !== "playing" || gameState.ui.rolling || !gameState.dungeon.active || gameState.dungeon.phase !== "between") return false;
+      const area = findDungeonArea(gameState.dungeon.tierId);
+      const nextRoom = gameState.dungeon.roomIndex + 1;
+      if (nextRoom > gameState.dungeon.totalRooms) return dungeonRetreat();
+
+      gameState.dungeon.roomIndex = nextRoom;
+      gameState.dungeon.phase = "encounter";
+      gameState.dungeon.choosingItem = false;
+      gameState.dungeon.encounter = generateRoomEncounter(area, nextRoom, gameState.dungeon.totalRooms, gameState.dungeon.roomHistory);
+      gameState.dungeon.lastNarrative = nextRoom === gameState.dungeon.totalRooms
+        ? `A towering archway opens into the final sanctum of ${area.name}! Its guardian awaits.`
+        : `${gameState.character.name} presses deeper into Room ${nextRoom} of ${area.name}.`;
+      AudioEngine.uiClick();
+      render();
+      return true;
+    }
+
+    function dungeonRetreat() {
+      if (gameState.phase !== "playing" || gameState.ui.rolling || !gameState.dungeon.active) return false;
+      if (gameState.dungeon.phase !== "between" && gameState.dungeon.phase !== "cleared") return false;
+      const area = findDungeonArea(gameState.dungeon.tierId);
+      const summary = gameState.dungeon.runSummary;
+      const cleared = gameState.dungeon.phase === "cleared";
+      const roomsCleared = gameState.dungeon.roomHistory.length;
+      const expeditionDay = gameState.dungeon.dayStarted || gameState.time.day;
+      const season = getSeason(expeditionDay).name;
+      const usedCharm = gameState.dungeon.usedCharm;
+
+      const effects = [
+        `Rooms cleared: ${roomsCleared}/${gameState.dungeon.totalRooms}`,
+        `Haul: ${summary.gold} G`
+      ];
+      if (summary.itemsFound.length) effects.push(`Loot: ${summary.itemsFound.join(", ")}`);
+      if (summary.statGains.length) effects.push(`Permanent gains: ${summary.statGains.join(", ")}`);
+      if (summary.sinGained) effects.push(`Sin +${summary.sinGained}`);
+
+      gameState.dungeon.active = false;
+      gameState.dungeon.phase = "idle";
+      gameState.dungeon.encounter = null;
+      gameState.dungeon.choosingItem = false;
+      gameState.dungeon.tempBoosts = { strength: 0, magic: 0, charm: 0, intelligence: 0 };
+
+      closeDay(effects, { stat: usedCharm ? "charm" : null });
+
+      gameState.activityLog.unshift({
+        kind: "story",
+        day: expeditionDay,
+        season,
+        title: cleared ? `Conquered ${area.name}!` : `Retreated from ${area.name} with loot`,
+        label: cleared ? "DUNGEON CLEARED" : "SAFE RETREAT",
+        message: cleared
+          ? `${gameState.character.name} returned to Elderbrook victorious after clearing all ${gameState.dungeon.totalRooms} rooms of ${area.name}!`
+          : `${gameState.character.name} returned safely to town after ${roomsCleared} room${roomsCleared === 1 ? "" : "s"} with ${summary.gold} G and hard-won spoils.`,
+        effects
+      });
+
+      if (cleared) AudioEngine.lootDiscovery(true);
+      else AudioEngine.uiClick();
+      render();
+      return true;
+    }
+
+    function renderEncounterArt(encounter, tierId) {
+      const palette = tierId === "sunken_ruins"
+        ? { bg: "#dce9f2", accent: "#4e7a96", glow: "#b7deec", ink: "#3d4e5c" }
+        : tierId === "demon_citadel"
+          ? { bg: "#eedae3", accent: "#8c3b55", glow: "#f3c7d4", ink: "#4d3540" }
+          : { bg: "#e4edd8", accent: "#658152", glow: "#f5e3a8", ink: "#484f3f" };
+
+      if (!encounter) return "";
+      if (encounter.kind === "trap") {
+        return `<svg viewBox="0 0 80 80" aria-hidden="true">
+          <rect width="80" height="80" fill="${palette.bg}"/>
+          <circle cx="40" cy="40" r="27" fill="${palette.glow}" opacity=".55"/>
+          <path d="M18 58l22-38 22 38z" fill="#fff6df" stroke="${palette.ink}" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M40 33v13" stroke="${palette.accent}" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="40" cy="52" r="2.8" fill="${palette.accent}"/>
+          <path d="M14 63h52" stroke="${palette.ink}" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (encounter.kind === "shrine") {
+        return `<svg viewBox="0 0 80 80" aria-hidden="true">
+          <rect width="80" height="80" fill="${palette.bg}"/>
+          <circle cx="40" cy="28" r="18" fill="${palette.glow}" opacity=".75"/>
+          <path d="M22 62h36v6H22zm6-8h24v8H28zm5-26h14l3 26H30z" fill="#fff8ea" stroke="${palette.ink}" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M40 13l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="${palette.accent}"/>
+        </svg>`;
+      }
+      if (encounter.kind === "chest") {
+        return `<svg viewBox="0 0 80 80" aria-hidden="true">
+          <rect width="80" height="80" fill="${palette.bg}"/>
+          <circle cx="40" cy="26" r="19" fill="#f9e39e" opacity=".75"/>
+          <rect x="17" y="34" width="46" height="29" rx="5" fill="#c38452" stroke="${palette.ink}" stroke-width="3.2"/>
+          <path d="M17 38c0-9 8-14 23-14s23 5 23 14z" fill="#d89d65" stroke="${palette.ink}" stroke-width="3.2"/>
+          <path d="M17 44h46" stroke="${palette.ink}" stroke-width="3"/>
+          <rect x="35" y="39" width="10" height="11" rx="2" fill="#f5d477" stroke="${palette.ink}" stroke-width="2.5"/>
+          <circle cx="40" cy="44.5" r="1.8" fill="${palette.ink}"/>
+        </svg>`;
+      }
+      const isBoss = Boolean(encounter.enemy?.isBoss);
+      return `<svg viewBox="0 0 80 80" aria-hidden="true">
+        <rect width="80" height="80" fill="${palette.bg}"/>
+        <circle cx="40" cy="40" r="28" fill="${isBoss ? palette.accent : palette.glow}" opacity="${isBoss ? ".24" : ".6"}"/>
+        ${isBoss
+          ? `<path d="M22 25l8-11 10 9 10-9 8 11" fill="#f3d27a" stroke="${palette.ink}" stroke-width="3" stroke-linejoin="round"/>`
+          : `<path d="M23 28l-6-11 13 6m27 5l6-11-13 6" fill="${palette.accent}" stroke="${palette.ink}" stroke-width="2.8" stroke-linejoin="round"/>`}
+        <ellipse cx="40" cy="45" rx="21" ry="19" fill="${palette.accent}" stroke="${palette.ink}" stroke-width="3.2"/>
+        <circle cx="32" cy="42" r="4" fill="#fff7dc"/>
+        <circle cx="48" cy="42" r="4" fill="#fff7dc"/>
+        <circle cx="33" cy="42" r="1.8" fill="${palette.ink}"/>
+        <circle cx="47" cy="42" r="1.8" fill="${palette.ink}"/>
+        <path d="M31 53c4 3 14 3 18 0" fill="none" stroke="#fff5dc" stroke-width="3" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function renderDungeonPicker() {
+      const container = $("#dungeonPicker");
+      const showPicker = gameState.ui.selectedAction === "explore_dungeon" && !gameState.dungeon.active;
+      container.hidden = !showPicker;
+      if (!showPicker) return;
+
+      const selectedId = gameState.dungeon.selectedTierId;
+      const lowHp = gameState.stats.hp <= Math.ceil(gameState.stats.maxHP * 0.35);
+      container.innerHTML = `
+        <p class="dungeon-picker-label">Choose a dungeon depth tier</p>
+        <div class="dungeon-tier-grid" role="radiogroup" aria-label="Dungeon area selection">
+          ${DUNGEON_AREAS.map((area) => {
+            const selected = area.id === selectedId;
+            return `<button class="dungeon-tier-card${selected ? " is-selected" : ""}" type="button" role="radio" aria-checked="${selected}" data-dungeon-tier="${escapeHTML(area.id)}" data-tier="${escapeHTML(area.id)}">
+              <div class="tier-card-top">
+                <span class="tier-card-badge">${escapeHTML(area.badge)}</span>
+                <span class="tier-card-icon" aria-hidden="true">${escapeHTML(area.icon)}</span>
+              </div>
+              <strong>${escapeHTML(area.name)}</strong>
+              <small>${escapeHTML(area.summary)}</small>
+              <span class="tier-card-meta">${escapeHTML(area.recommended)}</span>
+            </button>`;
+          }).join("")}
+        </div>
+        ${lowHp ? `<p class="low-hp-warning" role="status">Low vitality (${gameState.stats.hp}/${gameState.stats.maxHP} HP): consider resting or drinking a Healing Potion before entering.</p>` : ""}
+      `;
+    }
+
+    function getCombatConsumables() {
+      const ids = ["potion", "mana_potion", "tea", "sunleaf_tonic"];
+      return ids
+        .filter((id) => (gameState.inventory[id] || 0) > 0)
+        .map((id) => ({ item: findItem(id), count: gameState.inventory[id] }));
+    }
+
+    function renderDungeonPanel() {
+      const panel = $("#dungeonPanel");
+      const active = gameState.dungeon.active;
+      $("#actionPanel").hidden = active;
+      panel.hidden = !active;
+      if (!active) return;
+
+      const d = gameState.dungeon;
+      const area = findDungeonArea(d.tierId);
+      const disabled = gameState.ui.rolling;
+      panel.dataset.tier = area.id;
+
+      const stepperNodes = Array.from({ length: d.totalRooms }, (_, idx) => {
+        const roomNum = idx + 1;
+        const isBoss = roomNum === d.totalRooms;
+        const isCleared = roomNum < d.roomIndex || (roomNum === d.roomIndex && (d.phase === "between" || d.phase === "cleared"));
+        const isCurrent = roomNum === d.roomIndex && d.phase === "encounter";
+        const cls = ["room-node", isCleared ? "is-cleared" : "", isCurrent ? "is-current" : "", isBoss ? "is-boss" : ""].filter(Boolean).join(" ");
+        return `<span class="${cls}" aria-label="Room ${roomNum}${isBoss ? " Boss" : ""}${isCleared ? " cleared" : isCurrent ? " current" : ""}">${isCleared ? "✓" : isBoss ? `${roomNum}★` : roomNum}</span>`;
+      }).join("");
+
+      const activeBuffs = Object.entries(d.tempBoosts)
+        .filter(([, value]) => value > 0)
+        .map(([key, value]) => `<span class="haul-chip buff">✦ Run Buff: +${value} ${escapeHTML(STAT_LABELS[key])}</span>`)
+        .join("");
+
+      const haulHtml = `
+        <div class="run-haul-strip">
+          <span class="haul-chip">✦ Haul: ${d.runSummary.gold} G</span>
+          <span class="haul-chip">⚔ Foes Defeated: ${d.runSummary.monstersDefeated}</span>
+          ${d.runSummary.itemsFound.length ? `<span class="haul-chip">✧ Loot: ${escapeHTML(d.runSummary.itemsFound.slice(-3).join(", "))}</span>` : ""}
+          ${d.runSummary.sinGained ? `<span class="haul-chip sin">☾ Sin +${d.runSummary.sinGained}</span>` : ""}
+          ${activeBuffs}
+        </div>
+      `;
+
+      let stageBody = "";
+      if (d.phase === "encounter" && d.encounter) {
+        const enc = d.encounter;
+        if (enc.kind === "combat") {
+          const enemy = enc.enemy;
+          const hpPercent = clamp((enemy.hp / enemy.maxHp) * 100, 0, 100);
+          const spellCost = actualMpCost(3);
+          const effAtk = getEffectiveEnemyAtk(enemy);
+          const combatItems = getCombatConsumables();
+          const itemTrayHtml = d.choosingItem
+            ? `<div class="combat-item-tray">
+                <div class="combat-item-tray-head">
+                  <span>Use a pack consumable (takes your turn)</span>
+                  <button class="mini-action-btn" type="button" data-dungeon-action="cancel_item">Close</button>
+                </div>
+                <div class="combat-item-list">
+                  ${combatItems.length
+                    ? combatItems.map(({ item, count }) => `<button class="mini-action-btn" type="button" data-dungeon-action="use_combat_item" data-item-id="${escapeHTML(item.id)}" ${disabled ? "disabled" : ""}>${escapeHTML(item.name)} (×${count}) · ${escapeHTML(item.description)}</button>`).join("")
+                    : '<span style="font-size:10px;color:#7e6e67;">No usable combat potions or teas in your pack.</span>'}
+                </div>
+              </div>`
+            : "";
+
+          stageBody = `
+            <div class="encounter-top">
+              <div class="encounter-art">${renderEncounterArt(enc, area.id)}</div>
+              <div>
+                <div class="encounter-type-row">
+                  <span class="encounter-badge${enemy.isBoss ? " boss" : ""}">${enemy.isBoss ? "Area Boss Combat" : "Monster Combat"}</span>
+                  ${enemy.weakTo === "magic" ? '<span class="trait-pill">Weak to Magic (+25%)</span>' : ""}
+                  ${enemy.stunned ? '<span class="trait-pill stunned">★ Stunned (skips next strike)</span>' : ""}
+                </div>
+                <h3 class="encounter-title">${escapeHTML(enemy.name)}</h3>
+                <p class="encounter-desc">${escapeHTML(enemy.flavor)}</p>
+              </div>
+            </div>
+            <div class="enemy-hud">
+              <div class="enemy-hud-row">
+                <span>ENEMY VITALITY · ${enemy.hp} / ${enemy.maxHp} HP</span>
+                <span>ATTACK · ${effAtk}${effAtk < enemy.atk ? ` (base ${enemy.atk})` : ""}</span>
+              </div>
+              <div class="enemy-hp-track"><div class="enemy-hp-fill" style="width:${hpPercent}%"></div></div>
+            </div>
+            <p class="dungeon-narrative">${escapeHTML(d.lastNarrative)}</p>
+            <div class="combat-actions">
+              <button class="combat-btn primary-strike" type="button" data-dungeon-action="attack" ${disabled ? "disabled" : ""}>
+                <strong>⚔ Attack</strong>
+                <small>Strength 2d6 · Crit stuns &amp; plunders Gold</small>
+              </button>
+              <button class="combat-btn magic-strike" type="button" data-dungeon-action="spell" ${disabled || gameState.stats.mp < spellCost ? "disabled" : ""}>
+                <strong>✧ Cast Spell · ${spellCost} MP</strong>
+                <small>Magic 2d6 · High damage; crit drains MP &amp; stuns</small>
+              </button>
+              <button class="combat-btn" type="button" data-dungeon-action="toggle_items" ${disabled ? "disabled" : ""}>
+                <strong>✿ Use Item (${combatItems.reduce((sum, entry) => sum + entry.count, 0)})</strong>
+                <small>Drink a potion or calming tea from your pack</small>
+              </button>
+              <button class="combat-btn" type="button" data-dungeon-action="flee" ${disabled ? "disabled" : ""}>
+                <strong>↗ Flee</strong>
+                <small>Intelligence 2d6 · Slip out of this encounter</small>
+              </button>
+            </div>
+            ${itemTrayHtml}
+          `;
+        } else {
+          const badgeLabel = enc.kind === "trap" ? "Trap / Obstacle" : enc.kind === "shrine" ? "Shrine / Curio" : "Treasure Chest";
+          stageBody = `
+            <div class="encounter-top">
+              <div class="encounter-art">${renderEncounterArt(enc, area.id)}</div>
+              <div>
+                <div class="encounter-type-row">
+                  <span class="encounter-badge ${escapeHTML(enc.kind)}">${escapeHTML(badgeLabel)}</span>
+                </div>
+                <h3 class="encounter-title">${escapeHTML(enc.title)}</h3>
+                <p class="encounter-desc">${escapeHTML(enc.description)}</p>
+              </div>
+            </div>
+            <p class="dungeon-narrative">${escapeHTML(d.lastNarrative)}</p>
+            <div class="choice-btn-list">
+              ${enc.choices.map((choice, index) => {
+                const mpNeed = actualMpCost(choice.mpCost || 0);
+                const cantAfford = mpNeed > gameState.stats.mp;
+                return `<button class="encounter-choice-btn${choice.shady ? " is-shady" : ""}" type="button" data-dungeon-choice="${index}" ${disabled || cantAfford ? "disabled" : ""}>
+                  <span>
+                    <strong>${escapeHTML(choice.label)}</strong>
+                    <small>${escapeHTML(choice.hint)}${mpNeed ? ` · Costs ${mpNeed} MP` : ""}</small>
+                  </span>
+                  <span class="choice-tags">
+                    <span class="stat-tag">${escapeHTML(STAT_LABELS[choice.stat])} 2d6</span>
+                    ${choice.sinGain ? `<span class="sin-tag">☾ +${choice.sinGain} Sin</span>` : ""}
+                  </span>
+                </button>`;
+              }).join("")}
+            </div>
+          `;
+        }
+      } else if (d.phase === "between") {
+        const nextRoom = d.roomIndex + 1;
+        const nextIsBoss = nextRoom === d.totalRooms;
+        const campItems = getCombatConsumables();
+        stageBody = `
+          <div class="encounter-type-row">
+            <span class="encounter-badge" style="background:#e3edd9;color:#4a633f;">Room ${d.roomIndex} of ${d.totalRooms} Cleared</span>
+            ${nextIsBoss ? '<span class="encounter-badge boss">Next Room: Area Boss!</span>' : ""}
+          </div>
+          <h3 class="encounter-title">A quiet breath between chambers</h3>
+          <p class="dungeon-narrative">${escapeHTML(d.lastNarrative)}</p>
+          ${campItems.length ? `<div class="combat-item-tray">
+            <div class="combat-item-tray-head"><span>Quick Pack (no turn spent between rooms)</span></div>
+            <div class="combat-item-list">
+              ${campItems.map(({ item, count }) => `<button class="mini-action-btn" type="button" data-dungeon-action="camp_item" data-item-id="${escapeHTML(item.id)}" ${disabled ? "disabled" : ""}>Use ${escapeHTML(item.name)} (×${count})</button>`).join("")}
+            </div>
+          </div>` : ""}
+          <div class="between-rooms-bar">
+            <button class="secondary-button" type="button" data-dungeon-action="retreat" ${disabled ? "disabled" : ""}>
+              ← Retreat to Town with Loot
+            </button>
+            <button class="primary-button" type="button" data-dungeon-action="delve" ${disabled ? "disabled" : ""}>
+              ${nextIsBoss ? `Face the Boss · Room ${nextRoom}/${d.totalRooms}` : `Delve Deeper · Room ${nextRoom}/${d.totalRooms}`} <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        `;
+      } else if (d.phase === "cleared") {
+        stageBody = `
+          <div class="encounter-type-row">
+            <span class="encounter-badge boss">Expedition Triumphant!</span>
+          </div>
+          <h3 class="encounter-title">${escapeHTML(area.name)} Conquered</h3>
+          <p class="dungeon-narrative">${escapeHTML(d.lastNarrative)}</p>
+          <div class="victory-summary-grid">
+            <div class="victory-stat-box"><span>Gold Earned</span><strong>+${d.runSummary.gold} G</strong></div>
+            <div class="victory-stat-box"><span>Foes Defeated</span><strong>${d.runSummary.monstersDefeated}</strong></div>
+            <div class="victory-stat-box"><span>Items Found</span><strong>${d.runSummary.itemsFound.length}</strong></div>
+          </div>
+          <div class="between-rooms-bar">
+            <button class="primary-button" type="button" data-dungeon-action="retreat" ${disabled ? "disabled" : ""} style="width:100%;">
+              Return to Elderbrook Victorious <span class="button-arrow" aria-hidden="true">✦</span>
+            </button>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <div class="dungeon-header">
+          <div>
+            <p class="kicker">DUNGEON EXPLORATION · ROOM ${d.roomIndex} OF ${d.totalRooms}</p>
+            <h2 id="dungeonHeading">${escapeHTML(area.icon)} ${escapeHTML(area.name)}</h2>
+            <p class="dungeon-subtitle">${escapeHTML(area.summary)}</p>
+          </div>
+          <span class="depth-pill">${escapeHTML(area.badge)} · 2d6 ${area.difficultyMod === 0 ? "+0" : `−${Math.abs(area.difficultyMod)}`}</span>
+        </div>
+        <div class="room-stepper" aria-label="Dungeon room progression">
+          <span class="room-stepper-label">Rooms</span>
+          ${stepperNodes}
+        </div>
+        ${haulHtml}
+        <div class="encounter-stage">${stageBody}</div>
+      `;
     }
 
     function setBar(id, value, maximum) {
@@ -1556,7 +3709,9 @@
       const day = gameState.time.day;
       const season = getSeason(day);
       const dayOfSeason = getSeasonDay(day);
-      $("#seasonName").textContent = gameState.time.completed ? `${season.name} · Year's End` : season.name;
+      $("#seasonName").textContent = gameState.time.completed
+        ? `${season.name} · Year's End`
+        : gameState.dungeon.active ? `${season.name} · In Dungeon` : season.name;
       $("#seasonSymbol").textContent = season.symbol;
       $("#dayDisplay").innerHTML = `DAY ${String(dayOfSeason).padStart(2, "0")} <small>OF ${gameState.time.seasonLength}</small>`;
       const progressElement = $("#yearProgress");
@@ -1592,8 +3747,11 @@
       document.querySelectorAll(".ability-row[data-stat]").forEach((row) => {
         const key = row.dataset.stat;
         const value = stats[key];
-        row.querySelector(".ability-number").textContent = String(value);
-        row.querySelector(".ability-fill").style.width = `${clamp(value, 0, 100)}%`;
+        const tempBoost = getDungeonTempBonus(key);
+        row.querySelector(".ability-number").innerHTML = tempBoost
+          ? `${value}<span class="stat-boost-note">(+${tempBoost})</span>`
+          : String(value);
+        row.querySelector(".ability-fill").style.width = `${clamp(value + tempBoost, 0, 100)}%`;
       });
 
       let note = "A calm heart makes room for wonder.";
@@ -1655,7 +3813,7 @@
       $("#rollBreakdown").textContent = entry.breakdown;
       $("#rollFlavor").textContent = `${entry.actionTitle}: ${entry.tierFlavor}`;
       $("#effectChips").innerHTML = entry.effects.slice(0, 6).map((effect) => {
-        const negative = /Stress \+|HP -|Gold -|Strength -|Magic -|Charm -|Intelligence -|Sin \+/.test(effect);
+        const negative = /Stress \+|HP -|Gold -|Strength -|Magic -|Charm -|Intelligence -|Sin \+|Missed|Fainted/.test(effect);
         return `<span class="effect-chip${negative ? " negative" : ""}">${escapeHTML(effect)}</span>`;
       }).join("");
       if (entry.tierId === "majorSuccess" || entry.tierId === "majorFailure") panel.classList.add(`has-${entry.tierId}`);
@@ -1703,27 +3861,38 @@
         ? " Outcomes: major failure 0 G / +15 Stress / +0 stat; minor failure half pay / +8 / +1; minor success full pay / +6 / +2; major success double pay / −5 / +3."
         : action.category === "Training / School"
           ? " Outcomes: major failure +0 stat / +12 Stress; minor failure +1 / +6; minor success +4 / +3; major success +6 / −5. Fees are paid regardless of outcome."
-          : "";
+          : action.id === "explore_dungeon"
+            ? " Retreat after any room with your haul, or conquer the final boss for guaranteed rare drops. Fainting at 0 HP costs 1 extra recovery day, Stress, and a small amount of Gold."
+            : "";
       $("#actionDescription").textContent = action.description + tierGuide;
+      renderDungeonPicker();
       const costs = [];
       if (action.goldCost) costs.push(`${action.goldCost} G`);
       if (actualActionCost(action)) costs.push(`${actualActionCost(action)} MP`);
-      $("#actionCost").textContent = `${costs.length ? `Costs ${costs.join(" + ")}` : "No upfront cost"} · 1 day`;
+      $("#actionCost").textContent = action.id === "explore_dungeon"
+        ? `${findDungeonArea(gameState.dungeon.selectedTierId).name} (${findDungeonArea(gameState.dungeon.selectedTierId).rooms} rooms) · 1 day`
+        : `${costs.length ? `Costs ${costs.join(" + ")}` : "No upfront cost"} · 1 day`;
       $("#overworkWarning").hidden = gameState.stats.stress < 80;
     }
 
     function updateGameControls() {
       const stopped = gameState.time.completed;
-      rollButton.disabled = stopped || gameState.ui.rolling;
-      actionSelect.disabled = stopped || gameState.ui.rolling;
+      const inDungeon = gameState.dungeon.active;
+      const selectedAction = findAction(gameState.ui.selectedAction);
+      rollButton.disabled = stopped || gameState.ui.rolling || inDungeon;
+      actionSelect.disabled = stopped || gameState.ui.rolling || inDungeon;
+      $("#faintBanner").hidden = !gameState.dungeon.lastFaintNote || inDungeon;
+      if (gameState.dungeon.lastFaintNote) $("#faintBanner").textContent = gameState.dungeon.lastFaintNote;
       $("#endingBanner").hidden = !stopped;
       if (stopped) {
-        $("#endingBanner").textContent = `${gameState.character.name}'s forty-day year is complete. The next chapter can build on this state: final stats, passives, and the full activity log are ready for the next module.`;
+        $("#endingBanner").textContent = `${gameState.character.name}'s forty-day year is complete. The next chapter can build on this state: final stats, passives, rare relics, and the full activity log are ready for the next module.`;
         rollButton.textContent = "Year complete";
       } else if (gameState.ui.rolling) {
         rollButton.innerHTML = '<span class="dice-icon" aria-hidden="true">⚄</span> The dice are tumbling…';
+      } else if (selectedAction?.id === "explore_dungeon") {
+        rollButton.innerHTML = '<span class="dice-icon" aria-hidden="true">⚔</span> Enter Dungeon · 1 day';
       } else {
-        rollButton.innerHTML = findAction(gameState.ui.selectedAction)?.stat ? '<span class="dice-icon" aria-hidden="true">⚄</span> Roll &amp; spend day' : 'Spend the day';
+        rollButton.innerHTML = selectedAction?.stat ? '<span class="dice-icon" aria-hidden="true">⚄</span> Roll &amp; spend day' : 'Spend the day';
       }
     }
 
@@ -1742,6 +3911,7 @@
       updateSoundButton();
       if (!playing) return;
       populateActionSelect();
+      renderDungeonPanel();
       updateTime();
       updateStatus();
       updatePerks();
@@ -1788,6 +3958,55 @@
         }
       }
 
+      function sweep(startFreq, endFreq, delay, duration, waveform, volume) {
+        const audio = getContext();
+        if (!audio) return;
+        try {
+          const oscillator = audio.createOscillator();
+          const gain = audio.createGain();
+          const start = audio.currentTime + delay;
+          oscillator.type = waveform || "triangle";
+          oscillator.frequency.setValueAtTime(startFreq, start);
+          oscillator.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), start + duration);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(volume || 0.03, start + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          oscillator.connect(gain);
+          gain.connect(audio.destination);
+          oscillator.start(start);
+          oscillator.stop(start + duration + 0.02);
+        } catch (error) {
+          // Ignore audio errors cleanly.
+        }
+      }
+
+      function noiseBurst(delay, duration, filterFreq, volume) {
+        const audio = getContext();
+        if (!audio || typeof audio.createBuffer !== "function") return;
+        try {
+          const sampleCount = Math.max(1, Math.floor(audio.sampleRate * duration));
+          const buffer = audio.createBuffer(1, sampleCount, audio.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < sampleCount; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+          const source = audio.createBufferSource();
+          source.buffer = buffer;
+          const filter = audio.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = filterFreq || 1200;
+          filter.Q.value = 1.4;
+          const gain = audio.createGain();
+          const start = audio.currentTime + delay;
+          gain.gain.setValueAtTime(volume || 0.03, start);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          source.connect(filter);
+          filter.connect(gain);
+          gain.connect(audio.destination);
+          source.start(start);
+        } catch (error) {
+          // Ignore audio errors cleanly.
+        }
+      }
+
       return Object.freeze({
         uiClick() {
           note(620, 0, .055, "sine", .025);
@@ -1824,6 +4043,52 @@
           else if (tierId === "minorSuccess") this.minorSuccess();
           else if (tierId === "majorFailure") this.majorFailure();
           else this.minorFailure();
+        },
+        combatHit(isCrit) {
+          noiseBurst(0, .075, isCrit ? 1900 : 1200, isCrit ? .045 : .032);
+          sweep(220, 62, 0, .11, "triangle", .04);
+          sweep(410, 140, .015, .07, "sawtooth", .018);
+          if (isCrit) {
+            note(880, .06, .13, "triangle", .026);
+            note(1174.66, .12, .16, "sine", .026);
+            note(1567.98, .18, .22, "sine", .024);
+          }
+        },
+        enemyHit(isHeavy) {
+          noiseBurst(0, isHeavy ? .12 : .07, 520, isHeavy ? .045 : .028);
+          sweep(155, 52, 0, isHeavy ? .18 : .12, "sawtooth", isHeavy ? .036 : .024);
+          if (isHeavy) sweep(112, 42, .08, .19, "triangle", .034);
+        },
+        magicCast(isCrit) {
+          const freqs = isCrit
+            ? [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98]
+            : [440, 554.37, 659.25, 880, 1108.73];
+          freqs.forEach((f, idx) => {
+            note(f, idx * .045, .18, idx % 2 ? "triangle" : "sine", .022);
+            note(f * 1.006, idx * .045 + .01, .16, "sine", .011);
+          });
+          sweep(340, 960, .02, .22, "sine", .016);
+        },
+        lootDiscovery(isRare) {
+          note(587.33, 0, .13, "triangle", .026);
+          note(739.99, .085, .14, "triangle", .027);
+          note(880, .17, .17, "sine", .028);
+          note(1174.66, .255, .28, "sine", .03);
+          if (isRare) {
+            note(1479.98, .34, .26, "triangle", .025);
+            note(1760, .41, .34, "sine", .024);
+          }
+        },
+        dungeonEnter() {
+          note(392, 0, .15, "triangle", .022);
+          note(440, .11, .15, "sine", .022);
+          note(523.25, .22, .24, "triangle", .025);
+        },
+        faint() {
+          note(440, 0, .18, "sine", .024);
+          note(349.23, .15, .19, "triangle", .023);
+          note(293.66, .31, .22, "sine", .022);
+          note(220, .48, .36, "sine", .024);
         }
       });
     })();
@@ -1847,6 +4112,44 @@
       updateGameControls();
       AudioEngine.uiClick();
     });
+    $("#dungeonPicker").addEventListener("click", (event) => {
+      const card = event.target.closest("button[data-dungeon-tier]");
+      if (!card) return;
+      gameState.dungeon.selectedTierId = card.dataset.dungeonTier;
+      updateActionDetails();
+      updateGameControls();
+      AudioEngine.uiClick();
+    });
+    $("#dungeonPanel").addEventListener("click", (event) => {
+      const choiceBtn = event.target.closest("button[data-dungeon-choice]");
+      if (choiceBtn) {
+        dungeonResolveChoice(Number(choiceBtn.dataset.dungeonChoice));
+        return;
+      }
+      const actionBtn = event.target.closest("button[data-dungeon-action]");
+      if (!actionBtn) return;
+      const act = actionBtn.dataset.dungeonAction;
+      if (act === "attack") dungeonCombatAction("attack");
+      else if (act === "spell") dungeonCombatAction("spell");
+      else if (act === "flee") dungeonCombatAction("flee");
+      else if (act === "toggle_items") {
+        gameState.dungeon.choosingItem = !gameState.dungeon.choosingItem;
+        AudioEngine.uiClick();
+        renderDungeonPanel();
+      } else if (act === "cancel_item") {
+        gameState.dungeon.choosingItem = false;
+        AudioEngine.uiClick();
+        renderDungeonPanel();
+      } else if (act === "use_combat_item") {
+        dungeonCombatAction("item", actionBtn.dataset.itemId);
+      } else if (act === "camp_item") {
+        useItem(actionBtn.dataset.itemId);
+      } else if (act === "delve") {
+        dungeonDelveDeeper();
+      } else if (act === "retreat") {
+        dungeonRetreat();
+      }
+    });
     $("#shopCatalog").addEventListener("click", (event) => {
       const button = event.target.closest("button[data-shop]");
       if (!button) return;
@@ -1865,11 +4168,19 @@
     window.gameState = gameState;
     window.gameEngine = Object.freeze({
       roll2d6,
+      roll2d6Check,
       performAction,
       buyItem,
       equipItem,
       useItem,
+      enterDungeon,
+      dungeonCombatAction,
+      dungeonResolveChoice,
+      dungeonDelveDeeper,
+      dungeonRetreat,
       shopItems: SHOP_ITEMS.map((item) => ({ ...item })),
+      rareItems: DUNGEON_ITEMS.map((item) => ({ ...item })),
+      dungeonAreas: DUNGEON_AREAS.map((area) => ({ ...area })),
       tierForTotal,
       render,
       getActionCost: (actionId) => {
